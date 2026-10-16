@@ -3,39 +3,21 @@
 === Planteamiento del Problema
 
 #v(1em)
-El Restaurante Bambú, ubicado en El Alto, La Paz, Bolivia, enfrenta un desafío estratégico crítico: la ausencia de sistemas digitales de gestión limita su capacidad de crecimiento, eficiencia operativa y competitividad en un mercado cada vez más exigente. Esta carencia genera múltiples consecuencias negativas que afectan tanto la experiencia del cliente como la rentabilidad del negocio.
+El Restaurante Bambú, ubicado en la ciudad de El Alto, La Paz, desarrolla sus actividades en el sector gastronómico local. En la actualidad, la administración de sus procesos comerciales y de atención al cliente se realiza mediante métodos tradicionales e instrumentos tecnológicos fragmentados. Esta falta de centralización plantea la necesidad de digitalizar las operaciones fundamentales para mantener un control estructurado del flujo de servicio.
 
-==== Identificación de la situación problémica
+En cuanto a la gestión de reservaciones, el registro en medios no especializados o manuales dificulta la visualización en tiempo real de la disponibilidad de las mesas, lo cual introduce el riesgo operativo de solapamiento en la asignación de espacios. Paralelamente, la toma de pedidos y su registro en el punto de venta (POS) carecen de un canal de comunicación directo y automatizado. Esta separación procedimental genera escenarios donde aumenta la probabilidad de inconsistencias entre la orden inicial del cliente, la preparación y la facturación final.
 
-El modelo actual de gestión presenta deficiencias significativas en diversas áreas operativas:
+A nivel transaccional, el restaurante requiere mejorar la trazabilidad de sus pagos. En el ecosistema financiero boliviano, la dependencia de pagos en efectivo o de transferencias que exigen verificación manual añade pasos al proceso de cobro. Se identifica la pertinencia técnica de establecer una integración con pasarelas de pago locales homologadas, como Red Enlace, para diversificar los canales electrónicos formales y facilitar la conciliación de ingresos de manera sistémica.
 
-===== Gestión Ineficiente de Reservaciones
-- *Proceso manual*: Las reservaciones se gestionan mediante llamadas telefónicas o de manera presencial, sin un sistema centralizado.
-- *Riesgo de sobreventa*: Sin control automatizado, existe el riesgo de sobrepasar la capacidad del restaurante.
-- *Pérdida de información*: Los datos de clientes no se almacenan de manera estructurada.
+Por otro lado, la operación diaria del establecimiento genera un volumen de información sobre preferencias y frecuencias de consumo que no es recolectada de manera estructurada. Esta omisión imposibilita la aplicación de técnicas de analítica de demanda que faciliten el reconocimiento de patrones de consumo histórico para respaldar la toma de decisiones administrativas.
 
-===== Proceso de Venta Presencial Deficiente
-- *Registro manual*: Los pedidos se toman en papel, aumentando el riesgo de errores.
-- *Métodos de pago limitados*: Dependencia del efectivo y falta de integración de pagos QR.
-- *Control de caja complejo*: Reconciliación de ventas diarias propensa a errores.
+Finalmente, en el ámbito de la interacción con el usuario, la resolución de consultas recurrentes sobre el menú, los horarios y la disponibilidad requiere atención manual. La implementación de un asistente conversacional basado en Inteligencia Artificial generativa representa una alternativa técnica para asistir en este proceso, brindando respuestas contextualizadas en lenguaje natural de manera ininterrumpida.
 
-===== Falta de Información y Análisis
-- *Consultas repetitivas*: El personal debe responder constantemente las mismas preguntas sobre el menú.
-- *Ausencia de análisis*: El restaurante carece de datos sobre patrones de afluencia o productos más vendidos.
-
-==== Problema Central: Falta de Integración Tecnológica con IA
-
-El problema fundamental radica en la ausencia de un sistema integrado que aproveche las capacidades de la inteligencia artificial para mejorar la operación:
-- *Atención al cliente sin asistencia inteligente*: No existe un asistente que comprenda consultas en lenguaje natural.
-- *Gestión sin inteligencia predictiva*: El restaurante reacciona a la demanda en lugar de anticiparla.
-
-==== Impacto en el Negocio
-
-La permanencia en el modelo tradicional implica una pérdida de competitividad, ineficiencia operativa y una experiencia del cliente limitada frente a un mercado que adopta soluciones digitales rápidamente.
+En conclusión, frente a la desarticulación entre las reservaciones, los pedidos y las ventas, la necesidad de establecer cobros electrónicos formales y el requerimiento de procesar operativamente los datos generados, surge la necesidad de implementar una solución de software que centralice estas áreas operativas y tecnológicas para el Restaurante Bambú.
 
 === Formulación del Problema
 
 #v(1em)
 Con base en el análisis anterior, se formula la siguiente pregunta de investigación:
 
-*¿Cómo desarrollar e implementar un sistema integral de gestión para el Restaurante Bambú que integre módulos de reservaciones y punto de venta con funcionalidades de inteligencia artificial, adaptado al contexto boliviano, para mejorar simultáneamente la experiencia del cliente, la eficiencia operativa y la capacidad de toma de decisiones basada en datos?*
+*¿Cómo implementar un sistema web de gestión de reservaciones, pedidos y punto de venta con integración de pasarela de pagos, analítica histórica e inteligencia artificial generativa, que centralice y modernice las operaciones del Restaurante Bambú?*

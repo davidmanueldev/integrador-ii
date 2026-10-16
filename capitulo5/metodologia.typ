@@ -1,39 +1,44 @@
-== Enfoque de Investigación
+== Tipo y Diseño de Investigación
+
+=== Tipo de Investigación
 
 #v(1em)
-El presente proyecto adopta un enfoque de investigación aplicada, orientado a la resolución de problemas prácticos mediante el desarrollo de un Sistema Integral de Gestión para el Restaurante Bambú. El enfoque es predominantemente cuantitativo, utilizando métricas de rendimiento, usabilidad y calidad para evaluar la efectividad de la solución propuesta, complementado con elementos cualitativos derivados del análisis de sentimiento y la satisfacción del usuario.
+El presente trabajo se enmarca dentro de la *investigación aplicada* y *tecnológica*, ya que busca resolver un problema práctico y específico del sector gastronómico mediante la implementación de una herramienta de software. Asimismo, tiene un carácter *proyectivo*, puesto que culminará con el diseño y desarrollo de un sistema web funcional para el Restaurante Bambú.
 
-== Tipo de Investigación
-
-#v(1em)
-El presente trabajo corresponde a una investigación de tipo *tecnológica aplicada* con alcance *descriptivo y correlacional*. Es tecnológica y aplicada porque su objetivo principal es la creación de un producto de software (Sistema Integral de Gestión) diseñado específicamente para resolver problemas operativos concretos en el Restaurante Bambú. Presenta un carácter descriptivo al documentar el comportamiento y la integración de herramientas tecnológicas modernas (Next.js, Supabase, Red Enlace, y Vercel AI SDK) en un entorno de producción, y correlacional porque evalúa cómo la implementación de estas herramientas impacta positivamente en la eficiencia operativa del personal y en la satisfacción de los clientes.
-
-== Diseño de la Investigación
+=== Diseño de Investigación
 
 #v(1em)
-El diseño de investigación adopta la metodología ágil *AUP (Agile Unified Process)*, un marco de trabajo iterativo e incremental que simplifica el Proceso Unificado, ideal para desarrollos ágiles e individuales. Asimismo, la ejecución técnica se guio por un enfoque *FDD (Feature-Driven Development)* o Desarrollo Basado en Funcionalidades, permitiendo construir, probar y entregar cada módulo del sistema de manera independiente.
+Se utilizará un diseño *no experimental y transversal*, debido a que no se manipularán variables en un entorno controlado, sino que se observará la realidad operativa del restaurante en su estado natural para extraer los requerimientos del sistema.
 
-El ciclo de vida del proyecto se estructuró en las cuatro fases de AUP:
-
-- *Fase 1 - Incepción:* Identificación de requisitos funcionales y no funcionales, estudio del contexto regulatorio boliviano y análisis de viabilidad técnica del sistema.
-- *Fase 2 - Elaboración:* Definición de la arquitectura del sistema, modelado de datos relacional, diseño de interfaces de usuario y especificación de los componentes de IA.
-- *Fase 3 - Construcción:* Desarrollo iterativo guiado por funcionalidades (FDD). Implementación de módulos independientes y ejecución de pruebas continuas.
-- *Fase 4 - Transición:* Despliegue del sistema, validación con usuarios finales, pruebas de aceptación y monitoreo.
-
-== Métodos de Investigación
+== Métodos y Técnicas de Recolección de Datos
 
 #v(1em)
-Para el desarrollo y análisis del sistema, se emplearon los siguientes métodos empíricos y teóricos:
+Para cumplir con el primer objetivo específico (Analizar los procesos actuales), se emplearán las siguientes técnicas de ingeniería de requerimientos:
 
-- *Método Analítico-Sintético:* Se utilizó en la fase de Incepción para descomponer el problema general de gestión del restaurante en módulos operativos específicos (reservaciones, punto de venta, procesamiento de pagos y asistencia por IA) y posteriormente sintetizarlos en una solución de arquitectura de software coherente.
-- *Método de Modelamiento de Sistemas:* Empleado en la fase de Elaboración para abstraer y representar la lógica del negocio mediante diagramas formales (diagramas de flujo, secuencia, clases y entidad-relación), facilitando su posterior codificación y escalabilidad.
-- *Método Experimental Simulado:* Aplicado durante las fases de Construcción y Transición para probar rigurosamente las funcionalidades del sistema, evaluando la precisión de las respuestas del modelo de embeddings (pgvector) y validando la seguridad de la integración con la pasarela de pagos Red Enlace a través de entornos de pruebas (sandbox).
+- *Entrevistas Semi-estructuradas:* Dirigidas a los administradores y personal clave del Restaurante Bambú (meseros, cajeros) para comprender sus necesidades, los cuellos de botella actuales en la toma de pedidos y las expectativas sobre el nuevo sistema.
+- *Observación Directa:* Se realizarán visitas al establecimiento para observar el flujo real de trabajo: cómo llega un cliente, cómo se verifica la reserva, cómo se anota la comanda y cómo se efectúa el cobro.
+- *Análisis Documental:* Revisión de la estructura del menú actual, formatos físicos de facturas/recibos, cuadernos de reservas y comprobantes de transferencias para digitalizar estos artefactos adecuadamente.
 
-== Técnicas e Instrumentos de Investigación
+== Metodología de Desarrollo de Software
 
 #v(1em)
-*Observación Directa:* Análisis del proceso actual de gestión en el Restaurante Bambú para identificar puntos de mejora.
+Para la construcción del sistema, se adoptará la metodología ágil *Scrum*.
 
-*Análisis de Requisitos:* Especificación de requisitos funcionales mediante casos de uso.
+=== Justificación de la metodología
 
-*Evaluación de Modelos de IA:* Métricas específicas para evaluar la calidad de embeddings y precisión de recomendaciones.
+#v(1em)
+La elección de Scrum se justifica por la naturaleza dinámica del proyecto. Al integrar tecnologías innovadoras como Inteligencia Artificial Generativa y pasarelas de pago de terceros (Red Enlace), es probable que los requerimientos técnicos deban ajustarse. Scrum permite un enfoque iterativo e incremental, facilitando entregas parciales y pruebas continuas sin tener que esperar al final del proyecto para validar los resultados.
+
+=== Adaptación de Scrum al Proyecto
+
+#v(1em)
+El ciclo de vida del desarrollo se estructurará de la siguiente manera:
+
+- *Product Backlog (Pila del Producto):* A partir de la recolección de datos, se elaborará una lista priorizada de Historias de Usuario (ej. "Como cliente, quiero reservar una mesa...", "Como cajero, quiero procesar un pago con Red Enlace...").
+- *Sprints (Iteraciones):* El desarrollo se dividirá en ciclos cortos (Sprints de 2 a 3 semanas). Se propone agrupar los módulos por afinidad:
+  - *Sprint 1:* Diseño de base de datos, arquitectura base y autenticación.
+  - *Sprint 2:* Desarrollo del módulo de Reservaciones y Punto de Venta (POS).
+  - *Sprint 3:* Integración de la pasarela Red Enlace.
+  - *Sprint 4:* Integración del Asistente Conversacional (IA Generativa).
+  - *Sprint 5:* Módulo de Analítica de Demanda y pruebas integrales.
+- *Sprint Review y Retrospective:* Al finalizar cada iteración, se evaluará el funcionamiento del módulo desarrollado mediante pruebas locales antes de integrarlo con el resto del sistema, garantizando la calidad del código.
