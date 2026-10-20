@@ -1,0 +1,897 @@
+21
+2.3.1.3 Ventajas de pgvector
+• Integración nativa: No requiere servicios externos de base de datos vectorial
+• Consistencia: Los embeddings se almacenan junto a los datos relacionales
+• Transacciones: Se pueden actualizar datos y embeddings en una sola transacción
+• Costo: Incluido en Supabase sin cargos adicionales
+2.3.2 Sistemas de Recomendación
+2.3.2.1 Tipos de Sistemas de Recomendación
+Los sistemas de recomendación predicen las preferencias del usuario basándose en diferentes
+enfoques:
+Filtrado Colaborativo
+• Recomienda basándose en usuarios con gustos similares
+• «Usuarios que pidieron X también pidieron Y»
+• Requiere datos históricos de múltiples usuarios
+Filtrado Basado en Contenido
+• Recomienda basándose en características de los productos
+• «Si te gustó este platillo picante, te puede gustar este otro»
+• Funciona con datos de un solo usuario
+Sistemas Híbridos
+• Combinan ambos enfoques
+• Más robustos ante el problema de «cold start»
+2.3.2.2 Implementación para Restaurantes
+En el contexto de un restaurante, el sistema de recomendación considera:
+interface PreferenciasCliente {
+restricciones: string[];
+// vegetariano, sin gluten, etc.
+alergias: string[];
+// mariscos, lácteos, etc.
+saboresPreferidos: string[]; // picante, dulce, etc.
+historialPedidos: Pedido[]; // pedidos anteriores
+}
+function recomendarPlatillos(cliente: PreferenciasCliente): Producto[] {
+// 1. Filtrar productos que violen restricciones/alergias
+// 2. Ordenar por similitud con historial
+// 3. Priorizar categorías frecuentes
+// 4. Agregar variedad (no repetir lo mismo)
+return productosRecomendados;
+}
+
+22
+2.3.3 Predicción de Demanda
+2.3.3.1 Análisis de Series Temporales
+La predicción de demanda analiza patrones históricos para estimar la afluencia futura:
+Patrones a considerar:
+• Estacionalidad semanal: Mayor demanda los fines de semana
+• Estacionalidad diaria: Horas pico de almuerzo y cena
+• Tendencias: Crecimiento o decrecimiento gradual
+• Eventos especiales: Días festivos, fechas especiales
+2.3.3.2 Modelo Simplificado
+Para el contexto del proyecto, se implementa un modelo basado en promedios históricos:
+interface PrediccionDemanda {
+diaSemana: number;
+// 0-6 (domingo-sábado)
+horaDelDia: number;
+// 0-23
+aforoEstimado: number;
+// número de clientes esperados
+confianza: number;
+// 0-1 nivel de confianza
+}
+function predecirDemanda(fecha: Date): PrediccionDemanda {
+// Obtener histórico del mismo día de semana
+// Calcular promedio y desviación estándar
+// Ajustar por tendencias recientes
+return prediccion;
+}
+
+2.3.3.3 Aplicaciones Prácticas
+• Planificación de personal: Asignar más meseros en horarios de alta demanda
+• Gestión de inventario: Preparar más ingredientes para días pico
+• Ofertas dinámicas: Promociones en horarios de baja afluencia
+2.3.4 Análisis de Sentimiento
+2.3.4.1 Procesamiento de Lenguaje Natural para Feedback
+El análisis de sentimiento clasifica texto según la emoción o actitud expresada:
+Niveles de análisis:
+• Polaridad: Positivo, neutro, negativo
+• Intensidad: Qué tan positivo o negativo
+• Aspectos: Sentimiento hacia elementos específicos (comida, servicio, ambiente)
+2.3.4.2 Implementación con LLMs
+Los modelos de lenguaje modernos permiten análisis de sentimiento sofisticado:
+
+23
+const prompt = `
+Analiza la siguiente reseña de restaurante y extrae:
+1. Sentimiento general (positivo/neutro/negativo)
+2. Puntuación de 1 a 5
+3. Aspectos mencionados (comida, servicio, ambiente, precio)
+4. Sentimiento por cada aspecto
+5. Resumen en una frase
+Reseña: "${textoReseña}"
+`;
+const analisis = await llm.complete(prompt);
+
+2.3.4.3 Dashboard de Insights
+El sistema agrega los análisis individuales para mostrar:
+• Tendencia de satisfacción en el tiempo
+• Aspectos mejor y peor valorados
+• Alertas para reseñas muy negativas
+• Palabras clave frecuentes en feedback positivo y negativo
+2.3.5 Consideraciones Éticas y Prácticas
+2.3.5.1 Privacidad de Datos
+• Los embeddings no almacenan el texto original, solo su representación numérica
+• Los datos de preferencias se manejan con consentimiento del usuario
+• Las reseñas se procesan de manera agregada para insights, manteniendo anonimato
+2.3.5.2 Transparencia
+• El chatbot indica claramente que es un asistente automatizado
+• Las recomendaciones se presentan como sugerencias, no como imposiciones
+• Los usuarios pueden optar por no participar en recolección de preferencias
+2.3.5.3 Limitaciones Reconocidas
+• La calidad de las predicciones mejora con más datos históricos
+• El análisis de sentimiento puede malinterpretar sarcasmo o expresiones regionales
+• Los embeddings requieren actualización cuando se agregan nuevos productos
+2.4 Chatbots y Modelos de Lenguaje
+2.4.1 Evolución de los Asistentes Virtuales
+Los chatbots han experimentado una transformación radical en la última década. Los sistemas
+tradicionales, basados en árboles de decisión y reglas predefinidas, ofrecían respuestas limitadas y frecuentemente frustraban a los usuarios al no comprender variaciones en el lenguaje
+natural. Estos sistemas requerían anticipar cada posible consulta del usuario, resultando en
+experiencias rígidas e insatisfactorias.
+
+24
+La aparición de los Grandes Modelos de Lenguaje (LLMs) como GPT-4, Claude 3 y
+Gemini ha revolucionado este campo. Estos modelos, entrenados con billones de tokens de
+texto, demuestran una comprensión profunda del contexto, la intención y las sutilezas del lenguaje humano. Para el sector gastronómico, esto significa poder atender consultas complejas
+como «¿tienen algo vegetariano que no sea muy picante?» o «quiero algo similar al plato que
+pedí la semana pasada», interpretando correctamente las preferencias implícitas del cliente.
+2.4.2 Generación Aumentada por Recuperación (RAG)
+A pesar de sus capacidades, los LLMs presentan limitaciones importantes: su conocimiento
+está congelado en la fecha de entrenamiento y no tienen acceso a datos privados o específicos
+del negocio. La técnica de Generación Aumentada por Recuperación (RAG) resuelve estas
+limitaciones combinando la capacidad generativa del modelo con información actualizada
+recuperada de fuentes externas.
+El proceso RAG consta de tres etapas fundamentales:
+1. Indexación: Los documentos del negocio (menú, políticas, descripciones de platillos) se
+procesan mediante un modelo de embeddings que convierte el texto en vectores numéricos
+de alta dimensionalidad. Estos vectores capturan el significado semántico del contenido.
+2. Recuperación: Cuando el usuario realiza una consulta, esta se convierte al mismo espacio
+vectorial y se buscan los documentos más similares utilizando métricas como similitud
+coseno. La extensión pgvector de PostgreSQL permite realizar estas búsquedas de manera
+eficiente directamente en la base de datos.
+3. Generación: Los documentos recuperados se incluyen como contexto en el prompt enviado
+al LLM, permitiéndole generar respuestas precisas y fundamentadas en información actualizada del restaurante.
+2.4.3 Embeddings y Búsqueda Semántica
+Los embeddings son representaciones vectoriales densas que capturan relaciones semánticas
+entre palabras y frases. A diferencia de la búsqueda por palabras clave, la búsqueda semántica
+mediante embeddings comprende que «pollo a la parrilla» está relacionado con «aves asadas»
+aunque no compartan términos exactos.
+Para este proyecto se utilizan embeddings de OpenAI (modelo text-embedding-3-small)
+que generan vectores de 1536 dimensiones. Estos vectores se almacenan en PostgreSQL utilizando la extensión pgvector, integrada nativamente en Supabase. Esta arquitectura permite:
+• Búsqueda por similitud: Encontrar platillos semánticamente relacionados con la consulta
+del usuario.
+• Recomendaciones personalizadas: Identificar platillos similares a los preferidos históricamente por el cliente.
+• Respuestas contextuales: Proporcionar al chatbot información precisa sobre ingredientes,
+precios y disponibilidad.
+
+25
+2.4.4 Vercel AI SDK
+El Vercel AI SDK proporciona una abstracción unificada para trabajar con múltiples proveedores
+de IA (OpenAI, Anthropic, Google) en aplicaciones React y Next.js. Sus características principales incluyen:
+• Streaming de respuestas: Las respuestas del modelo se transmiten token por token, mejorando la experiencia de usuario al mostrar el texto progresivamente.
+• Hooks de React: Componentes como useChat y useCompletion simplifican la integración del
+chatbot en la interfaz.
+• Gestión de herramientas: Soporte para function calling, permitiendo que el LLM ejecute
+acciones como consultar disponibilidad de mesas o agregar items al carrito.
+• Middleware de IA: Capacidad de interceptar y modificar requests/responses para logging,
+rate limiting o validación.
+2.4.5 Implementación en el Contexto del Restaurante
+El chatbot del Restaurante Bambú se implementa como un asistente especializado con conocimiento profundo del menú, políticas de reservación y servicios disponibles. Su arquitectura
+combina:
+• Base de conocimiento vectorizada: Descripciones detalladas de cada platillo, incluyendo
+ingredientes, alérgenos, tiempo de preparación y maridajes sugeridos.
+• Contexto de sesión: Historial de la conversación actual y preferencias del usuario autenticado.
+• Acciones disponibles: Capacidad de consultar disponibilidad de mesas, verificar horarios
+y proporcionar recomendaciones personalizadas.
+Esta implementación permite interacciones naturales como:
+• «¿Qué me recomiendas si me gustó el lomo saltado?»
+• «¿Tienen opciones sin gluten para el almuerzo del domingo?»
+• «¿A qué hora tienen mesa disponible para 4 personas este sábado?»
+El sistema responde con información precisa y actualizada, mejorando significativamente la
+experiencia del cliente y reduciendo la carga operativa del personal de atención.
+2.5 Pasarelas de Pago en Bolivia
+2.5.1 Contexto del Comercio Electrónico en Bolivia
+El comercio electrónico en Bolivia ha experimentado un crecimiento significativo, especialmente
+después de la pandemia de COVID-19. Sin embargo, el mercado presenta características
+particulares:
+• Preferencia por pagos en efectivo: Históricamente dominante, aunque en declive
+• Adopción creciente de pagos QR: Impulsada por bancos y entidades financieras
+• Limitada penetración de tarjetas de crédito: Mayor uso de tarjetas de débito
+• Regulación estricta: ASFI supervisa todas las operaciones financieras
+
+26
+2.5.2 Red Enlace
+Red Enlace es la empresa líder en gestión de medios de pago electrónico en Bolivia, operando
+como procesador de pagos autorizado y supervisado por la Autoridad de Supervisión del
+Sistema Financiero (ASFI).
+2.5.2.1 Servicios Principales
+Para comercios presenciales:
+• Terminales POS para cobro con tarjeta
+• NewPOS con tecnología contactless
+• Pagos con QR Simple
+Para comercios en línea:
+• CyberSource: Pasarela de pagos para e-commerce
+• EON (Enlázate Online): Plataforma de cobros por internet
+• Plugins para CMS (WordPress, Magento, PrestaShop)
+2.5.2.2 Características de Red Enlace
+• Cobertura: Acepta tarjetas VISA, Mastercard y American Express
+• Moneda: Procesa en bolivianos (BOB) y dólares americanos (USD)
+• Seguridad: Certificación PCI DSS y autenticación 3D Secure
+• Liquidación: Depósito automático a cuenta bancaria boliviana
+• Comisión: Hasta 2.5% por transacción
+2.5.3 CyberSource
+CyberSource es la pasarela de pagos de Red Enlace para comercio electrónico, basada en la
+tecnología de Visa.
+2.5.3.1 Modalidades de Integración
+Secure Acceptance Hosted Checkout
+• Redirige al cliente a la página de pago de CyberSource
+• Menor esfuerzo de integración
+• CyberSource maneja la captura de datos de tarjeta
+Usuario → Checkout del comercio → Redirect a CyberSource → Pago → Callback al comercio
+
+Secure Acceptance API
+• Formulario de pago personalizado en el sitio del comercio
+• Mayor control sobre la experiencia de usuario
+• Requiere cumplimiento de estándares PCI adicionales
+SOAP/REST API
+• Integración completa con web services
+• Máxima flexibilidad y personalización
+• Permite funcionalidades avanzadas (reversiones, consultas, reportes)
+
+27
+2.5.3.2 Flujo de Pago con CyberSource
+1. Cliente completa pedido en el sistema
+2. Sistema genera solicitud de pago a CyberSource
+3. CyberSource procesa con el banco emisor
+4. Autenticación 3D Secure (si aplica)
+5. CyberSource retorna resultado (aprobado/rechazado)
+6. Sistema confirma pedido y genera comprobante
+7. Liquidación automática al cierre del día
+
+2.5.3.3 Seguridad
+PCI DSS (Payment Card Industry Data Security Standard)
+• Red Enlace está certificada en PCI DSS
+• Los datos de tarjeta nunca pasan por el servidor del comercio
+• Tokenización de tarjetas para pagos recurrentes
+3D Secure 2.0
+• Autenticación adicional del tarjetahabiente
+• Reduce fraudes y contracargos
+• Verificación mediante OTP o app del banco
+2.5.4 QR Simple
+El QR Simple de Red Enlace es un método de pago mediante código QR estandarizado.
+2.5.4.1 Funcionamiento
+1. Comercio genera código QR con monto de la transacción
+2. Cliente escanea QR con app de su banco
+3. Cliente confirma pago en su aplicación bancaria
+4. Banco notifica a Red Enlace
+5. Red Enlace notifica al comercio (webhook o polling)
+6. Comercio confirma recepción del pago
+
+2.5.4.2 Ventajas del QR Simple
+• Sin hardware adicional: No requiere terminal POS
+• Interoperabilidad: Funciona con cualquier banco que soporte QR estándar
+• Costo reducido: Comisiones menores que pagos con tarjeta
+• Experiencia familiar: Los usuarios bolivianos están habituados a pagos QR
+2.5.4.3 Tipos de QR
+QR Estático
+• Código fijo asociado al comercio
+• El cliente ingresa el monto manualmente
+• Útil para negocios pequeños
+QR Dinámico
+• Generado por cada transacción
+• Incluye monto específico
+
+28
+• Mayor seguridad y trazabilidad
+2.5.5 Requisitos de Afiliación
+Para afiliarse a Red Enlace, el Restaurante Bambú debe cumplir:
+Documentación requerida:
+• Certificado de Inscripción (NIT)
+• Cédula de identidad del propietario o representante legal
+• Respaldo de cuenta bancaria boliviana
+Proceso de afiliación:
+1. Solicitud en línea o presencial
+2. Verificación de documentos
+3. Firma de contrato de adquirencia
+4. Configuración técnica (credenciales API)
+5. Pruebas en ambiente de desarrollo
+6. Paso a producción
+2.5.6 Integración Técnica
+2.5.6.1 Credenciales y Configuración
+// Variables de entorno requeridas
+const config = {
+merchantId: process.env.CYBERSOURCE_MERCHANT_ID,
+apiKeyId: process.env.CYBERSOURCE_API_KEY_ID,
+secretKey: process.env.CYBERSOURCE_SECRET_KEY,
+environment: process.env.NODE_ENV === 'production'
+? 'production'
+: 'sandbox'
+};
+
+2.5.6.2 Manejo de Webhooks
+CyberSource notifica eventos mediante webhooks:
+// Endpoint para recibir notificaciones
+app.post('/api/webhooks/cybersource', async (req, res) => {
+const signature = req.headers['x-cybersource-signature'];
+// Verificar firma del webhook
+if (!verifySignature(req.body, signature)) {
+return res.status(401).send('Invalid signature');
+}
+const { transactionId, status, amount } = req.body;
+// Actualizar estado del pedido
+await actualizarEstadoPedido(transactionId, status);
+
+29
+res.status(200).send('OK');
+});
+
+2.5.7 Comparativa con Pasarelas Internacionales
+| Aspecto | Red Enlace | Stripe | PayPal | |———|————|——–|——–| | Disponibilidad
+Bolivia | Nativa | Limitada | Limitada | | Liquidación | Cuenta local | Cuenta internacional |
+Cuenta PayPal | | Moneda | BOB y USD | USD principalmente | USD | | Regulación | ASFI |
+Internacional | Internacional | | QR nativo | Sí | No | No | | Soporte local | Sí (español) | No |
+No |
+La selección de Red Enlace para este proyecto se justifica por su adaptación al contexto
+boliviano, la liquidación directa en cuenta local y el soporte para pagos QR ampliamente
+adoptados en el país.
+
+30
+Bibliografía (Formato APA)
+
+Autoridad de Supervisión del Sistema Financiero. (2021,). Reglamento para Servicios de Pago
+Móvil e Interoperabilidad mediante Códigos QR. ASFI.
+Bastidas Manzano, A. B. (2020). Destinos Turísticos Inteligentes: Un Análisis de su Origen,
+Evolución y Potencial de Futuro [Doctoral dissertation].
+Estado Plurinacional de Bolivia. (2011,). Ley N.º 164: Ley General de Telecomunicaciones,
+Tecnologías de Información y Comunicación. Gaceta Oficial del Estado Plurinacional de
+Bolivia.
+Flores Ibañez, R. (2016). Sistema de Georreferenciación de Restaurantes en la Ciudad de La
+Paz mediante el uso de Smartphones [Master's thesis].
+Hernández Sampieri, R., Fernández Collado, C., & Baptista Lucio, M. del P. (2014). Metodología
+de la Investigación (6.ª ed.). McGraw-Hill Education.
+Laudon, K. C., & Laudon, J. P. (2020). Sistemas de información gerencial: Administración de la
+empresa digital (16.ª ed.). Pearson Educación.
+OpenAI. (2023). GPT-4 Technical Report. arXiv preprint arXiv:2303.08774.
+Peco Torres, F. (2021). Efecto de las Estrategias Online en las Empresas Hoteleras y Gastronómicas durante la Pandemia COVID-19 [Doctoral dissertation].
+Pressman, R. S., & Maxim, B. R. (2020). Software Engineering: A Practitioner's Approach (9th
+ed.). McGraw-Hill Education.
+Sainz Morales, J. L. (2023). Diseño de un Sistema Productivo Digital para la Cadena de
+Restaurantes "Broaster California" [Master's thesis].
+Schwaber, K., & Sutherland, J. (2020,). La Guía de Scrum: Las Reglas del Juego. https://
+scrumguides.org/
+Sommerville, I. (2016). Software Engineering (10th ed.). Pearson.
+Supabase. (2024,). pgvector: Open-source Vector Similarity Search for Postgres. https://
+supabase.com/docs/guides/database/extensions/pgvector
+Vercel. (2024,). Next.js 14 Documentation: App Router, React Server Components and Server
+Actions. https://nextjs.org/docs
+
+31
+ANEXOS
+
+Anexo A: Diagrama Entrada – Proceso – Salida (E-P-S) de la Situación Actual
+El presente anexo documenta la dinámica operativa tradicional del Restaurante Bambú previa
+a la implementación del sistema web. En la actualidad, los flujos de reservaciones, comandas
+de pedidos y cobros se llevan a cabo mediante registros manuscritos, soporte verbal e interacciones manuales sin un canal digital centralizado.
+Descripción de Flujos de la Situación Actual
+1. Proceso de Reservaciones: El cliente solicita una mesa vía telefónica o presencial. El
+personal consulta de memoria o revisa un cuaderno de notas físico para verificar la disponibilidad, anotando manualmente los datos del cliente, lo que propicia duplicidad de registros
+y riesgo de sobreventa.
+2. Proceso de Pedidos y Comandas: El mesero atiende la mesa y registra los pedidos en
+talonarios de papel. La comanda física se transporta hacia la cocina, generando demoras
+en la preparación e inconsistencias por ilegibilidad o extravío de comandas.
+3. Proceso de Cobro y Cierre de Caja: Al finalizar el consumo, el mesero o cajero suma
+manualmente los ítems en calculadora. Si el cliente paga en efectivo, se entrega cambio
+sin emisión de comprobante digital; si solicita transferencia QR, el cliente debe mostrar su
+pantalla para verificación visual manual. Al finalizar el turno, el cuadre de caja se efectúa
+contrastando los recibos en papel contra el dinero físico, proceso propenso a descuadres.
+
+32
+Diagrama E-P-S de la Situación Actual
+
+Figura 1: Diagrama Entrada – Proceso – Salida (E-P-S) de la Situación Actual
+
+33
+Anexo B: Diagrama de Flujo de Datos (DFD) de la Situación Actual
+El Diagrama de Flujo de Datos (DFD) modela la circulación de la información en las operaciones
+tradicionales del Restaurante Bambú, evidenciando la dependencia de almacenes físicos en
+papel y la desarticulación entre los actores.
+DFD Nivel 0: Diagrama de Contexto de la Situación Actual
+El nivel de contexto representa la interacción global del restaurante con sus entidades externas:
+el Cliente, la Cocina y la Administración/Caja.
+
+Figura 2: DFD Nivel 0 (Diagrama de Contexto) – Situación Actual
+
+DFD Nivel 1: Descomposición de Procesos de la Situación Actual
+El nivel 1 desglosa la operativa en tres procesos independientes que interactúan con almacenes
+de datos manuales (cuadernos y talonarios):
+
+Figura 3: DFD Nivel 1: Descomposición de Procesos de la Situación Actual
+
+34
+Anexo C: Árbol de Problemas del Restaurante Bambú
+El Árbol de Problemas organiza de manera jerárquica las relaciones causa-efecto del Restaurante Bambú, estructurado en tres niveles según la metodología estándar de Marco Lógico:
+causas raíces (nivel inferior), problema central (nodo rector) y efectos directos e indirectos (nivel
+superior).
+Diagrama del Árbol de Problemas
+
+Figura 4: Árbol de Problemas – Restaurante Bambú (Estructura Estándar de Marco Lógico)
+
+35
+Matriz Descriptiva del Árbol de Problemas
+Nivel
+
+Componente
+
+Manifestación en el Restaurante
+Bambú
+
+Efectos Indirectos
+
+Pérdidas y desventaja comercial
+
+Pérdida recurrente de ventas por
+demoras en horas pico e insatisfacción del cliente.
+
+Efectos Directos
+
+Ineficiencia y descontrol
+
+Mesas solapadas, quejas de clientes y dificultades para cuadrar la
+caja diaria.
+
+Problema Central
+
+Desarticulación operativa y tec­ Ausencia de un sistema web
+nológica
+integral de reservas, pedidos,
+POS, pagos y analítica.
+
+Causas Directas
+
+Soportes manuales fragmentados Comandas manuscritas en papel,
+libreta física de reservas y cobros
+no automatizados.
+
+Causas Raíces
+
+Carencia de software e integracio­ Falta de base de datos relacional,
+nes
+pasarela formal Red Enlace y asistente con IA.
+Tabla 2: Matriz Resumen de Causa – Problema – Efecto
+
+36
+Anexo D: Árbol de Objetivos del Proyecto
+El Árbol de Objetivos refleja la situación positiva esperada al resolver las deficiencias diagnosticadas. Estructurado según la metodología estándar de Marco Lógico, transforma las causas
+en medios de intervención (base inferior), el problema en el objetivo central (nodo rector) y los
+efectos en fines o impactos alcanzados (rama superior).
+Diagrama del Árbol de Objetivos
+
+Figura 5: Árbol de Objetivos – Proyecto Restaurante Bambú (Estructura Estándar de Marco
+Lógico)
+
+37
+Matriz Descriptiva del Árbol de Objetivos
+Nivel
+
+Componente
+
+Logro Esperado en el Restaurante Bambú
+
+Fines Últimos
+
+Competitividad y rentabilidad
+
+Crecimiento comercial ordenado,
+eliminación de pérdidas y servicio
+ágil.
+
+Fines Directos
+
+Calidad y control integral
+
+Asignación eficiente de mesas,
+cuentas claras y trazabilidad total
+de órdenes.
+
+Objetivo Central
+
+Implementar el sistema web
+
+Despliegue de la solución tecnológica con reservas, pedidos,
+POS, Red Enlace e IA.
+
+Medios Directos
+
+Medios Fundamentales
+
+Módulos de software especializa­ Reservaciones web, POS digital
+dos
+en salón, cobro homologado y
+asistente con IA.
+Infraestructura tecnológica
+
+Arquitectura en Next.js, Supabase
+PostgreSQL, pgvector y API de
+Red Enlace.
+
+Tabla 3: Matriz Resumen de Medios – Objetivo Central – Fines
+
+38
+Anexo E: Técnicas e Instrumentos de Recolección de Datos
+Este anexo presenta los instrumentos metodológicos aplicados para el levantamiento de requisitos del proyecto: la guía de entrevista dirigida al personal de gestión del restaurante y el
+cuestionario de encuesta aplicado a los comensales.
+E.1 Guía de Entrevista al Personal Clave
+Ficha Técnica de la Entrevista:
+• Dirigido a: Administrador general y encargado de caja del Restaurante Bambú.
+• Objetivo: Diagnosticar la dinámica operativa cotidiana, identificar los cuellos de botella en la
+administración de mesas, toma de pedidos y cobro, y definir los requerimientos funcionales
+prioritarios del nuevo sistema.
+• Lugar y Fecha: Instalaciones del Restaurante Bambú, El Alto, La Paz.
+• Modalidad: Entrevista presencial semiestructurada.
+
+Figura 6: Guía Estructurada de Entrevista al Personal de Gestión
+Cuestionario y Síntesis de Respuestas:
+
+39
+N.º
+
+Pregunta Guía
+
+Resumen de Respuesta / Hallazgo Clave
+
+1
+
+¿Cómo se gestionan actualmente Por llamadas telefónicas y mensajes de
+las reservaciones de mesas?
+WhatsApp. Se anota en un cuaderno, pero cuando
+hay mucha afluencia se cruzan fechas o se olvidan
+registrar datos.
+
+2
+
+¿Qué inconvenientes se presentan Los meseros anotan en talonarios de papel. A
+al tomar los pedidos en el salón? veces la letra no es legible en cocina o se pierden
+comandas, generando retrasos y platos equivocados.
+
+3
+
+¿Cómo se realiza el cobro y qué Principalmente efectivo. Aceptamos transferenmedios de pago aceptan?
+cias por QR bancario personal, pero el cajero debe
+pedir la captura al cliente y verificar en su celular
+si ingresó el dinero, lo cual forma filas.
+
+4
+
+¿Existe algún sistema o registro de Solo se hace un cuadre manual en un cuaderno al
+ventas estructurado?
+final de la jornada sumando las notas. No hay un
+software que almacene el historial.
+
+5
+
+¿Qué consultas son las más fre­ Preguntan qué platos llevan cerdo, qué opciones
+cuentes por parte de los clientes? picantes existen, precios de bebidas y horarios
+de atención. El personal pasa bastante tiempo
+respondiendo lo mismo.
+
+6
+
+¿Estarían dispuestos a implemen­ Sí, porque daría formalidad y permitiría cobrar con
+tar una pasarela oficial como Red tarjeta de crédito/débito y generar QR automático
+Enlace?
+sin depender de confirmaciones manuales.
+
+7
+
+¿Considera necesario un módulo Sería de gran utilidad para saber qué ingredientes
+que muestre los platos más vendi­ comprar con anticipación y evitar desperdicios.
+dos por horario?
+Tabla 4: Guía y Resultados de la Entrevista Semiestructurada
+
+Conclusión de la Entrevista:
+Conclusión analítica: La entrevista confirma que la operatividad del Restaurante Bambú
+presenta una alta vulnerabilidad debido a la dependencia absoluta de soportes en papel y
+verificaciones manuales. Se evidencia la urgente necesidad de digitalizar las reservaciones
+para evitar sobreventas, integrar un punto de venta (POS) sincronizado con cocina y caja,
+formalizar los cobros mediante la pasarela Red Enlace para agilizar el flujo de caja, e
+incorporar un asistente virtual que descongestione al personal en la resolución de consultas
+recurrentes.
+
+40
+E.2 Formulario de Encuesta Aplicado a Clientes
+Ficha Técnica de la Encuesta:
+• Dirigido a: Clientes habituales y comensales potenciales del Restaurante Bambú en la
+ciudad de El Alto.
+• Objetivo: Cuantificar los hábitos de consumo, la frecuencia de reserva, la preferencia por
+canales de pago digitales y el nivel de aceptación de un asistente virtual interactivo.
+• Muestra: Fueron encuestados 65 comensales (𝑁 = 65), seleccionados mediante muestreo
+no probabilístico por conveniencia en horarios de almuerzo y cena.
+
+41
+
+Figura 7: Cuestionario de Encuesta Aplicado a Comensales
+
+42
+Tabulación de Preguntas y Resultados:
+N.º
+
+Pregunta y Opciones de Respuesta
+
+Frecuencia (𝑓)
+
+Porcentaje
+
+P1 ¿Cómo prefiere realizar una reservación en
+el restaurante?
+a) A través de una página web en tiempo real
+b) Mediante llamada telefónica
+c) Por mensaje de WhatsApp / Redes sociales
+d) Presencialmente al llegar
+
+41
+7
+14
+3
+
+63.1%
+10.8%
+21.5%
+4.6%
+
+P2 ¿Ha experimentado alguna vez retrasos o
+problemas con su reserva o comanda?
+a) Sí, con frecuencia
+b) Ocasionalmente
+c) Rara vez o nunca
+
+18
+34
+13
+
+27.7%
+52.3%
+20.0%
+
+P3 ¿Qué método de pago prefiere utilizar al consumir en el restaurante?
+a) Código QR electrónico bancario
+b) Tarjeta de débito o crédito
+c) Efectivo
+
+36
+17
+12
+
+55.4%
+26.2%
+18.4%
+
+P4 ¿Le gustaría consultar un asistente interactivo sobre ingredientes, alérgenos y menú?
+a) Sí, me facilitaría mucho la elección
+b) Tal vez, si es rápido y fácil de usar
+c) Prefiero preguntar directamente al mesero
+
+44
+15
+6
+
+67.7%
+23.1%
+9.2%
+
+P5 ¿Considera que un sistema web moderno
+mejoraría la imagen y servicio del local?
+a) Totalmente de acuerdo
+b) De acuerdo
+c) Indiferente o en desacuerdo
+
+52
+11
+2
+
+80.0%
+16.9%
+3.1%
+
+Tabla 5: Tabulación de Resultados de la Encuesta a Comensales (𝑁 = 65)
+
+43
+
+Figura 8: Distribución Porcentual del Canal Preferido de Reservación (Pregunta 1)
+Conclusión de la Encuesta:
+Conclusión analítica: Los datos recabados de los 65 comensales encuestados demuestran una clara predisposición hacia la transformación digital del Restaurante Bambú. Un
+63.1% de los usuarios prefiere reservar mesa mediante una plataforma web autónoma,
+mientras que el 81.6% opta por métodos de pago electrónicos (55.4% mediante QR y 26.2%
+mediante tarjeta). Asimismo, un contundente 67.7% valora positivamente contar con un
+asistente conversacional para resolver consultas sobre el menú. Estos resultados justifican
+la pertinencia social y comercial del desarrollo del sistema propuesto.
+
+44
+Anexo F: Diagrama de Tecnología Emergente Aplicada
+El proyecto implementa tecnologías emergentes adaptadas al contexto gastronómico de la
+ciudad de El Alto:
+1. Inteligencia Artificial Generativa y Búsqueda Semántica (RAG): Modelos de Lenguaje
+Grande (LLMs) integrados con embeddings vectoriales almacenados en Supabase mediante la extensión pgvector.
+2. Pasarela Financiera Homologada Red Enlace: Procesamiento seguro de cobros mediante tarjetas (normativa PCI-DSS / 3DS) y emisión dinámica de códigos QR Simple interoperables en el sistema financiero boliviano.
+Diagrama Arquitectónico de las Tecnologías Emergentes
+
+Figura 9: Arquitectura en Capas de las Tecnologías Emergentes Aplicadas
+
+45
+Descripción de los Flujos de Tecnología Emergente
+1. Flujo de Búsqueda Semántica con Inteligencia Artificial (RAG):
+• El comensal realiza una consulta informal (ej. «¿Qué opciones tienen para alguien
+vegetariano?»).
+• El orquestador backend convierte el texto de la consulta en un vector matemático utilizando el modelo de embeddings.
+• En Supabase PostgreSQL, mediante la extensión pgvector, se ejecuta una consulta
+con el operador <=> (distancia coseno), identificando los platillos con mayor afinidad
+conceptual.
+• Los datos extraídos se suministran como contexto enriquecido al modelo de lenguaje
+(LLM) mediante Vercel AI SDK, produciendo una respuesta precisa sin alucinaciones.
+2. Flujo Transaccional Financiero (Red Enlace):
+• Al cerrar la venta, el sistema envía una solicitud autenticada a la API de Red Enlace
+CyberSource.
+• El cliente abona con tarjeta (con autenticación 3D Secure) o escanea el código dinámico
+QR Simple.
+• La red bancaria procesa el pago y emite una confirmación firmada criptográficamente
+(webhook) al backend, actualizando automáticamente el estado del pedido y liquidando el
+importe en la cuenta del restaurante.
+
+46
+Anexo G: Especificación Formal y Normalización de la Base de Datos
+Este anexo presenta el diseño formal de la base de datos relacional para el Restaurante Bambú
+implementada sobre PostgreSQL (Supabase), demostrando el cumplimiento de la atomicidad
+de datos, la normalización hasta Tercera Forma Normal (3FN) y el Modelo Entidad-Relación
+(MER).
+G.1 Diagrama Entrada – Proceso – Salida (E-P-S) de la Base de Datos
+
+Figura 10: Diagrama Entrada – Proceso – Salida (E-P-S) de la Base de Datos
+
+47
+G.2 Definición y Descomposición de Datos Atómicos
+El principio de atomicidad establece que un atributo debe contener un valor indivisible dentro
+de su contexto semántico, evitando almacenar conjuntos de datos o campos compuestos en
+una sola columna.
+
+Figura 11: Esquema de Descomposición de Atributos hacia Datos Atómicos
+
+48
+Concepto / Entidad
+Usuario
+Mesa en Salón
+Reserva de Mesa
+Detalle de Comanda
+
+Atributo No Atómico (Evi­ Atributos Atómicos Normalizados
+tado)
+(Aplicados)
+NombreCompleto:
+«David
+Manuel Mamani»
+
+nombres
+
+UbicacionMesa: «Mesa
+Salón Principal»
+
+numero_mesa (INT), zona_salon (VAR­
+
+MomentoReserva:
+«15/11/2025 19:30»
+
+4
+
+(VARCHAR),
+(VARCHAR)
+
+apellidos
+
+CHAR), capacidad (INT)
+fecha
+
+(DATE),
+
+hora_inicio
+
+(TIME),
+
+hora_fin (TIME)
+
+PlatosPedidos: «2 Pique Ma­ Tabla asociativa PEDIDO_ITEM con:
+cho, 3 Refrescos»
+pedido_id,
+producto_id,
+cantidad,
+precio_unitario
+
+Transacción Pago
+
+PagoInfo: «Tarjeta 150 BOB monto_total (DECIMAL), metodo_pago
+RedEnlace Aprobado»
+(ENUM), codigo_autorizacion (VARCHAR), estado (ENUM)
+
+Tabla 6: Descomposición de Atributos hacia Datos Atómicos
+G.3 Demostración del Proceso de Normalización (1FN, 2FN y 3FN)
+El diseño de la base de datos se sometió al proceso formal de normalización:
+1. Primera Forma Normal (1FN):
+• Regla: Todos los atributos deben contener valores escalares atómicos, existir una clave
+primaria definida y no haber grupos repetitivos.
+• Aplicación: En lugar de almacenar listas de platillos dentro de PEDIDO, se formalizó la
+entidad PEDIDO_ITEM. Cada columna (cantidad, precio_unitario) alberga un único valor
+escalar indivisible.
+2. Segunda Forma Normal (2FN):
+• Regla: Debe encontrarse en 1FN y ningún atributo no clave debe depender parcialmente
+de una clave primaria compuesta (dependencia funcional completa).
+• Aplicación: En la tabla PEDIDO_ITEM, cuya clave primaria es (pedido_id, producto_id),
+los datos descriptivos del platillo (nombre, descripcion) dependen solo de producto_id.
+Por ende, se aíslan en la tabla PRODUCTO. En PEDIDO_ITEM solo residen los atributos que
+dependen de la combinación completa: cantidad y precio_unitario_historico.
+3. Tercera Forma Normal (3FN):
+• Regla: Debe encontrarse en 2FN y no deben existir dependencias funcionales transitivas
+(ningún atributo no clave depende de otro atributo no clave: 𝐴 → 𝐵 y 𝐵 → 𝐶).
+• Aplicación: En PRODUCTO, la descripción de categoría dependía de categoria_id. Se creó
+la tabla CATEGORIA (id, nombre, descripcion) para erradicar la transitividad. En RESERVACION,
+no se duplican nombres del cliente, sino que se referencia la clave foránea usuario_id.
+
+49
+
+Figura 12: Diagrama Secuencial del Proceso de Normalización Relacional (1FN, 2FN y 3FN)
+
+50
+G.4 Modelo Entidad-Relación (MER) Normalizado
+El siguiente diagrama formal representa las entidades, claves primarias (PK), claves foráneas
+(FK) y cardinalidades de la base de datos en 3FN con su extensión vectorial:
+
+Figura 13: Modelo Entidad-Relación (MER) Físico Normalizado con Cardinalidades 1:N
+
+51
+Anexo H: Diagrama de Contexto de la Propuesta Tecnológica (DFD Nivel 0)
+El Diagrama de Contexto (DFD Nivel 0) modela los límites del Sistema Web de Gestión
+para el Restaurante Bambú y sus flujos de datos con los actores operativos y los servicios
+tecnológicos externos integrados.
+DFD Nivel 0: Arquitectura de Contexto de la Solución Propuesta
+
+7. Comanda digital en tiempo real
+
+1. Solicitud reserva / Pedido / Consulta
+
+CLIENTE / COMENSAL
+
+COCINA
+(Pantalla KDS)
+2. Confirmación / Menú digital / Factura
+
+3. Comanda de mesa / Solicitud cobro
+
+0.0
+
+9. Petición cobro QR / Token
+
+SISTEMA WEB INTEGRAL
+RESTAURANTE BAMBÚ
+
+PERSONAL SALA /
+CAJA
+(Terminal POS)
+4. Estado disponibilidad / Cierre mesa
+
+ADMINISTRACIÓN /
+GERENCIA
+
+8. Notificación plato preparado
+
+5. Parámetros de menú y aforo
+
+6. Reportes y analítica de demanda
+
+(Gestión de Reservas, POS, Facturación
+QR,
+Chatbot Inteligente y Analítica Histórica)
+
+PASARELA RED ENLACE
+(Cobros QR Simple)
+10. Confirmación pago / Webhook
+
+11. Contexto embeddings de carta
+
+12. Respuesta conversacional RAG
+
+SERVICIO IA GENERATIVA
+(OpenAI API / RAG)
+
+Figura 14: Diagrama de Contexto (DFD Nivel 0) – Propuesta Tecnológica del Sistema Web del
+Restaurante Bambú
+Nota de interpretación técnica: A diferencia del modelo tradicional dependiente de registros físicos en papel, el sistema propuesto
+centraliza todas las transacciones bajo una arquitectura digital web integrada. El proceso rector 0.0 articula en tiempo real la
+interacción del cliente con el piso de venta (POS) y la cocina (KDS), conectándose externamente con la pasarela bancaria Red
+Enlace mediante protocolos seguros HTTPS para el procesamiento de cobros QR Simple y con la API de OpenAI mediante
+recuperación aumentada por generación (RAG) para la atención automatizada ininterrumpida.
+
+

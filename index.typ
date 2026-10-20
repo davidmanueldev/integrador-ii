@@ -1,5 +1,5 @@
 // Archivo principal del proyecto
-// Formato alineado a la GUIA_PROYECTO_INTEGRADOR_UNIFRANZ.md
+// Formato alineado a la Estructura Oficial de Proyecto de Grado - UNIFRANZ
 
 #import "config/apa-setup.typ": *
 #import "config/formato.typ": *
@@ -71,46 +71,32 @@
 #counter(page).update(1)
 #counter(heading).update(0)
 
-// CAPÍTULO I: MARCO INTRODUCTORIO
+// I. CAPÍTULO I: GENERALIDADES
 #include "capitulo1/capitulo1.typ"
 #pagebreak()
 
-// CAPÍTULO II: DISEÑO TEÓRICO DE LA INVESTIGACIÓN
-#include "capitulo2/capitulo2.typ"
-#pagebreak()
-
-// CAPÍTULO III: JUSTIFICACIÓN, ALCANCES Y APORTES
-#include "capitulo3/capitulo3.typ"
-#pagebreak()
-
-// CAPÍTULO IV: MARCO TEÓRICO
+// II. CAPÍTULO II: MARCO TEÓRICO
 #include "capitulo4/capitulo4.typ"
 #pagebreak()
 
-// CAPÍTULO V: DISEÑO METODOLÓGICO
-#include "capitulo5/capitulo5.typ"
-#pagebreak()
+// NOTA METODOLÓGICA:
+// Los capítulos subsiguientes del Proyecto de Grado (Capítulo III: Marco Práctico,
+// Capítulo IV: Factibilidad, Capítulo V: Conclusiones y Cronograma de Actividades)
+// se encuentran íntegramente preservados en sus directorios para las siguientes
+// fases de revisión del proyecto.
+//
+// #include "capitulo6/capitulo6.typ"
+// #pagebreak()
+// #include "capitulo7/capitulo7.typ"
+// #pagebreak()
+// #include "capitulo8/capitulo8.typ"
+// #pagebreak()
+// #include "anexos/cronograma.typ"
+// #pagebreak()
 
-// CAPÍTULO VI: ESTUDIO DE FACTIBILIDAD
-#include "capitulo6/capitulo6.typ"
-#pagebreak()
-
-// CAPÍTULO VII: INGENIERÍA DEL PROYECTO
-#include "capitulo7/capitulo7.typ"
-#pagebreak()
-
-// CAPÍTULO VIII: CONCLUSIONES Y RECOMENDACIONES
-#include "capitulo8/capitulo8.typ"
-#pagebreak()
-
-// BIBLIOGRAFÍA
+// BIBLIOGRAFÍA (FORMATO APA 7.ª EDICIÓN)
 #include "referencias/bibliografia.typ"
 #pagebreak()
 
-// ANEXOS
+// ANEXOS (ESTRICTAMENTE LOS 5 REQUERIDOS)
 #include "anexos/anexos.typ"
-#pagebreak()
-
-// CRONOGRAMA DE ACTIVIDADES
-#include "anexos/cronograma.typ"
-#pagebreak()

@@ -1,26 +1,39 @@
 // Archivo principal de Anexos
-// Integra los anexos requeridos para el proyecto según la guía institucional
+// Integra la totalidad de los anexos metodológicos y técnicos del proyecto
 
 = ANEXOS
 
+#set heading(numbering: none)
 #v(1em)
 
+// Anexo A: Diagrama Entrada – Proceso – Salida (E-P-S) de la Situación Actual
 #include "anexo_a_eps_actual.typ"
 #pagebreak()
 
+// Anexo B: Diagrama de Flujo de Datos (DFD) de la Situación Actual
 #include "anexo_b_dfd_actual.typ"
 #pagebreak()
 
+// Anexo C: Árbol de Problemas del Restaurante Bambú
 #include "anexo_c_arbol_problemas.typ"
 #pagebreak()
 
+// Anexo D: Árbol de Objetivos del Proyecto
 #include "anexo_d_arbol_objetivos.typ"
 #pagebreak()
 
+// Anexo E: Técnicas e Instrumentos de Recolección de Datos
 #include "anexo_e_recoleccion_datos.typ"
 #pagebreak()
 
+// Anexo F: Arquitectura de Tecnologías Emergentes
 #include "anexo_f_tecnologia_emergente.typ"
 #pagebreak()
 
+// Anexo G: Base de Datos, Normalización y Modelo Entidad-Relación
 #include "anexo_g_base_datos.typ"
+#pagebreak()
+
+// Anexo H: Diagrama de Contexto de la Propuesta Tecnológica (DFD Nivel 0)
+#include "anexo_propuesta_contexto.typ"
+

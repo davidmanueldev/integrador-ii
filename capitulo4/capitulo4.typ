@@ -1,9 +1,9 @@
-// Portada del Capítulo IV
+// Portada del Capítulo II: Marco Teórico
 #set page(numbering: none)
-#place(top, hide[= CAPÍTULO IV: MARCO TEÓRICO])
+#place(top, hide[= CAPÍTULO II: MARCO TEÓRICO])
 #align(center + horizon)[
   #text(size: 24pt, weight: "bold")[
-    CAPÍTULO IV: \
+    CAPÍTULO II: \
     MARCO TEÓRICO
   ]
 ]

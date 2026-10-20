@@ -14,7 +14,13 @@ Este anexo presenta los instrumentos metodológicos aplicados para el levantamie
 - *Lugar y Fecha:* Instalaciones del Restaurante Bambú, El Alto, La Paz.
 - *Modalidad:* Entrevista presencial semiestructurada.
 
-#v(0.5em)
+#v(0.8em)
+#figure(
+  image("../diagramas_png/Diagrama 9_ Entrevista y encuesta (Anexo E) Entrevista (E.1).png", width: 90%),
+  caption: [Guía Estructurada de Entrevista al Personal de Gestión],
+)
+
+#v(1em)
 *Cuestionario y Síntesis de Respuestas:*
 
 #figure(
@@ -50,7 +56,14 @@ Este anexo presenta los instrumentos metodológicos aplicados para el levantamie
 - *Objetivo:* Cuantificar los hábitos de consumo, la frecuencia de reserva, la preferencia por canales de pago digitales y el nivel de aceptación de un asistente virtual interactivo.
 - *Muestra:* Fueron encuestados *65 comensales* ($N = 65$), seleccionados mediante muestreo no probabilístico por conveniencia en horarios de almuerzo y cena.
 
-#v(0.5em)
+#v(0.8em)
+#figure(
+  image("../diagramas_png/Encuesta (E.2).png", height: 16cm),
+  caption: [Cuestionario de Encuesta Aplicado a Comensales],
+)
+
+#pagebreak()
+
 *Tabulación de Preguntas y Resultados:*
 
 #figure(
@@ -114,6 +127,12 @@ Este anexo presenta los instrumentos metodológicos aplicados para el levantamie
       3.1%],
   ),
   caption: [Tabulación de Resultados de la Encuesta a Comensales ($N = 65$)],
+)
+
+#v(0.8em)
+#figure(
+  image("../diagramas_png/Gráficos de resultados (opcionales) N1.png", width: 55%),
+  caption: [Distribución Porcentual del Canal Preferido de Reservación (Pregunta 1)],
 )
 
 #v(0.5em)
