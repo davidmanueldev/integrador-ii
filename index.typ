@@ -42,13 +42,6 @@
 )
 #pagebreak()
 
-// ÍNDICE DE CUADROS
-#outline(
-  title: [Índice de Cuadros],
-  target: figure.where(kind: "cuadro"),
-)
-#pagebreak()
-
 // ÍNDICE DE FIGURAS
 #outline(
   title: [Índice de Figuras],

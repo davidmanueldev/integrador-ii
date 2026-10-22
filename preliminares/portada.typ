@@ -23,13 +23,13 @@
       #v(1cm)
 
       #text(weight: "bold", size: 18pt)[
-        "SISTEMA WEB DE GESTIÓN DE RESERVACIONES, PEDIDOS Y PUNTO DE VENTA CON INTEGRACIÓN DE RED ENLACE, IA GENERATIVA Y ANALÍTICA DE DEMANDA PARA EL RESTAURANTE BAMBÚ"
+        "SISTEMA WEB PARA LA GESTIÓN DE RESERVACIONES, PEDIDOS Y VENTAS CON ASISTENTE CONVERSACIONAL BASADO EN INTELIGENCIA ARTIFICIAL GENERATIVA"
       ]
 
       #v(1cm)
 
       #text(weight: "bold", size: 16pt)[
-        CASO: Restaurante Bambú
+        CASO: RESTAURANTE BAMBÚ
       ]
 
       #align(center)[
@@ -43,7 +43,7 @@
 
       #text(weight: "bold", size: 12pt)[
         EL ALTO – BOLIVIA\
-        2025
+        2026
       ]
     ]
   ],

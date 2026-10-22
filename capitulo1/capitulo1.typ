@@ -84,7 +84,7 @@ En concordancia con la situación problemática identificada, se formula la sigu
 #align(center)[
   #block(width: 90%, stroke: 1pt + rgb("#1976d2"), fill: rgb("#e8f0fe"), radius: 4pt, inset: 12pt)[
     #text(weight: "bold", size: 11pt)[
-      ¿Cómo implementar un sistema web de gestión de reservaciones, pedidos y punto de venta con integración de pasarela de pagos, analítica histórica e inteligencia artificial generativa, que centralice y modernice las operaciones del Restaurante Bambú?
+      ¿Cómo desarrollar un sistema web para la gestión de reservaciones, pedidos y ventas con asistente conversacional basado en inteligencia artificial generativa, que centralice y modernice los procesos operativos del Restaurante Bambú?
     ]
   ]
 ]
@@ -97,7 +97,7 @@ En concordancia con la situación problemática identificada, se formula la sigu
 #align(center)[
   #block(width: 90%, stroke: 1pt + rgb("#2e7d32"), fill: rgb("#e8f5e9"), radius: 4pt, inset: 12pt)[
     #text(weight: "bold", size: 11pt)[
-      Implementar un sistema web para la gestión de reservaciones, pedidos y punto de venta del Restaurante Bambú, integrando pagos electrónicos mediante Red Enlace, un asistente conversacional basado en inteligencia artificial generativa y herramientas de analítica de demanda, con la finalidad de centralizar los procesos operativos, facilitar la atención al cliente y generar información analítica basada en los datos operacionales para apoyar la toma de decisiones.
+      Desarrollar un sistema web para la gestión de reservaciones, pedidos y ventas del Restaurante Bambú, incorporando un asistente conversacional basado en inteligencia artificial generativa, con la finalidad de centralizar los procesos operativos, optimizar la atención al cliente y proporcionar información analítica que apoye la toma de decisiones administrativas.
     ]
   ]
 ]
