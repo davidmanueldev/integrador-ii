@@ -4,11 +4,11 @@
 
 Los chatbots han experimentado una transformación radical en la última década. Los sistemas tradicionales, basados en árboles de decisión y reglas predefinidas, ofrecían respuestas limitadas y frecuentemente frustraban a los usuarios al no comprender variaciones en el lenguaje natural. Estos sistemas requerían anticipar cada posible consulta del usuario, resultando en experiencias rígidas e insatisfactorias.
 
-La aparición de los Grandes Modelos de Lenguaje (LLMs) como GPT-4, Claude 3 y Gemini ha revolucionado este campo. Estos modelos, entrenados con billones de tokens de texto, demuestran una comprensión profunda del contexto, la intención y las sutilezas del lenguaje humano. Para el sector gastronómico, esto significa poder atender consultas complejas como "¿tienen algo vegetariano que no sea muy picante?" o "quiero algo similar al plato que pedí la semana pasada", interpretando correctamente las preferencias implícitas del cliente.
+La aparición de los Grandes Modelos de Lenguaje (LLMs) como GPT-4, Claude 3 y Gemini ha revolucionado este campo @jurafsky2024, @openai2023. Estos modelos, entrenados con billones de tokens de texto, demuestran una comprensión profunda del contexto, la intención y las sutilezas del lenguaje humano. Para el sector gastronómico, esto significa poder atender consultas complejas como "¿tienen algo vegetariano que no sea muy picante?" o "quiero algo similar al plato que pedí la semana pasada", interpretando correctamente las preferencias implícitas del cliente.
 
 === Generación Aumentada por Recuperación (RAG)
 
-A pesar de sus capacidades, los LLMs presentan limitaciones importantes: su conocimiento está congelado en la fecha de entrenamiento y no tienen acceso a datos privados o específicos del negocio. La técnica de Generación Aumentada por Recuperación (RAG) resuelve estas limitaciones combinando la capacidad generativa del modelo con información actualizada recuperada de fuentes externas.
+A pesar de sus capacidades, los LLMs presentan limitaciones importantes: su conocimiento está congelado en la fecha de entrenamiento y no tienen acceso a datos privados o específicos del negocio. La técnica de Generación Aumentada por Recuperación (RAG), propuesta formalmente por #cite(<lewis2020>, form: "prose"), resuelve estas limitaciones combinando la capacidad generativa del modelo con información factual actualizada y recuperada de fuentes externas.
 
 El proceso RAG consta de tres etapas fundamentales:
 
@@ -22,7 +22,7 @@ El proceso RAG consta de tres etapas fundamentales:
 
 Los embeddings son representaciones vectoriales densas que capturan relaciones semánticas entre palabras y frases. A diferencia de la búsqueda por palabras clave, la búsqueda semántica mediante embeddings comprende que "pollo a la parrilla" está relacionado con "aves asadas" aunque no compartan términos exactos.
 
-Para este proyecto se utilizan embeddings de OpenAI (modelo `text-embedding-3-small`) que generan vectores de 1536 dimensiones. Estos vectores se almacenan en PostgreSQL utilizando la extensión pgvector, integrada nativamente en Supabase. Esta arquitectura permite:
+Para este proyecto se utilizan embeddings de OpenAI (modelo `text-embedding-3-small`) @openai2023 que generan vectores de 1536 dimensiones. Estos vectores se almacenan en PostgreSQL utilizando la extensión pgvector @supabase2024, integrada nativamente en Supabase. Esta arquitectura permite:
 
 - *Búsqueda por similitud:* Encontrar platillos semánticamente relacionados con la consulta del usuario.
 - *Recomendaciones personalizadas:* Identificar platillos similares a los preferidos históricamente por el cliente.
@@ -30,7 +30,7 @@ Para este proyecto se utilizan embeddings de OpenAI (modelo `text-embedding-3-sm
 
 === Vercel AI SDK
 
-El Vercel AI SDK proporciona una abstracción unificada para trabajar con múltiples proveedores de IA (OpenAI, Anthropic, Google) en aplicaciones React y Next.js. Sus características principales incluyen:
+El Vercel AI SDK proporciona una abstracción unificada para trabajar con múltiples proveedores de IA (OpenAI, Anthropic, Google) en aplicaciones React y Next.js @vercel2024. Sus características principales incluyen:
 
 - *Streaming de respuestas:* Las respuestas del modelo se transmiten token por token, mejorando la experiencia de usuario al mostrar el texto progresivamente.
 - *Hooks de React:* Componentes como `useChat` y `useCompletion` simplifican la integración del chatbot en la interfaz.

@@ -10,15 +10,15 @@ Los sistemas de recomendación predicen las preferencias del usuario basándose 
 enfoques:
 Filtrado Colaborativo
 • Recomienda basándose en usuarios con gustos similares
-• «Usuarios que pidieron X también pidieron Y»
+• Usuarios que pidieron X también pidieron Y
 • Requiere datos históricos de múltiples usuarios
 Filtrado Basado en Contenido
 • Recomienda basándose en características de los productos
-• «Si te gustó este platillo picante, te puede gustar este otro»
+• Si te gustó este platillo picante, te puede gustar este otro
 • Funciona con datos de un solo usuario
 Sistemas Híbridos
 • Combinan ambos enfoques
-• Más robustos ante el problema de «cold start»
+• Más robustos ante el problema de cold start
 2.3.2.2 Implementación para Restaurantes
 En el contexto de un restaurante, el sistema de recomendación considera:
 interface PreferenciasCliente {
@@ -121,8 +121,8 @@ experiencias rígidas e insatisfactorias.
 La aparición de los Grandes Modelos de Lenguaje (LLMs) como GPT-4, Claude 3 y
 Gemini ha revolucionado este campo. Estos modelos, entrenados con billones de tokens de
 texto, demuestran una comprensión profunda del contexto, la intención y las sutilezas del lenguaje humano. Para el sector gastronómico, esto significa poder atender consultas complejas
-como «¿tienen algo vegetariano que no sea muy picante?» o «quiero algo similar al plato que
-pedí la semana pasada», interpretando correctamente las preferencias implícitas del cliente.
+como ¿tienen algo vegetariano que no sea muy picante? o quiero algo similar al plato que
+pedí la semana pasada, interpretando correctamente las preferencias implícitas del cliente.
 2.4.2 Generación Aumentada por Recuperación (RAG)
 A pesar de sus capacidades, los LLMs presentan limitaciones importantes: su conocimiento
 está congelado en la fecha de entrenamiento y no tienen acceso a datos privados o específicos
@@ -142,7 +142,7 @@ al LLM, permitiéndole generar respuestas precisas y fundamentadas en informaci�
 2.4.3 Embeddings y Búsqueda Semántica
 Los embeddings son representaciones vectoriales densas que capturan relaciones semánticas
 entre palabras y frases. A diferencia de la búsqueda por palabras clave, la búsqueda semántica
-mediante embeddings comprende que «pollo a la parrilla» está relacionado con «aves asadas»
+mediante embeddings comprende que pollo a la parrilla está relacionado con aves asadas
 aunque no compartan términos exactos.
 Para este proyecto se utilizan embeddings de OpenAI (modelo text-embedding-3-small)
 que generan vectores de 1536 dimensiones. Estos vectores se almacenan en PostgreSQL utilizando la extensión pgvector, integrada nativamente en Supabase. Esta arquitectura permite:
@@ -172,9 +172,9 @@ ingredientes, alérgenos, tiempo de preparación y maridajes sugeridos.
 • Acciones disponibles: Capacidad de consultar disponibilidad de mesas, verificar horarios
 y proporcionar recomendaciones personalizadas.
 Esta implementación permite interacciones naturales como:
-• «¿Qué me recomiendas si me gustó el lomo saltado?»
-• «¿Tienen opciones sin gluten para el almuerzo del domingo?»
-• «¿A qué hora tienen mesa disponible para 4 personas este sábado?»
+• ¿Qué me recomiendas si me gustó el lomo saltado?
+• ¿Tienen opciones sin gluten para el almuerzo del domingo?
+• ¿A qué hora tienen mesa disponible para 4 personas este sábado?
 El sistema responde con información precisa y actualizada, mejorando significativamente la
 experiencia del cliente y reduciendo la carga operativa del personal de atención.
 2.5 Pasarelas de Pago en Bolivia
@@ -707,8 +707,8 @@ Figura 9: Arquitectura en Capas de las Tecnologías Emergentes Aplicadas
 45
 Descripción de los Flujos de Tecnología Emergente
 1. Flujo de Búsqueda Semántica con Inteligencia Artificial (RAG):
-• El comensal realiza una consulta informal (ej. «¿Qué opciones tienen para alguien
-vegetariano?»).
+• El comensal realiza una consulta informal (ej. ¿Qué opciones tienen para alguien
+vegetariano?).
 • El orquestador backend convierte el texto de la consulta en un vector matemático utilizando el modelo de embeddings.
 • En Supabase PostgreSQL, mediante la extensión pgvector, se ejecuta una consulta
 con el operador <=> (distancia coseno), identificando los platillos con mayor afinidad
@@ -753,18 +753,18 @@ Atributo No Atómico (Evi­ Atributos Atómicos Normalizados
 tado)
 (Aplicados)
 NombreCompleto:
-«David
-Manuel Mamani»
+David
+Manuel Mamani
 
 nombres
 
-UbicacionMesa: «Mesa
-Salón Principal»
+UbicacionMesa: Mesa
+Salón Principal
 
 numero_mesa (INT), zona_salon (VAR­
 
 MomentoReserva:
-«15/11/2025 19:30»
+15/11/2025 19:30
 
 4
 
@@ -784,8 +784,8 @@ hora_inicio
 
 hora_fin (TIME)
 
-PlatosPedidos: «2 Pique Ma­ Tabla asociativa PEDIDO_ITEM con:
-cho, 3 Refrescos»
+PlatosPedidos: 2 Pique Ma­ Tabla asociativa PEDIDO_ITEM con:
+cho, 3 Refrescos
 pedido_id,
 producto_id,
 cantidad,
@@ -793,8 +793,8 @@ precio_unitario
 
 Transacción Pago
 
-PagoInfo: «Tarjeta 150 BOB monto_total (DECIMAL), metodo_pago
-RedEnlace Aprobado»
+PagoInfo: Tarjeta 150 BOB monto_total (DECIMAL), metodo_pago
+RedEnlace Aprobado
 (ENUM), codigo_autorizacion (VARCHAR), estado (ENUM)
 
 Tabla 6: Descomposición de Atributos hacia Datos Atómicos

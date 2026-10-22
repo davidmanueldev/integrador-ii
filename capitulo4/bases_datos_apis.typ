@@ -2,9 +2,9 @@
 
 === PostgreSQL y Supabase
 
-PostgreSQL es un sistema de gestión de bases de datos relacional de código abierto, reconocido por su robustez, extensibilidad y cumplimiento con estándares SQL. A diferencia de bases de datos NoSQL como MongoDB, PostgreSQL ofrece transacciones ACID completas, integridad referencial y un sistema de tipos rico que garantiza la consistencia de los datos críticos del negocio.
+PostgreSQL es un sistema de gestión de bases de datos relacional de código abierto @postgresql2024, reconocido por su robustez, extensibilidad y cumplimiento con estándares SQL. A diferencia de bases de datos NoSQL como MongoDB, PostgreSQL ofrece transacciones ACID completas, integridad referencial y un sistema de tipos rico que garantiza la consistencia de los datos críticos del negocio.
 
-Supabase proporciona una plataforma Backend-as-a-Service (BaaS) construida sobre PostgreSQL, ofreciendo:
+Supabase proporciona una plataforma Backend-as-a-Service (BaaS) construida sobre PostgreSQL @supabase2024, ofreciendo:
 
 - *Base de datos PostgreSQL gestionada:* Instancias dedicadas con backups automáticos, réplicas de lectura y escalado vertical.
 - *Autenticación integrada:* Sistema completo de auth con soporte para email/password, OAuth (Google, Facebook) y magic links.
@@ -14,7 +14,7 @@ Supabase proporciona una plataforma Backend-as-a-Service (BaaS) construida sobre
 
 === Modelo de Datos Relacional
 
-El esquema de base de datos se diseña siguiendo principios de normalización para eliminar redundancias y garantizar integridad. Las entidades principales del sistema incluyen:
+El esquema de base de datos se diseña siguiendo principios formales de normalización relacional (hasta Tercera Forma Normal) para eliminar redundancias y garantizar la integridad referencial de los datos @pressman2020. Las entidades principales del sistema incluyen:
 
 *Gestión de Usuarios y Autenticación:*
 - `users`: Perfiles de usuarios sincronizados con Supabase Auth, incluyendo nombre, teléfono y preferencias.
@@ -79,7 +79,7 @@ Las ventajas de Prisma sobre queries SQL directas incluyen:
 
 === Diseño de API con Next.js App Router
 
-Next.js 14 introduce el App Router con Route Handlers, un sistema moderno para construir APIs que aprovecha las capacidades de React Server Components. Los endpoints se definen como archivos en la estructura de carpetas:
+Next.js 14 introduce el App Router con Route Handlers, un sistema moderno para construir APIs bajo los principios de arquitectura RESTful @richardson2013 que aprovecha las capacidades de React Server Components @vercel2024. Los endpoints se definen como archivos en la estructura de carpetas:
 
 ```
 app/

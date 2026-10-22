@@ -46,12 +46,12 @@ El Restaurante Bambú es un emprendimiento gastronómico establecido en la ciuda
 Para fundamentar la propuesta, se examinaron investigaciones previas en los ámbitos internacional, nacional y local:
 
 *Nivel Internacional:*
-- Bastidas Manzano (2020), en su tesis doctoral _"Destinos Turísticos Inteligentes: Un Análisis de su Origen, Evolución y Potencial de Futuro"_ por la Universidad de Granada (España), analiza cómo la incorporación integrada de sistemas de información, analítica de datos e inteligencia artificial fortalece la experiencia del usuario en el sector de servicios y restauración, concluyendo que la unificación de canales digitales incrementa la fidelización y optimiza la productividad del negocio.
-- Peco Torres (2021), en su investigación doctoral _"Efecto de las Estrategias Online en las Empresas Hoteleras y Gastronómicas durante la Pandemia COVID-19"_ (Universidad de Granada), demuestra empíricamente que la digitalización de reservaciones y la adopción de canales de interacción en tiempo real reducen la fricción del cliente y mejoran la rentabilidad operativa.
+- #cite(<bastidas2020>, form: "prose"), en su tesis doctoral _"Destinos Turísticos Inteligentes: Un Análisis de su Origen, Evolución y Potencial de Futuro"_ por la Universidad de Granada (España), analiza cómo la incorporación integrada de sistemas de información, analítica de datos e inteligencia artificial fortalece la experiencia del usuario en el sector de servicios y restauración, concluyendo que la unificación de canales digitales incrementa la fidelización y optimiza la productividad del negocio.
+- #cite(<peco2021>, form: "prose"), en su investigación doctoral _"Efecto de las Estrategias Online en las Empresas Hoteleras y Gastronómicas durante la Pandemia COVID-19"_ (Universidad de Granada), demuestra empíricamente que la digitalización de reservaciones y la adopción de canales de interacción en tiempo real reducen la fricción del cliente y mejoran la rentabilidad operativa.
 
 *Nivel Nacional:*
-- Sainz Morales (2023), en su proyecto de grado _"Diseño de un Sistema Productivo Digital para la Cadena de Restaurantes 'Broaster California'"_ (UMSA, La Paz), diseñó una plataforma web para el control de pedidos, inventarios y ventas en sucursales. Aunque demostró la viabilidad de modernizar negocios locales, su enfoque no integró pasarelas de pago automatizadas ni asistentes inteligentes basados en IA generativa.
-- Flores Ibañez (2016), en su trabajo _"Sistema de Georreferenciación de Restaurantes en la Ciudad de La Paz mediante el uso de Smartphones"_ (UMSA), desarrolló una solución móvil orientada a la localización de establecimientos gastronómicos, validando la receptividad positiva de la población local hacia el consumo digital, aunque sin abarcar los procesos transaccionales ni la gestión interna del salón.
+- #cite(<sainz2023>, form: "prose"), en su proyecto de grado _"Diseño de un Sistema Productivo Digital para la Cadena de Restaurantes 'Broaster California'"_ (UMSA, La Paz), diseñó una plataforma web para el control de pedidos, inventarios y ventas en sucursales. Aunque demostró la viabilidad de modernizar negocios locales, su enfoque no integró pasarelas de pago automatizadas ni asistentes inteligentes basados en IA generativa.
+- #cite(<flores2016>, form: "prose"), en su trabajo _"Sistema de Georreferenciación de Restaurantes en la Ciudad de La Paz mediante el uso de Smartphones"_ (UMSA), desarrolló una solución móvil orientada a la localización de establecimientos gastronómicos, validando la receptividad positiva de la población local hacia el consumo digital, aunque sin abarcar los procesos transaccionales ni la gestión interna del salón.
 
 *Nivel Local (El Alto):*
 A nivel local en la ciudad de El Alto, los diagnósticos comerciales revelan que más del 85% de los restaurantes operan sin un sistema informático centralizado, gestionando sus reservas en cuadernos físicos y dependiendo del efectivo o de comprobantes de pago por transferencia bancaria que requieren validación visual manual. Esta brecha pone en evidencia la pertinencia de implementar una solución tecnológica formal diseñada para su realidad socioeconómica.
@@ -59,7 +59,9 @@ A nivel local en la ciudad de El Alto, los diagnósticos comerciales revelan que
 == Descripción del Objeto de Estudio
 
 #v(0.8em)
-El objeto de estudio se centra en los procesos de gestión operativa, atención al comensal y administración de ventas del Restaurante Bambú, ubicado en la ciudad de El Alto, Bolivia. Se analiza específicamente la interacción entre el cliente y el personal del restaurante durante el ciclo completo del servicio: la autogestión de reservaciones, la toma de comandas en el salón y su derivación a cocina, el proceso de liquidación y cobro en caja, y la atención de dudas sobre el menú gastronómico. 
+El objeto de estudio se centra en los procesos de gestión operativa, atención al comensal y administración de ventas del Restaurante Bambú, ubicado en la ciudad de El Alto, Bolivia. Se analiza específicamente la interacción entre el cliente y el personal del restaurante durante el ciclo completo del servicio: la autogestión de reservaciones, la toma de comandas en el salón y su derivación a cocina, el proceso de liquidación y cobro en caja, y la atención de dudas sobre el menú gastronómico.
+
+En términos de capacidad e infraestructura operativa, el establecimiento cuenta con un salón de atención compuesto por 12 mesas con una capacidad simultánea estimada de 48 a 55 comensales, atendido por un equipo conformado por un administrador/cajero, dos meseros en salón y dos operarios en cocina. Su afluencia promedio oscila entre 60 y 85 clientes diarios en días de semana, alcanzando picos superiores a 120 comensales durante fines de semana y fechas festivas, momentos en los cuales la congestión por registros manuales, demoras en comandas y conciliación de cobros se intensifica de forma crítica.
 
 Asimismo, la investigación abarca los mecanismos de registro transaccional y control de caja diaria, identificando la viabilidad de integrar pasarelas formales de pago interoperables (Red Enlace / QR Simple) y componentes de inteligencia artificial generativa orientados a la automatización de consultas y al análisis descriptivo del comportamiento histórico de la demanda.
 
@@ -187,7 +189,7 @@ La implementación del sistema web contribuye de manera directa a la sostenibili
 #v(0.8em)
 === Enfoque Metodológico
 
-El presente trabajo adopta un *enfoque metodológico mixto (cualitativo-cuantitativo)*:
+El presente trabajo adopta un *enfoque metodológico mixto (cualitativo-cuantitativo)*, en consonancia con los lineamientos metodológicos de #cite(<hernandez2014>, form: "prose"):
 - *Dimensión cualitativa:* Se analiza la dinámica operativa interna, los hábitos de trabajo del personal y las percepciones de servicio mediante entrevistas semiestructuradas y observación directa in situ.
 - *Dimensión cuantitativa:* Se evalúan datos numéricos provenientes de encuestas estructuradas aplicadas a una muestra representativa de comensales ($N = 65$), así como el registro de tiempos de servicio y transacciones para medir el impacto de la digitalización.
 
@@ -195,7 +197,7 @@ Por su propósito, se enmarca en la *investigación aplicada y tecnológica*, or
 
 === Diseño de la Investigación
 
-El diseño es *no experimental y transversal*, dado que la realidad operativa del restaurante se observa y evalúa en su entorno natural y en un periodo determinado de tiempo, sin manipular artificialmente las variables de estudio.
+El diseño es *no experimental y transversal* @hernandez2014, dado que la realidad operativa del restaurante se observa y evalúa en su entorno natural y en un periodo determinado de tiempo, sin manipular artificialmente las variables de estudio.
 
 *Técnicas e Instrumentos de Recolección de Datos:*
 + *Entrevista Semiestructurada:* Aplicada al administrador y al personal de caja para caracterizar los cuellos de botella en la asignación de mesas y cobros (Anexo E.1).
@@ -204,7 +206,7 @@ El diseño es *no experimental y transversal*, dado que la realidad operativa de
 + *Análisis Documental:* Estudio de las cartas de menú, facturas emitidas y formatos manuales actuales.
 
 *Metodología de Desarrollo de Software (Scrum):*
-Para la ejecución ingenieril del software se selecciona el marco ágil *Scrum*, ideal para proyectos dinámicos que demandan entregas incrementales y validación continua. El ciclo de desarrollo se estructura en cinco sprints:
+Para la ejecución ingenieril del software se selecciona el marco ágil *Scrum* @schwaber2020, complementado con las prácticas de gestión ágil de proyectos descritas por #cite(<cohn2010>, form: "prose") y #cite(<pressman2020>, form: "prose"), ideal para proyectos dinámicos que demandan entregas incrementales y validación continua. El ciclo de desarrollo se estructura en cinco sprints:
 - *Sprint 1:* Análisis detallado, especificación de requerimientos, diseño arquitectónico y modelado relacional de base de datos en Supabase.
 - *Sprint 2:* Implementación de los módulos de autenticación segura, catálogo interactivo de platos y gestión de reservaciones en tiempo real.
 - *Sprint 3:* Construcción del Punto de Venta (POS) para toma de pedidos en sala y su sincronización instantánea con la cocina.
@@ -240,8 +242,9 @@ El proyecto comprende el periodo académico entre *agosto de 2026 y diciembre de
 === Alcance Legal
 
 El desarrollo y despliegue del sistema web se rige bajo la legislación y normativa vigente en el Estado Plurinacional de Bolivia:
-- *Regulación ASFI (Autoridad de Supervisión del Sistema Financiero):* Cumplimiento del Reglamento de Servicios de Pago Móvil e Interoperabilidad de Códigos QR, garantizando la seguridad en transferencias electrónicas y conciliaciones comerciales.
-- *Ley N.º 164 (Ley General de Telecomunicaciones, Tecnologías de Información y Comunicación):* Respeto a los principios de validez de documentos digitales, comercio electrónico y confidencialidad en el tratamiento de datos personales de los clientes.
+- *Regulación ASFI (Autoridad de Supervisión del Sistema Financiero):* Cumplimiento del Reglamento de Servicios de Pago Móvil e Interoperabilidad de Códigos QR @asfi2021, garantizando la seguridad en transferencias electrónicas y conciliaciones comerciales.
+- *Ley N.º 164 (Ley General de Telecomunicaciones, Tecnologías de Información y Comunicación):* Respeto a los principios de validez de documentos digitales, comercio electrónico y confidencialidad en el tratamiento de datos personales de los clientes @ley164.
+- *Ley N.º 1080 (Ley de Ciudadanía Digital):* Alineamiento a los principios de autenticación digital, accesibilidad a plataformas tecnológicas y validez jurídica de actos y transacciones digitales en el país @ley1080.
 - *Normativa Tributaria (Servicio de Impuestos Nacionales - SIN):* Ajuste a los estándares técnicos aplicables a la emisión de comprobantes digitales de venta.
 
 === Aportes de la Investigación

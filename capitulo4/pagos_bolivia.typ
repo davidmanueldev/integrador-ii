@@ -2,16 +2,16 @@
 
 === Contexto del Comercio Electrónico en Bolivia
 
-El comercio electrónico en Bolivia ha experimentado un crecimiento significativo, especialmente después de la pandemia de COVID-19. Sin embargo, el mercado presenta características particulares:
+El comercio electrónico en Bolivia ha experimentado un crecimiento significativo, especialmente después de la pandemia de COVID-19, siguiendo una tendencia de transformación digital de los servicios comerciales y gastronómicos @laudon2022ecommerce, @peco2021. Sin embargo, el mercado presenta características particulares:
 
 - *Preferencia por pagos en efectivo:* Históricamente dominante, aunque en declive
 - *Adopción creciente de pagos QR:* Impulsada por bancos y entidades financieras
 - *Limitada penetración de tarjetas de crédito:* Mayor uso de tarjetas de débito
-- *Regulación estricta:* ASFI supervisa todas las operaciones financieras
+- *Regulación estricta:* ASFI supervisa todas las operaciones financieras @asfi2021
 
 === Red Enlace
 
-Red Enlace es la empresa líder en gestión de medios de pago electrónico en Bolivia, operando como procesador de pagos autorizado y supervisado por la Autoridad de Supervisión del Sistema Financiero (ASFI).
+Red Enlace es la empresa líder en gestión de medios de pago electrónico en Bolivia, operando como procesador de pagos autorizado y supervisado por la Autoridad de Supervisión del Sistema Financiero @asfi2021.
 
 ==== Servicios Principales
 
@@ -73,7 +73,7 @@ Usuario → Checkout del comercio → Redirect a CyberSource → Pago → Callba
 ==== Seguridad
 
 *PCI DSS (Payment Card Industry Data Security Standard)*
-- Red Enlace está certificada en PCI DSS
+- Red Enlace cuenta con certificación bajo el estándar de seguridad PCI DSS v4.0 @pcidss2022
 - Los datos de tarjeta nunca pasan por el servidor del comercio
 - Tokenización de tarjetas para pagos recurrentes
 
@@ -84,7 +84,7 @@ Usuario → Checkout del comercio → Redirect a CyberSource → Pago → Callba
 
 === QR Simple
 
-El QR Simple de Red Enlace es un método de pago mediante código QR estandarizado.
+El QR Simple de Red Enlace es un método de pago mediante código QR estandarizado bajo la reglamentación nacional de pagos móviles e interoperabilidad de la ASFI @asfi2021.
 
 ==== Funcionamiento
 
@@ -183,4 +183,4 @@ app.post('/api/webhooks/cybersource', async (req, res) => {
 | *QR nativo* | Sí | No | No |
 | *Soporte local* | Sí (español) | No | No |
 
-La selección de Red Enlace para este proyecto se justifica por su adaptación al contexto boliviano, la liquidación directa en cuenta local y el soporte para pagos QR ampliamente adoptados en el país.
+La selección de Red Enlace para este proyecto se justifica por su adaptación al contexto boliviano, la liquidación directa en cuenta bancaria local y el soporte para pagos QR ampliamente adoptados en el país @asfi2021, @laudon2022ecommerce.

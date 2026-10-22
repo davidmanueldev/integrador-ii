@@ -2,7 +2,7 @@
 
 === Stack Tecnológico
 
-El proyecto utiliza un stack tecnológico moderno optimizado para el desarrollo de aplicaciones web con funcionalidades de inteligencia artificial, seleccionado por su robustez, escalabilidad y compatibilidad con el ecosistema de servicios cloud.
+El proyecto utiliza un stack tecnológico moderno optimizado para el desarrollo de aplicaciones web con funcionalidades de inteligencia artificial, seleccionado por su robustez, escalabilidad y compatibilidad con el ecosistema de servicios cloud @sommerville2016.
 
 *Next.js 14 y React 18*
 
@@ -13,11 +13,11 @@ Next.js es el framework de React utilizado para el desarrollo frontend y backend
 - *Server Actions:* Mutaciones de datos simplificadas sin necesidad de endpoints separados
 - *Streaming:* Renderizado progresivo para mejor experiencia de usuario
 
-React 18 permite la construcción de interfaces de usuario modulares mediante componentes reutilizables, facilitando el mantenimiento y la escalabilidad del código (Vercel, 2024).
+React 18 permite la construcción de interfaces de usuario modulares mediante componentes reutilizables, facilitando el mantenimiento y la escalabilidad del código @vercel2024.
 
 *TypeScript*
 
-TypeScript añade tipado estático a JavaScript, proporcionando:
+TypeScript añade tipado estático a JavaScript @flanagan2020, proporcionando:
 
 - Detección de errores en tiempo de desarrollo
 - Mejor autocompletado y documentación en el IDE
@@ -26,7 +26,7 @@ TypeScript añade tipado estático a JavaScript, proporcionando:
 
 *Tailwind CSS y shadcn/ui*
 
-Tailwind CSS es un framework de CSS utility-first que permite crear interfaces personalizadas sin escribir CSS personalizado. shadcn/ui proporciona componentes pre-construidos accesibles y personalizables:
+Tailwind CSS es un framework de CSS utility-first que permite crear interfaces personalizadas sin escribir CSS personalizado. Por su parte, shadcn/ui proporciona componentes pre-construidos accesibles y personalizables que aplican principios de diseño centrado en el usuario @norman2013:
 
 - Componentes como botones, formularios, modales, tablas
 - Integración nativa con Tailwind CSS
@@ -35,7 +35,7 @@ Tailwind CSS es un framework de CSS utility-first que permite crear interfaces p
 
 === Supabase como Backend-as-a-Service
 
-Supabase es una alternativa open-source a Firebase que proporciona una suite completa de servicios backend sobre PostgreSQL.
+Supabase es una alternativa open-source a Firebase que proporciona una suite completa de servicios backend sobre PostgreSQL @supabase2024.
 
 *Base de Datos PostgreSQL*
 
@@ -101,7 +101,7 @@ model Producto {
 
 === Arquitectura del Sistema
 
-La aplicación sigue una arquitectura moderna de tres capas con servicios especializados:
+La aplicación sigue una arquitectura moderna de tres capas desacopladas con servicios especializados @pressman2020:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐

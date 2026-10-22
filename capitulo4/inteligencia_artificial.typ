@@ -1,12 +1,12 @@
 == Inteligencia Artificial Aplicada a Restaurantes
 
-La inteligencia artificial (IA) ha experimentado avances significativos en los últimos años, especialmente con el desarrollo de Grandes Modelos de Lenguaje (LLMs) y técnicas de procesamiento de lenguaje natural. Este proyecto aprovecha cuatro aplicaciones específicas de IA que aportan valor al sector gastronómico.
+La inteligencia artificial (IA) ha experimentado avances significativos en los últimos años, especialmente con el desarrollo de Grandes Modelos de Lenguaje (LLMs) y técnicas de procesamiento de lenguaje natural @russell2021, @jurafsky2024. Este proyecto aprovecha cuatro aplicaciones específicas de IA que aportan valor al sector gastronómico.
 
 === Embeddings y Búsqueda Semántica
 
 ==== Concepto de Embeddings
 
-Los embeddings son representaciones vectoriales de texto que capturan el significado semántico de palabras, frases o documentos. A diferencia de la búsqueda tradicional basada en coincidencia exacta de palabras clave, los embeddings permiten encontrar contenido relacionado por significado.
+Los embeddings son representaciones vectoriales densas de texto que proyectan el significado semántico en un espacio geométrico multidimensional @jurafsky2024, @openai2023. A diferencia de la búsqueda tradicional basada en coincidencia exacta de palabras clave, los embeddings permiten encontrar contenido relacionado por significado.
 
 ```
 Ejemplo de búsqueda tradicional vs semántica:
@@ -22,7 +22,7 @@ Resultado: Encuentra ensaladas, sopas, pescado a la plancha, etc.
 
 ==== Implementación con pgvector
 
-Supabase integra la extensión pgvector de PostgreSQL, que permite almacenar y consultar vectores de alta dimensionalidad directamente en la base de datos:
+Supabase integra la extensión pgvector de PostgreSQL @supabase2024, que permite almacenar y consultar vectores de alta dimensionalidad directamente en la base de datos:
 
 ```sql
 -- Habilitar extensión pgvector
@@ -95,7 +95,7 @@ function recomendarPlatillos(cliente: PreferenciasCliente): Producto[] {
 
 ==== Análisis de Series Temporales
 
-La predicción de demanda analiza patrones históricos para estimar la afluencia futura:
+La predicción de demanda analiza patrones históricos para estimar la afluencia futura y optimizar la toma de decisiones operativas en el negocio gastronómico @roy2022:
 
 *Patrones a considerar:*
 - *Estacionalidad semanal:* Mayor demanda los fines de semana
@@ -133,7 +133,7 @@ function predecirDemanda(fecha: Date): PrediccionDemanda {
 
 ==== Procesamiento de Lenguaje Natural para Feedback
 
-El análisis de sentimiento clasifica texto según la emoción o actitud expresada:
+El análisis de sentimiento clasifica texto según la polaridad emocional o actitud expresada por el usuario @jurafsky2024:
 
 *Niveles de análisis:*
 - *Polaridad:* Positivo, neutro, negativo
@@ -142,7 +142,7 @@ El análisis de sentimiento clasifica texto según la emoción o actitud expresa
 
 ==== Implementación con LLMs
 
-Los modelos de lenguaje modernos permiten análisis de sentimiento sofisticado:
+Los modelos de lenguaje modernos permiten análisis de sentimiento sofisticado y categorización por aspectos @openai2023:
 
 ```typescript
 const prompt = `
