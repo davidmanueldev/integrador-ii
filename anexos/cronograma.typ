@@ -1,15 +1,13 @@
-// Cronograma de Actividades del Proyecto
-// Formato estandarizado según GUIA_PROYECTO_INTEGRADOR_UNIFRANZ.md
-// Sistema Web de Gestión de Reservaciones, Pedidos y Punto de Venta
-// con Integración de Red Enlace, IA Generativa y Analítica de Demanda - Restaurante Bambú
+// Anexo I: Cronograma de Actividades del Proyecto
+// Formato estandarizado según Guía Oficial de Proyecto de Grado - UNIFRANZ
 
-= CRONOGRAMA DE ACTIVIDADES
+== Anexo I: Cronograma de Actividades del Proyecto
 
-El cronograma para la implementación del *Sistema Web de Gestión de Reservaciones, Pedidos y Punto de Venta con Integración de Red Enlace, IA Generativa y Analítica de Demanda para el Restaurante Bambú* comprende un horizonte temporal de *14 semanas (99 días calendario)*, del *01/09/2025 al 08/12/2025*. Se ejecuta bajo metodología ágil *Scrum* con iteraciones quincenales, bajo la responsabilidad del postulante *David Manuel Mamani Huanca* y la supervisión del tutor *Ing. Juan Gabriel Lazcano Balanza*.
+El cronograma para la implementación del *Sistema Web para la Gestión de Reservaciones, Pedidos y Ventas con Asistente Conversacional basado en Inteligencia Artificial Generativa para el Restaurante Bambú* comprende un horizonte temporal de *14 semanas (99 días calendario)*, del *01/09/2026 al 08/12/2026*. Se ejecuta bajo metodología ágil *Scrum* con iteraciones quincenales, bajo la responsabilidad del postulante *David Manuel Mamani Huanca* y la supervisión del tutor *Ing. Juan Gabriel Lazcano Balanza*.
 
 #v(0.3em)
 
-== Plan de Actividades y Asignación de Responsabilidades
+=== Plan de Actividades y Asignación de Responsabilidades
 
 #figure(
   table(
@@ -37,53 +35,53 @@ El cronograma para la implementación del *Sistema Web de Gestión de Reservacio
     table.cell(colspan: 7, fill: rgb("#e3f2fd"), align: left + horizon)[
       #text(weight: "bold", size: 7pt, fill: rgb("#0d47a1"))[FASE 1: Planificación, Requisitos y Diseño Arquitectónico (Semanas 1 - 3)]
     ],
-    [1], [#text(size: 6.8pt)[Levantamiento de requisitos y análisis de situación actual (E-P-S, DFD)]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[01/09/2025]], [#text(size: 6.8pt)[07/09/2025]], [#text(size: 6.8pt)[7 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [2], [#text(size: 6.8pt)[Estudio tecnológico y diseño de arquitectura de software]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[08/09/2025]], [#text(size: 6.8pt)[11/09/2025]], [#text(size: 6.8pt)[4 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [3], [#text(size: 6.8pt)[Modelado y normalización de Base de Datos relacional y vectorial en 3FN]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[12/09/2025]], [#text(size: 6.8pt)[16/09/2025]], [#text(size: 6.8pt)[5 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [4], [#text(size: 6.8pt)[Diseño de prototipos de interfaz de usuario UI/UX (Figma)]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[17/09/2025]], [#text(size: 6.8pt)[21/09/2025]], [#text(size: 6.8pt)[5 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [1], [#text(size: 6.8pt)[Levantamiento de requisitos y análisis de situación actual (E-P-S, DFD)]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[01/09/2026]], [#text(size: 6.8pt)[07/09/2026]], [#text(size: 6.8pt)[7 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [2], [#text(size: 6.8pt)[Estudio tecnológico y diseño de arquitectura de software]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[08/09/2026]], [#text(size: 6.8pt)[11/09/2026]], [#text(size: 6.8pt)[4 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [3], [#text(size: 6.8pt)[Modelado y normalización de Base de Datos relacional y vectorial en 3FN]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[12/09/2026]], [#text(size: 6.8pt)[16/09/2026]], [#text(size: 6.8pt)[5 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [4], [#text(size: 6.8pt)[Diseño de prototipos de interfaz de usuario UI/UX (Figma)]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[17/09/2026]], [#text(size: 6.8pt)[21/09/2026]], [#text(size: 6.8pt)[5 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
 
     // FASE 2
     table.cell(colspan: 7, fill: rgb("#e8f5e9"), align: left + horizon)[
       #text(weight: "bold", size: 7pt, fill: rgb("#1b5e20"))[FASE 2: Implementación Transaccional, Reservas y Punto de Venta (Semanas 4 - 8)]
     ],
-    [5], [#text(size: 6.8pt)[Configuración de entorno base, Prisma ORM y Supabase Auth (RBAC)]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[22/09/2025]], [#text(size: 6.8pt)[28/09/2025]], [#text(size: 6.8pt)[7 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [6], [#text(size: 6.8pt)[Desarrollo del módulo de Reservaciones y gestión de mesas en tiempo real]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[29/09/2025]], [#text(size: 6.8pt)[08/10/2025]], [#text(size: 6.8pt)[10 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [7], [#text(size: 6.8pt)[Desarrollo del módulo de Punto de Venta (POS) y comanda digital de pedidos]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[09/10/2025]], [#text(size: 6.8pt)[19/10/2025]], [#text(size: 6.8pt)[11 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [8], [#text(size: 6.8pt)[Integración de pagos electrónicos con Red Enlace / CyberSource (Tarjeta y QR)]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[20/10/2025]], [#text(size: 6.8pt)[28/10/2025]], [#text(size: 6.8pt)[9 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [5], [#text(size: 6.8pt)[Configuración de entorno base, Prisma ORM y Supabase Auth (RBAC)]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[22/09/2026]], [#text(size: 6.8pt)[28/09/2026]], [#text(size: 6.8pt)[7 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [6], [#text(size: 6.8pt)[Desarrollo del módulo de Reservaciones y gestión de mesas en tiempo real]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[29/09/2026]], [#text(size: 6.8pt)[08/10/2026]], [#text(size: 6.8pt)[10 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [7], [#text(size: 6.8pt)[Desarrollo del módulo de Punto de Venta (POS) y comanda digital de pedidos]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[09/10/2026]], [#text(size: 6.8pt)[19/10/2026]], [#text(size: 6.8pt)[11 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [8], [#text(size: 6.8pt)[Integración de pagos electrónicos con Red Enlace / CyberSource (Tarjeta y QR)]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[20/10/2026]], [#text(size: 6.8pt)[28/10/2026]], [#text(size: 6.8pt)[9 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
 
     // FASE 3
     table.cell(colspan: 7, fill: rgb("#f3e5f5"), align: left + horizon)[
       #text(weight: "bold", size: 7pt, fill: rgb("#4a148c"))[FASE 3: Inteligencia Artificial Generativa y Analítica de Demanda (Semanas 9 - 10)]
     ],
-    [9], [#text(size: 6.8pt)[Pipeline de embeddings, almacenamiento vectorial con pgvector e ingesta RAG]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[29/10/2025]], [#text(size: 6.8pt)[04/11/2025]], [#text(size: 6.8pt)[7 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [10], [#text(size: 6.8pt)[Desarrollo del asistente conversacional generativo para atención de clientes]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[05/11/2025]], [#text(size: 6.8pt)[10/11/2025]], [#text(size: 6.8pt)[6 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [11], [#text(size: 6.8pt)[Implementación del módulo de analítica predictiva de demanda y dashboards]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[11/11/2025]], [#text(size: 6.8pt)[16/11/2025]], [#text(size: 6.8pt)[6 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [9], [#text(size: 6.8pt)[Pipeline de embeddings, almacenamiento vectorial con pgvector e ingesta RAG]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[29/10/2026]], [#text(size: 6.8pt)[04/11/2026]], [#text(size: 6.8pt)[7 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [10], [#text(size: 6.8pt)[Desarrollo del asistente conversacional generativo para atención de clientes]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[05/11/2026]], [#text(size: 6.8pt)[10/11/2026]], [#text(size: 6.8pt)[6 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [11], [#text(size: 6.8pt)[Implementación del módulo de analítica predictiva de demanda y dashboards]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[11/11/2026]], [#text(size: 6.8pt)[16/11/2026]], [#text(size: 6.8pt)[6 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
 
     // FASE 4
     table.cell(colspan: 7, fill: rgb("#fff3e0"), align: left + horizon)[
       #text(weight: "bold", size: 7pt, fill: rgb("#e65100"))[FASE 4: Pruebas del Sistema, Seguridad y Control de Calidad (Semanas 11 - 12)]
     ],
-    [12], [#text(size: 6.8pt)[Pruebas unitarias de componentes y de integración de APIs REST y Supabase]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[17/11/2025]], [#text(size: 6.8pt)[20/11/2025]], [#text(size: 6.8pt)[4 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [13], [#text(size: 6.8pt)[Pruebas de seguridad (OWASP Top 10), protección de endpoints y tokens JWT]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[21/11/2025]], [#text(size: 6.8pt)[23/11/2025]], [#text(size: 6.8pt)[3 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [14], [#text(size: 6.8pt)[Pruebas de rendimiento, estrés y concurrencia de pedidos en salón]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[24/11/2025]], [#text(size: 6.8pt)[26/11/2025]], [#text(size: 6.8pt)[3 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [15], [#text(size: 6.8pt)[Corrección de defectos identificados, optimización de queries y refactorización]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[27/11/2025]], [#text(size: 6.8pt)[29/11/2025]], [#text(size: 6.8pt)[3 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [12], [#text(size: 6.8pt)[Pruebas unitarias de componentes y de integración de APIs REST y Supabase]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[17/11/2026]], [#text(size: 6.8pt)[20/11/2026]], [#text(size: 6.8pt)[4 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [13], [#text(size: 6.8pt)[Pruebas de seguridad (OWASP Top 10), protección de endpoints y tokens JWT]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[21/11/2026]], [#text(size: 6.8pt)[23/11/2026]], [#text(size: 6.8pt)[3 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [14], [#text(size: 6.8pt)[Pruebas de rendimiento, estrés y concurrencia de pedidos en salón]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[24/11/2026]], [#text(size: 6.8pt)[26/11/2026]], [#text(size: 6.8pt)[3 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [15], [#text(size: 6.8pt)[Corrección de defectos identificados, optimización de queries y refactorización]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[27/11/2026]], [#text(size: 6.8pt)[29/11/2026]], [#text(size: 6.8pt)[3 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
 
     // FASE 5
     table.cell(colspan: 7, fill: rgb("#e0f2f1"), align: left + horizon)[
       #text(weight: "bold", size: 7pt, fill: rgb("#004d40"))[FASE 5: Despliegue en Producción, Capacitación y Cierre (Semanas 13 - 14)]
     ],
-    [16], [#text(size: 6.8pt)[Despliegue en producción (Vercel Serverless + Supabase Cloud)]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[30/11/2025]], [#text(size: 6.8pt)[01/12/2025]], [#text(size: 6.8pt)[2 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [17], [#text(size: 6.8pt)[Pruebas de aceptación con usuarios finales (UAT) en entorno real]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[02/12/2025]], [#text(size: 6.8pt)[03/12/2025]], [#text(size: 6.8pt)[2 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [18], [#text(size: 6.8pt)[Capacitación al personal operativo (cajeros, meseros) y administradores]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[04/12/2025]], [#text(size: 6.8pt)[04/12/2025]], [#text(size: 6.8pt)[1 día]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [19], [#text(size: 6.8pt)[Elaboración de manuales técnicos, de usuario y memoria final de grado]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[05/12/2025]], [#text(size: 6.8pt)[07/12/2025]], [#text(size: 6.8pt)[3 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
-    [20], [#text(size: 6.8pt)[Presentación formal, entrega de solución y defensa de proyecto integrador]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[08/12/2025]], [#text(size: 6.8pt)[08/12/2025]], [#text(size: 6.8pt)[1 día]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [16], [#text(size: 6.8pt)[Despliegue en producción (Vercel Serverless + Supabase Cloud)]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[30/11/2026]], [#text(size: 6.8pt)[01/12/2026]], [#text(size: 6.8pt)[2 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [17], [#text(size: 6.8pt)[Pruebas de aceptación con usuarios finales (UAT) en entorno real]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[02/12/2026]], [#text(size: 6.8pt)[03/12/2026]], [#text(size: 6.8pt)[2 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [18], [#text(size: 6.8pt)[Capacitación al personal operativo (cajeros, meseros) y administradores]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[04/12/2026]], [#text(size: 6.8pt)[04/12/2026]], [#text(size: 6.8pt)[1 día]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [19], [#text(size: 6.8pt)[Elaboración de manuales técnicos, de usuario y memoria final de grado]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[05/12/2026]], [#text(size: 6.8pt)[07/12/2026]], [#text(size: 6.8pt)[3 días]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
+    [20], [#text(size: 6.8pt)[Presentación formal, entrega de solución y defensa de proyecto integrador]], [#text(size: 6.8pt)[D. M. Mamani]], [#text(size: 6.8pt)[08/12/2026]], [#text(size: 6.8pt)[08/12/2026]], [#text(size: 6.8pt)[1 día]], [#box(fill: rgb("#e8f5e9"), inset: (x: 2.5pt, y: 1.2pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.2pt)[Completado]]],
   ),
   caption: [Cronograma Maestro de Actividades del Proyecto (Formato UNIFRANZ)],
 )
 
 #pagebreak()
 
-== Diagrama de Gantt del Proyecto
+=== Diagrama de Gantt del Proyecto
 
 La siguiente representación ilustra la concurrencia temporal y secuencia de los 14 paquetes de trabajo a lo largo de las semanas lectivas del proyecto integrador:
 
@@ -109,10 +107,10 @@ La siguiente representación ilustra la concurrencia temporal y secuencia de los
 
     table.header(
       table.cell(rowspan: 2, fill: rgb("#1a237e"))[#text(fill: white, weight: "bold", size: 7pt)[Fase / Paquete de Trabajo]],
-      table.cell(colspan: 4, fill: rgb("#283593"))[#text(fill: white, weight: "bold", size: 6.5pt)[Septiembre 2025]],
-      table.cell(colspan: 4, fill: rgb("#303f9f"))[#text(fill: white, weight: "bold", size: 6.5pt)[Octubre 2025]],
-      table.cell(colspan: 4, fill: rgb("#283593"))[#text(fill: white, weight: "bold", size: 6.5pt)[Noviembre 2025]],
-      table.cell(colspan: 2, fill: rgb("#303f9f"))[#text(fill: white, weight: "bold", size: 6.5pt)[Diciembre 2025]],
+      table.cell(colspan: 4, fill: rgb("#283593"))[#text(fill: white, weight: "bold", size: 6.5pt)[Septiembre 2026]],
+      table.cell(colspan: 4, fill: rgb("#303f9f"))[#text(fill: white, weight: "bold", size: 6.5pt)[Octubre 2026]],
+      table.cell(colspan: 4, fill: rgb("#283593"))[#text(fill: white, weight: "bold", size: 6.5pt)[Noviembre 2026]],
+      table.cell(colspan: 2, fill: rgb("#303f9f"))[#text(fill: white, weight: "bold", size: 6.5pt)[Diciembre 2026]],
 
       ..range(1, 15).map(n => table.cell(fill: rgb("#e8eaf6"))[#text(size: 6pt, weight: "bold")[S#n]])
     ),
@@ -159,7 +157,7 @@ La siguiente representación ilustra la concurrencia temporal y secuencia de los
 
 #v(0.5em)
 
-== Resumen General por Fases
+=== Resumen General por Fases
 
 #figure(
   table(
@@ -184,19 +182,19 @@ La siguiente representación ilustra la concurrencia temporal y secuencia de los
       table.cell()[#text(fill: white, weight: "bold", size: 7pt)[Fin]],
       table.cell()[#text(fill: white, weight: "bold", size: 7pt)[Participación (%)]],
     ),
-    [#text(size: 7pt)[Fase 1: Planificación, Requisitos y Diseño Arquitectónico]], [#text(size: 7pt)[21]], [#text(size: 7pt)[Sem 1 - 3]], [#text(size: 7pt)[01/09/2025]], [#text(size: 7pt)[21/09/2025]], [#text(size: 7pt)[21.2%]],
-    [#text(size: 7pt)[Fase 2: Implementación Transaccional, Reservas y POS]], [#text(size: 7pt)[37]], [#text(size: 7pt)[Sem 4 - 8]], [#text(size: 7pt)[22/09/2025]], [#text(size: 7pt)[28/10/2025]], [#text(size: 7pt)[37.4%]],
-    [#text(size: 7pt)[Fase 3: Inteligencia Artificial Generativa y Analítica]], [#text(size: 7pt)[19]], [#text(size: 7pt)[Sem 9 - 10]], [#text(size: 7pt)[29/10/2025]], [#text(size: 7pt)[16/11/2025]], [#text(size: 7pt)[19.2%]],
-    [#text(size: 7pt)[Fase 4: Pruebas del Sistema, Seguridad y Control de Calidad]], [#text(size: 7pt)[13]], [#text(size: 7pt)[Sem 11 - 12]], [#text(size: 7pt)[17/11/2025]], [#text(size: 7pt)[29/11/2025]], [#text(size: 7pt)[13.1%]],
-    [#text(size: 7pt)[Fase 5: Despliegue en Producción, Capacitación y Cierre]], [#text(size: 7pt)[9]], [#text(size: 7pt)[Sem 13 - 14]], [#text(size: 7pt)[30/11/2025]], [#text(size: 7pt)[08/12/2025]], [#text(size: 7pt)[9.1%]],
-    [*#text(size: 7.5pt)[TOTAL DEL PROYECTO]*], [*#text(size: 7.5pt)[99]*], [*#text(size: 7.5pt)[14 Sem]*], [*#text(size: 7.5pt)[01/09/2025]*], [*#text(size: 7.5pt)[08/12/2025]*], [*#text(size: 7.5pt)[100.0%]*],
+    [#text(size: 7pt)[Fase 1: Planificación, Requisitos y Diseño Arquitectónico]], [#text(size: 7pt)[21]], [#text(size: 7pt)[Sem 1 - 3]], [#text(size: 7pt)[01/09/2026]], [#text(size: 7pt)[21/09/2026]], [#text(size: 7pt)[21.2%]],
+    [#text(size: 7pt)[Fase 2: Implementación Transaccional, Reservas y POS]], [#text(size: 7pt)[37]], [#text(size: 7pt)[Sem 4 - 8]], [#text(size: 7pt)[22/09/2026]], [#text(size: 7pt)[28/10/2026]], [#text(size: 7pt)[37.4%]],
+    [#text(size: 7pt)[Fase 3: Inteligencia Artificial Generativa y Analítica]], [#text(size: 7pt)[19]], [#text(size: 7pt)[Sem 9 - 10]], [#text(size: 7pt)[29/10/2026]], [#text(size: 7pt)[16/11/2026]], [#text(size: 7pt)[19.2%]],
+    [#text(size: 7pt)[Fase 4: Pruebas del Sistema, Seguridad y Control de Calidad]], [#text(size: 7pt)[13]], [#text(size: 7pt)[Sem 11 - 12]], [#text(size: 7pt)[17/11/2026]], [#text(size: 7pt)[29/11/2026]], [#text(size: 7pt)[13.1%]],
+    [#text(size: 7pt)[Fase 5: Despliegue en Producción, Capacitación y Cierre]], [#text(size: 7pt)[9]], [#text(size: 7pt)[Sem 13 - 14]], [#text(size: 7pt)[30/11/2026]], [#text(size: 7pt)[08/12/2026]], [#text(size: 7pt)[9.1%]],
+    [*#text(size: 7.5pt)[TOTAL DEL PROYECTO]*], [*#text(size: 7.5pt)[99]*], [*#text(size: 7.5pt)[14 Sem]*], [*#text(size: 7.5pt)[01/09/2026]*], [*#text(size: 7.5pt)[08/12/2026]*], [*#text(size: 7.5pt)[100.0%]*],
   ),
   caption: [Resumen General del Cronograma por Fases],
 )
 
 #pagebreak()
 
-== Hitos Principales del Proyecto
+=== Hitos Principales del Proyecto
 
 La siguiente tabla especifica los puntos de control clave (*Milestones*) y criterios de verificación que acreditan el progreso formal del proyecto integrador:
 
@@ -225,21 +223,21 @@ La siguiente tabla especifica los puntos de control clave (*Milestones*) y crite
       table.cell()[#text(fill: white, weight: "bold", size: 7.5pt)[Entregable Clave / Criterio de Verificación]],
       table.cell()[#text(fill: white, weight: "bold", size: 7.5pt)[Estado]],
     ),
-    [H1], [#text(size: 7pt)[21/09/2025]], [#text(size: 7pt)[Fase 1]], [#text(size: 7pt)[Documento de requisitos (E-P-S, DFD), modelo en 3FN y prototipos UI aprobados]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
-    [H2], [#text(size: 7pt)[28/09/2025]], [#text(size: 7pt)[Fase 2]], [#text(size: 7pt)[Entorno base desplegado y autenticación RBAC con Supabase Auth operativa]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
-    [H3], [#text(size: 7pt)[19/10/2025]], [#text(size: 7pt)[Fase 2]], [#text(size: 7pt)[Módulos de reservaciones con asignación de mesas y POS con comandas en tiempo real]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
-    [H4], [#text(size: 7pt)[28/10/2025]], [#text(size: 7pt)[Fase 2]], [#text(size: 7pt)[Procesamiento de pagos electrónicos mediante Red Enlace (Tarjeta y QR) verificado]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
-    [H5], [#text(size: 7pt)[10/11/2025]], [#text(size: 7pt)[Fase 3]], [#text(size: 7pt)[Asistente conversacional con IA generativa (RAG + pgvector) integrado y funcional]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
-    [H6], [#text(size: 7pt)[16/11/2025]], [#text(size: 7pt)[Fase 3]], [#text(size: 7pt)[Tableros interactivos de analítica predictiva de demanda validados con datos históricos]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
-    [H7], [#text(size: 7pt)[29/11/2025]], [#text(size: 7pt)[Fase 4]], [#text(size: 7pt)[Batería de pruebas unitarias, de integración y OWASP aprobadas sin fallos críticos]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
-    [H8], [#text(size: 7pt)[08/12/2025]], [#text(size: 7pt)[Fase 5]], [#text(size: 7pt)[Despliegue productivo en Vercel/Supabase, personal capacitado y defensa aprobada]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
+    [H1], [#text(size: 7pt)[21/09/2026]], [#text(size: 7pt)[Fase 1]], [#text(size: 7pt)[Documento de requisitos (E-P-S, DFD), modelo en 3FN y prototipos UI aprobados]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
+    [H2], [#text(size: 7pt)[28/09/2026]], [#text(size: 7pt)[Fase 2]], [#text(size: 7pt)[Entorno base desplegado y autenticación RBAC con Supabase Auth operativa]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
+    [H3], [#text(size: 7pt)[19/10/2026]], [#text(size: 7pt)[Fase 2]], [#text(size: 7pt)[Módulos de reservaciones con asignación de mesas y POS con comandas en tiempo real]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
+    [H4], [#text(size: 7pt)[28/10/2026]], [#text(size: 7pt)[Fase 2]], [#text(size: 7pt)[Procesamiento de pagos electrónicos mediante Red Enlace (Tarjeta y QR) verificado]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
+    [H5], [#text(size: 7pt)[10/11/2026]], [#text(size: 7pt)[Fase 3]], [#text(size: 7pt)[Asistente conversacional con IA generativa (RAG + pgvector) integrado y funcional]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
+    [H6], [#text(size: 7pt)[16/11/2026]], [#text(size: 7pt)[Fase 3]], [#text(size: 7pt)[Tableros interactivos de analítica predictiva de demanda validados con datos históricos]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
+    [H7], [#text(size: 7pt)[29/11/2026]], [#text(size: 7pt)[Fase 4]], [#text(size: 7pt)[Batería de pruebas unitarias, de integración y OWASP aprobadas sin fallos críticos]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
+    [H8], [#text(size: 7pt)[08/12/2026]], [#text(size: 7pt)[Fase 5]], [#text(size: 7pt)[Despliegue productivo en Vercel/Supabase, personal capacitado y defensa aprobada]], [#box(fill: rgb("#e8f5e9"), inset: (x: 3pt, y: 1.5pt), radius: 2pt)[#text(fill: rgb("#2e7d32"), weight: "bold", size: 6.5pt)[Completado]]],
   ),
   caption: [Hitos Principales del Proyecto Integrador],
 )
 
 #v(0.8em)
 
-== Mecanismos de Control y Seguimiento del Cronograma
+=== Mecanismos de Control y Seguimiento del Cronograma
 
 Para garantizar el cumplimiento riguroso de las fechas y entregables estipulados, se establecieron los siguientes mecanismos de aseguramiento operativo y metodológico:
 

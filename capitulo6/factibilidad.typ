@@ -37,3 +37,17 @@ Al contrastar los costos mensuales de infraestructura (~Bs. 500, incluyendo serv
 3. *Aumento de Ventas:* El sistema de recomendaciones algorítmicas y la facilidad para realizar reservaciones y pagos QR 24/7 incrementan el ticket promedio y la fidelización del cliente.
 
 El retorno de inversión (ROI) es positivo y a corto plazo, demostrando que la modernización digital con IA es financieramente sustentable para restaurantes de mediana escala en El Alto.
+
+== Factibilidad Social y Ambiental
+
+#v(1em)
+*Dimensión Social:*
+La factibilidad social del proyecto es plenamente favorable. En el entorno comercial de la ciudad de El Alto, la introducción del sistema responde a una demanda latente de los comensales por servicios más transparentes, puntuales y digitalizados:
+- *Aceptación de los comensales:* El diagnóstico situacional evidenció una marcada disposición de los clientes habituales a interactuar con canales digitales para la autogestión de reservaciones y el pago rápido mediante QR Simple, reduciendo tiempos de espera y barreras de uso.
+- *Impacto en el clima laboral:* Para el personal del restaurante (meseros, cocina y caja), la automatización erradica el estrés originado por la ilegibilidad de comandas manuales y la verificación visual de comprobantes bancarios, fomentando un entorno de trabajo colaborativo y eficiente.
+- *Inclusión tecnológica:* Las interfaces responsivas y el asistente conversacional en lenguaje natural permiten una interacción amigable y accesible para comensales de diversos perfiles demográficos, sin requerir la descarga previa de aplicaciones móviles propietarias.
+
+*Dimensión Ambiental:*
+La solución tecnológica impulsa de manera directa una política de *cero papel (paperless)*:
+- *Eliminación de talonarios físicos:* La digitalización del flujo comanda-cocina-caja suprime la necesidad de talonarios manuales y rollos de papel térmico, los cuales frecuentemente contienen químicos no biodegradables.
+- *Comprobantes digitales:* La confirmación de órdenes y pagos mediante pantallas interactivas y códigos QR reduce sensiblemente la generación de residuos sólidos, contribuyendo a la sostenibilidad ecológica del establecimiento.

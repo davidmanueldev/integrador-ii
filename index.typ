@@ -72,24 +72,21 @@
 #include "capitulo4/capitulo4.typ"
 #pagebreak()
 
-// NOTA METODOLÓGICA:
-// Los capítulos subsiguientes del Proyecto de Grado (Capítulo III: Marco Práctico,
-// Capítulo IV: Factibilidad, Capítulo V: Conclusiones y Cronograma de Actividades)
-// se encuentran íntegramente preservados en sus directorios para las siguientes
-// fases de revisión del proyecto.
-//
-// #include "capitulo6/capitulo6.typ"
-// #pagebreak()
-// #include "capitulo7/capitulo7.typ"
-// #pagebreak()
-// #include "capitulo8/capitulo8.typ"
-// #pagebreak()
-// #include "anexos/cronograma.typ"
-// #pagebreak()
+// III. CAPÍTULO III: MARCO PRÁCTICO
+#include "capitulo7/capitulo7.typ"
+#pagebreak()
+
+// IV. CAPÍTULO IV: FACTIBILIDAD TÉCNICA, ECONÓMICA Y SOCIAL
+#include "capitulo6/capitulo6.typ"
+#pagebreak()
+
+// V. CAPÍTULO V: CONCLUSIONES Y RECOMENDACIONES
+#include "capitulo8/capitulo8.typ"
+#pagebreak()
 
 // BIBLIOGRAFÍA (FORMATO APA 7.ª EDICIÓN)
 #include "referencias/bibliografia.typ"
 #pagebreak()
 
-// ANEXOS (ESTRICTAMENTE LOS 5 REQUERIDOS)
+// ANEXOS (A AL I)
 #include "anexos/anexos.typ"

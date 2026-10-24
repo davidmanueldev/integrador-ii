@@ -1,10 +1,10 @@
-// Portada del Capítulo VII
+// Portada del Capítulo III: Marco Práctico
 #set page(numbering: none)
-#place(top, hide[= CAPÍTULO VII: INGENIERÍA DEL PROYECTO])
+#place(top, hide[= CAPÍTULO III: MARCO PRÁCTICO])
 #align(center + horizon)[
   #text(size: 24pt, weight: "bold")[
-    CAPÍTULO VII: \
-    INGENIERÍA DEL PROYECTO
+    CAPÍTULO III: \
+    MARCO PRÁCTICO
   ]
 ]
 

@@ -1,9 +1,9 @@
-// Portada del Capítulo VIII
+// Portada del Capítulo V: Conclusiones y Recomendaciones
 #set page(numbering: none)
-#place(top, hide[= CAPÍTULO VIII: CONCLUSIONES Y RECOMENDACIONES])
+#place(top, hide[= CAPÍTULO V: CONCLUSIONES Y RECOMENDACIONES])
 #align(center + horizon)[
   #text(size: 24pt, weight: "bold")[
-    CAPÍTULO VIII: \
+    CAPÍTULO V: \
     CONCLUSIONES Y RECOMENDACIONES
   ]
 ]

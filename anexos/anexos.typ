@@ -36,4 +36,8 @@
 
 // Anexo H: Diagrama de Contexto de la Propuesta Tecnológica (DFD Nivel 0)
 #include "anexo_propuesta_contexto.typ"
+#pagebreak()
+
+// Anexo I: Cronograma de Actividades del Proyecto
+#include "cronograma.typ"
 

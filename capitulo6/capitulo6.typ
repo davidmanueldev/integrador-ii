@@ -1,10 +1,10 @@
-// Portada del Capítulo VI
+// Portada del Capítulo IV: Factibilidad Técnica, Económica y Social
 #set page(numbering: none)
-#place(top, hide[= CAPÍTULO VI: ESTUDIO DE FACTIBILIDAD])
+#place(top, hide[= CAPÍTULO IV: FACTIBILIDAD TÉCNICA, ECONÓMICA Y SOCIAL])
 #align(center + horizon)[
   #text(size: 24pt, weight: "bold")[
-    CAPÍTULO VI: \
-    ESTUDIO DE FACTIBILIDAD
+    CAPÍTULO IV: \
+    FACTIBILIDAD TÉCNICA, ECONÓMICA Y SOCIAL
   ]
 ]
 
