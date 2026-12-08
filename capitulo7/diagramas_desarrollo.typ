@@ -53,7 +53,7 @@ Finalmente, la @fig-secuencia-ia describe la secuencia exacta ejecutada por `/ap
 Cada documento en la colección `Order` transita exclusivamente por estados controlados desde el servidor (`PENDING`, `PREPARING`, `READY`, `DELIVERED` o `CANCELLED`), impidiendo saltos inconsistentes entre salón y cocina (véase @fig-estados).
 
 #figure(
-  image("../assets/diagramas_uml/11_estados_pedido.svg", width: 78%),
+  image("../assets/diagramas_uml/11_estados_pedido.svg", width: 100%),
   caption: [Diagrama de Estados del Pedido entre POS y Tablero de Cocina (KDS)],
 ) <fig-estados>
 #fuente[Elaboración propia (2026).]

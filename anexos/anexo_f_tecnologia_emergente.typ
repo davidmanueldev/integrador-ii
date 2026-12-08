@@ -12,7 +12,7 @@ El sistema web integra dos tecnologías emergentes adaptadas al entorno comercia
 === Diagrama Arquitectónico de las Tecnologías Emergentes
 
 #figure(
-  image("../diagramas_png/Diagrama 5_ Tecnología emergente (Anexo F).png", width: 90%),
+  image("../assets/diagramas_uml/21_anexo_f_tecnologias_emergentes.svg", width: 100%),
   caption: [Arquitectura en Capas de las Tecnologías Emergentes Aplicadas],
 )
 #fuente[Elaboración propia (2026).]

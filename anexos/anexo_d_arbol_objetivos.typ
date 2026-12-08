@@ -11,7 +11,7 @@ El Árbol de Objetivos refleja la situación positiva esperada al resolver las d
 
 #v(0.3em)
 #figure(
-  image("../diagramas_png/Diagrama 4_ Árbol de objetivos (Anexo D).png", width: 95%),
+  image("../assets/diagramas_uml/19_anexo_d_arbol_objetivos.svg", width: 100%),
   caption: [Árbol de Objetivos – Proyecto Restaurante Bambú (Estructura Estándar de Marco Lógico)],
 )
 #fuente[Elaboración propia (2026).]

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#111827"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#111827" stroke-width="1.4"/>
+    </marker>
+    <marker id="arr-focal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1B4332"/>
+    </marker>
+    <marker id="arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#991B1B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="440" fill="#FFFFFF"/>
+  <rect x="170" y="16" width="560" height="44" rx="6" fill="#F8FAFC" stroke="#991B1B" stroke-width="1.2"/>
+  <text x="450.0" y="40.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">EFECTO FINAL: Pérdida de ventas en horas pico, insatisfacción y desventaja competitiva</text>
+  <rect x="20" y="96" width="265" height="54" rx="6" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.2"/>
+  <text x="152.5" y="117.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Solapamiento de mesas y</text>
+  <text x="152.5" y="132.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">esperas prolongadas en salón</text>
+  <rect x="318" y="96" width="265" height="54" rx="6" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.2"/>
+  <text x="450.5" y="117.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Platos equivocados y retrasos</text>
+  <text x="450.5" y="132.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">entre meseros y parrilla</text>
+  <rect x="615" y="96" width="265" height="54" rx="6" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.2"/>
+  <text x="747.5" y="117.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Descuadres de caja y decisiones</text>
+  <text x="747.5" y="132.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">sin datos históricos reales</text>
+  <rect x="95" y="192" width="710" height="56" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+  <text x="450.0" y="214.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#991B1B">PROBLEMA CENTRAL</text>
+  <text x="450.0" y="230.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569">Desarticulación operativa y tecnológica por ausencia de un sistema web centralizado</text>
+  <rect x="20" y="290" width="265" height="54" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="152.5" y="311.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Libreta física y WhatsApp sin</text>
+  <text x="152.5" y="326.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">control de disponibilidad real</text>
+  <rect x="318" y="290" width="265" height="54" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="450.5" y="311.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Comandas manuscritas en papel</text>
+  <text x="450.5" y="326.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">y consultas repetitivas al personal</text>
+  <rect x="615" y="290" width="265" height="54" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="747.5" y="311.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Cobros manuales, verificación</text>
+  <text x="747.5" y="326.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">visual de QR y arqueo manual</text>
+  <rect x="170" y="380" width="560" height="44" rx="6" fill="#F8FAFC" stroke="#334155" stroke-width="1.2"/>
+  <text x="450.0" y="404.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">CAUSA RAÍZ: Carencia de software web en la nube, base de datos centralizada, QR formal e IA</text>
+  <path d="M 152,96 L 152,78 L 450,78 L 450,60" fill="none" stroke="#991B1B" stroke-width="1.2" marker-end="url(#arr-warn)"/>
+  <path d="M 450,192 L 450,171 L 152,171 L 152,150" fill="none" stroke="#991B1B" stroke-width="1.2" marker-end="url(#arr-warn)"/>
+  <path d="M 152,290 L 152,269 L 450,269 L 450,248" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 450,380 L 450,362 L 152,362 L 152,344" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 450,96 L 450,78 L 450,78 L 450,60" fill="none" stroke="#991B1B" stroke-width="1.2" marker-end="url(#arr-warn)"/>
+  <path d="M 450,192 L 450,171 L 450,171 L 450,150" fill="none" stroke="#991B1B" stroke-width="1.2" marker-end="url(#arr-warn)"/>
+  <path d="M 450,290 L 450,269 L 450,269 L 450,248" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 450,380 L 450,362 L 450,362 L 450,344" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 747,96 L 747,78 L 450,78 L 450,60" fill="none" stroke="#991B1B" stroke-width="1.2" marker-end="url(#arr-warn)"/>
+  <path d="M 450,192 L 450,171 L 747,171 L 747,150" fill="none" stroke="#991B1B" stroke-width="1.2" marker-end="url(#arr-warn)"/>
+  <path d="M 747,290 L 747,269 L 450,269 L 450,248" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 450,380 L 450,362 L 747,362 L 747,344" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+</svg>

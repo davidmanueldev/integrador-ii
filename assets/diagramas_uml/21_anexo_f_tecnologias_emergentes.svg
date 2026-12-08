@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="396" viewBox="0 0 880 396">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#111827"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#111827" stroke-width="1.4"/>
+    </marker>
+    <marker id="arr-focal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1B4332"/>
+    </marker>
+    <marker id="arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#991B1B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="396" fill="#FFFFFF"/>
+  <rect x="20" y="16" width="840" height="82" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="36" y="36" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569">CAPA 1 — CLIENTE WEB Y TERMINALES OPERATIVOS (REACT 18 + TAILWIND CSS)</text>
+  <rect x="36" y="46" width="250" height="42" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="161.0" y="61.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Navegador Cliente (Móvil / Web)</text>
+  <text x="161.0" y="76.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569">Menú, Reservas, Carrito y ChatWidget</text>
+  <rect x="315" y="46" width="250" height="42" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="440.0" y="61.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Terminal Caja POS (/pos)</text>
+  <text x="440.0" y="76.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569">Registro presencial y cobro</text>
+  <rect x="594" y="46" width="250" height="42" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="719.0" y="61.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Pantalla Cocina KDS (/kitchen)</text>
+  <text x="719.0" y="76.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569">Estados en tiempo real</text>
+  <rect x="20" y="140" width="840" height="92" rx="6" fill="#E8F0EB" stroke="#1B4332" stroke-width="1.6"/>
+  <text x="36" y="161" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1B4332">CAPA 2 — BACKEND ORQUESTADOR SERVERLESS (NEXT.JS 14 APP ROUTER EN VERCEL)</text>
+  <rect x="36" y="172" width="250" height="48" rx="6" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+  <text x="161.0" y="183.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Seguridad y Sesiones</text>
+  <text x="161.0" y="198.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">NextAuth v4 (JWT httpOnly + bcryptjs)</text>
+  <text x="161.0" y="213.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">Validación de rol isAdmin()</text>
+  <rect x="315" y="172" width="250" height="48" rx="6" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+  <text x="440.0" y="183.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Orquestador de Chat (/api/chat)</text>
+  <text x="440.0" y="198.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">Construcción de systemInstruction</text>
+  <text x="440.0" y="213.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">con catálogo real (contexto cerrado)</text>
+  <rect x="594" y="172" width="250" height="48" rx="6" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+  <text x="719.0" y="183.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Motor de Pagos y Órdenes</text>
+  <text x="719.0" y="198.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">calculateOrderTotal() + regla 30%</text>
+  <text x="719.0" y="213.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">/api/payments/qr y /qr/verify</text>
+  <rect x="20" y="274" width="840" height="106" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="36" y="295" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569">CAPA 3 — PERSISTENCIA EN LA NUBE Y TECNOLOGÍAS EMERGENTES INTEGRADAS</text>
+  <rect x="36" y="306" width="250" height="62" rx="6" fill="#FFFFFF" stroke="#111827" stroke-width="1.2"/>
+  <text x="161.0" y="324.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">MongoDB Atlas (Mongoose ODM)</text>
+  <text x="161.0" y="339.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">8 colecciones BSON sobre TLS</text>
+  <text x="161.0" y="354.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">Menú, Mesas, Reservas, Órdenes, Rewards</text>
+  <rect x="315" y="306" width="250" height="62" rx="6" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+  <text x="440.0" y="324.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Google Gemini API (@google/genai)</text>
+  <text x="440.0" y="339.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">Modelo gemini-3.5-flash-lite</text>
+  <text x="440.0" y="354.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">Atención 24/7 sin alucinaciones</text>
+  <rect x="594" y="306" width="250" height="62" rx="6" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+  <text x="719.0" y="324.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Pasarela QR Simple Bolivia</text>
+  <text x="719.0" y="339.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">Entorno Sandbox / Red Enlace (ASFI)</text>
+  <text x="719.0" y="354.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">Referencias QR-BOB-* (30 min)</text>
+  <path d="M 161,98 L 161,140" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="107.7" y="112.5" width="36.6" height="14.5" rx="3" fill="#FFFFFF"/>
+  <text x="126.0" y="123.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" fill="#111827">HTTPS</text>
+  <path d="M 440,98 L 440,140" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="453.1" y="112.5" width="57.9" height="14.5" rx="3" fill="#FFFFFF"/>
+  <text x="482.0" y="123.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" fill="#111827">JSON REST</text>
+  <path d="M 719,98 L 719,140" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="726.4" y="112.5" width="79.2" height="14.5" rx="3" fill="#FFFFFF"/>
+  <text x="766.0" y="123.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" fill="#111827">Polling / API</text>
+  <path d="M 161,232 L 161,274" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="69.1" y="246.5" width="73.8" height="14.5" rx="3" fill="#FFFFFF"/>
+  <text x="106.0" y="257.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" fill="#111827">Mongoose TLS</text>
+  <path d="M 440,232 L 440,274" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="452.4" y="246.5" width="79.2" height="14.5" rx="3" fill="#FFFFFF"/>
+  <text x="492.0" y="257.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" fill="#111827">Prompt + Menú</text>
+  <path d="M 719,232 L 719,274" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="734.4" y="246.5" width="79.2" height="14.5" rx="3" fill="#FFFFFF"/>
+  <text x="774.0" y="257.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" fill="#111827">Verify QR-BOB</text>
+</svg>

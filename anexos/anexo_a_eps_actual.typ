@@ -16,7 +16,7 @@ El presente anexo documenta la dinámica operativa tradicional del Restaurante B
 === Diagrama E-P-S de la Situación Actual
 
 #figure(
-  image("../diagramas_png/Diagrama 1_ E-P-S de la situación actual (Anexo A).png", width: 85%),
+  image("../assets/diagramas_uml/15_anexo_a_eps_actual.svg", width: 100%),
   caption: [Diagrama Entrada – Proceso – Salida (E-P-S) de la Situación Actual],
 )
 #fuente[Elaboración propia con base en relevamiento de campo (2026).]

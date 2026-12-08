@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#111827"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#111827" stroke-width="1.4"/>
+    </marker>
+    <marker id="arr-focal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1B4332"/>
+    </marker>
+    <marker id="arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#991B1B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="330" fill="#FFFFFF"/>
+  <rect x="18" y="18" width="250" height="295" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="143" y="42" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827">ENTRADAS</text>
+  <rect x="34" y="60" width="218" height="66" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="143.0" y="87.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Solicitudes de Reserva</text>
+  <text x="143.0" y="103.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Llamadas, WhatsApp y presencial</text>
+  <rect x="34" y="142" width="218" height="66" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="143.0" y="161.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Pedidos en Salón</text>
+  <text x="143.0" y="177.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Órdenes verbales y consultas</text>
+  <text x="143.0" y="193.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">sobre el menú</text>
+  <rect x="34" y="224" width="218" height="66" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="143.0" y="243.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Pagos del Cliente</text>
+  <text x="143.0" y="259.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Efectivo y capturas de QR</text>
+  <text x="143.0" y="275.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">bancario personal</text>
+  <rect x="318" y="18" width="264" height="295" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.4"/>
+  <text x="450" y="42" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#991B1B">PROCESO MANUAL ACTUAL</text>
+  <rect x="336" y="60" width="228" height="66" rx="6" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.2"/>
+  <text x="450.0" y="79.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">1. Registro en Cuaderno</text>
+  <text x="450.0" y="95.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Consulta de memoria sin</text>
+  <text x="450.0" y="111.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">control de las 8 mesas</text>
+  <rect x="336" y="142" width="228" height="66" rx="6" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.2"/>
+  <text x="450.0" y="161.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">2. Comandas en Talonario</text>
+  <text x="450.0" y="177.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Escritura a mano y traslado</text>
+  <text x="450.0" y="193.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">físico hacia parrilla</text>
+  <rect x="336" y="224" width="228" height="66" rx="6" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.2"/>
+  <text x="450.0" y="243.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">3. Cobro y Arqueo Manual</text>
+  <text x="450.0" y="259.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Calculadora, revisión visual</text>
+  <text x="450.0" y="275.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">de QR y cuadre en cuaderno</text>
+  <rect x="632" y="18" width="250" height="295" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="757" y="42" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827">SALIDAS OBSERVADAS</text>
+  <rect x="648" y="60" width="218" height="66" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="757.0" y="79.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Solapamiento de Mesas</text>
+  <text x="757.0" y="95.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Doble reserva y esperas</text>
+  <text x="757.0" y="111.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">en horas pico</text>
+  <rect x="648" y="142" width="218" height="66" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="757.0" y="161.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Errores en Cocina</text>
+  <text x="757.0" y="177.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Comandas ilegibles, extravíos</text>
+  <text x="757.0" y="193.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">y demoras en entrega</text>
+  <rect x="648" y="224" width="218" height="66" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="757.0" y="243.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Descuadres y Sin Analítica</text>
+  <text x="757.0" y="259.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Filas en caja y ausencia de</text>
+  <text x="757.0" y="275.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">datos históricos de demanda</text>
+  <path d="M 252,93 L 336,93" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 564,93 L 648,93" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 252,175 L 336,175" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 564,175 L 648,175" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 252,257 L 336,257" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 564,257 L 648,257" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+</svg>

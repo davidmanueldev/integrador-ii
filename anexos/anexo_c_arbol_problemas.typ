@@ -11,7 +11,7 @@ El Árbol de Problemas organiza de manera jerárquica las relaciones causa-efect
 
 #v(0.3em)
 #figure(
-  image("../diagramas_png/Diagrama 3_ Árbol de problemas (Anexo C).png", width: 95%),
+  image("../assets/diagramas_uml/18_anexo_c_arbol_problemas.svg", width: 100%),
   caption: [Árbol de Problemas – Restaurante Bambú (Estructura Estándar de Marco Lógico)],
 )
 #fuente[Elaboración propia (2026).]

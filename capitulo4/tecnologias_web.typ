@@ -37,6 +37,37 @@ El sistema web adopta una arquitectura full-stack desacoplada sobre *Next.js 14*
 
 La capa de estilos se construye con *Tailwind CSS*, un enfoque basado en clases utilitarias que asegura coherencia visual y adaptación responsiva entre monitores de caja, tabletas de meseros y teléfonos de clientes. Desde el punto de vista de la experiencia de usuario, #cite(<norman2013>, form: "prose", supplement: "p. 72") subraya que una interfaz clara debe mostrar de forma visible las acciones disponibles y devolver retroalimentación inmediata en cada paso; en el sistema web esto se traduce en estados explícitos de mesa, notificaciones emergentes y transiciones claras en cada comanda.
 
+=== Lenguajes de Programación, Frameworks y Librerías del Proyecto
+
+Para garantizar mantenibilidad y coherencia en todo el ciclo de vida del software, la pila tecnológica unifica el lenguaje de programación en servidor y cliente sobre el ecosistema JavaScript/Node.js @flanagan2020. La @tab-stack-teorico sintetiza las tecnologías principales adoptadas en el sistema web y su función arquitectónica.
+
+#figure(
+  table(
+    columns: (1.3fr, 1.1fr, 2.6fr),
+    stroke: apa-stroke,
+    fill: white,
+    inset: 4.5pt,
+    align: left,
+    table.header(
+      [#text(fill: black, weight: "bold", size: 8.8pt)[Tecnología]],
+      [#text(fill: black, weight: "bold", size: 8.8pt)[Categoría]],
+      [#text(fill: black, weight: "bold", size: 8.8pt)[Función Técnica en el Sistema Web]],
+    ),
+    [*JavaScript (ES6+)*], [Lenguaje], [Lenguaje único para componentes de interfaz, Route Handlers REST, lógica de negocio y pruebas unitarias.],
+    [*Node.js 20 LTS*], [Entorno], [Motor de ejecución asíncrono orientado a eventos que soporta Next.js 14, Mongoose y los servicios API.],
+    [*React 18*], [Librería UI], [Construcción declarativa de vistas reactivas (`/pos`, `/kitchen`, `/reservations`, `ChatWidget`) con estado compartido.],
+    [*Next.js 14 (App Router)*], [Framework], [Enrutamiento híbrido SSR/CSR y ejecución serverless de los endpoints REST bajo `src/app/api/`.],
+    [*Tailwind CSS*], [Estilos], [Sistema de clases utilitarias para diseño responsivo consistente en teléfonos, tabletas y monitores de caja.],
+    [*Mongoose ODM*], [ODM NoSQL], [Definición de esquemas, validaciones de tipo BSON, índices y consultas hacia MongoDB Atlas.],
+    [*NextAuth v4 y `bcryptjs`*], [Seguridad], [Autenticación por credenciales y Google OAuth 2.0, sesiones JWT `httpOnly` y cifrado adaptativo de contraseñas.],
+    [*`@google/genai`*], [SDK IA], [Cliente oficial para invocar `gemini-3.5-flash-lite` con `systemInstruction` de contexto cerrado.],
+    [*Vitest*], [Pruebas], [Ejecución rápida de pruebas unitarias de caja blanca sobre recálculo de totales, adelanto del 30% y puntos Rewards.],
+  ),
+  caption: [Lenguajes de Programación, Frameworks y Librerías Aplicados en el Proyecto],
+  kind: table,
+) <tab-stack-teorico>
+#fuente[Elaboración propia con base en el manifiesto `package.json` del sistema web (2026).]
+
 === Despliegue Continuo (CI/CD) en Vercel
 
 El entorno de producción se soporta sobre *Vercel*, que integra compilación automática desde repositorios Git, certificados HTTPS gestionados, red de entrega de contenido (CDN) perimetral y ejecución serverless de los Route Handlers de Next.js @vercel2024. Este esquema reduce la latencia para los clientes en Bolivia y evita interrupciones durante las actualizaciones del catálogo o de la lógica de negocio.

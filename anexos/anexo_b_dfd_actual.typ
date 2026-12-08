@@ -13,7 +13,7 @@ El nivel de contexto representa la interacción global del restaurante con sus e
 
 #v(1em)
 #figure(
-  image("../diagramas_png/Diagrama 2_ DFD de la situación actual (Anexo B).png", width: 100%),
+  image("../assets/diagramas_uml/16_anexo_b_dfd_actual_n0.svg", width: 100%),
   caption: [DFD Nivel 0 (Diagrama de Contexto) – Situación Actual],
 )
 #fuente[Elaboración propia (2026).]
@@ -26,7 +26,7 @@ El nivel 1 desglosa la operativa en tres procesos independientes que interactúa
 
 #v(1em)
 #figure(
-  image("../diagramas_png/Nivel 1_ descomposición de procesos.png", width: 100%),
+  image("../assets/diagramas_uml/17_anexo_b_dfd_actual_n1.svg", width: 100%),
   caption: [DFD Nivel 1: Descomposición de Procesos de la Situación Actual],
 )
 #fuente[Elaboración propia (2026).]

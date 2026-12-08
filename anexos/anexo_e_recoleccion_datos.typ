@@ -135,7 +135,7 @@ La entrevista confirma que la operatividad del Restaurante Bambú presenta una a
 
 #v(0.8em)
 #figure(
-  image("../diagramas_png/Gráficos de resultados (opcionales) N1.png", width: 55%),
+  image("../assets/diagramas_uml/20_anexo_e_grafico_encuesta.svg", width: 92%),
   caption: [Distribución Porcentual del Canal Preferido de Reservación (Pregunta 1)],
 )
 #fuente[Elaboración propia (2026).]

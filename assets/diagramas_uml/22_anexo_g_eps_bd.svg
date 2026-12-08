@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="296" viewBox="0 0 900 296">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#111827"/>
+    </marker>
+    <marker id="arr-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#111827" stroke-width="1.4"/>
+    </marker>
+    <marker id="arr-focal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1B4332"/>
+    </marker>
+    <marker id="arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#991B1B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="296" fill="#FFFFFF"/>
+  <rect x="18" y="18" width="250" height="260" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="143" y="42" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">ENTRADAS (JSON / API)</text>
+  <rect x="34" y="58" width="218" height="56" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="143.0" y="80.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Datos de Cliente y Mesas</text>
+  <text x="143.0" y="96.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Registro, fechas y timeSlot</text>
+  <rect x="34" y="128" width="218" height="56" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="143.0" y="150.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Comandas POS y Carrito</text>
+  <text x="143.0" y="166.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Platos, tamaños y extras</text>
+  <rect x="34" y="198" width="218" height="56" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="143.0" y="220.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Eventos de Pago y Canje</text>
+  <text x="143.0" y="236.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Confirmación QR-BOB-* y Rewards</text>
+  <rect x="318" y="18" width="264" height="260" rx="6" fill="#E8F0EB" stroke="#1B4332" stroke-width="1.5"/>
+  <text x="450" y="42" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1B4332">MOTOR MONGODB ATLAS + MONGOOSE</text>
+  <rect x="336" y="58" width="228" height="56" rx="6" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+  <text x="450.0" y="80.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Validación de Esquemas BSON</text>
+  <text x="450.0" y="96.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Tipos, unicidad e índices</text>
+  <rect x="336" y="128" width="228" height="56" rx="6" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+  <text x="450.0" y="150.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Persistencia en 8 Colecciones</text>
+  <text x="450.0" y="166.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Embebido (cartProducts) + Ref</text>
+  <rect x="336" y="198" width="228" height="56" rx="6" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+  <text x="450.0" y="220.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Agregación y Cifrado TLS</text>
+  <text x="450.0" y="236.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Consultas analíticas y backups</text>
+  <rect x="632" y="18" width="250" height="260" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="757" y="42" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">SALIDAS DEL SISTEMA</text>
+  <rect x="648" y="58" width="218" height="56" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="757.0" y="80.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Disponibilidad en Tiempo Real</text>
+  <text x="757.0" y="96.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Códigos reservationCode únicos</text>
+  <rect x="648" y="128" width="218" height="56" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="757.0" y="150.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Comandas KDS y Comprobantes</text>
+  <text x="757.0" y="166.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Órdenes sincronizadas y puntos</text>
+  <rect x="648" y="198" width="218" height="56" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="757.0" y="220.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">Contexto IA e Indicadores</text>
+  <text x="757.0" y="236.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569">Catálogo vivo para Gemini y KPIs</text>
+  <path d="M 252,86 L 336,86" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 564,86 L 648,86" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 252,156 L 336,156" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 564,156 L 648,156" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 252,226 L 336,226" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 564,226 L 648,226" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+</svg>
