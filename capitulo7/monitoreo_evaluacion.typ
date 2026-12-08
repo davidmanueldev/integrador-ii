@@ -2,7 +2,30 @@
 
 == Pruebas de Software, Seguridad ISO 27001/27002 y Calidad ISO 25010
 
-Durante la fase de *Cooldown* del Ciclo 4 se ejecutó un plan formal de verificación que integró pruebas funcionales de caja negra, pruebas estructurales de caja blanca, evaluación de rendimiento bajo carga, validación con usuarios finales (UAT) y auditorías técnicas bajo ISO/IEC 27001, ISO/IEC 27002 e ISO/IEC 25010.
+Durante la fase de *Cooldown* del Ciclo 4 se ejecutó un plan formal de verificación que integró pruebas funcionales de caja negra, pruebas estructurales de caja blanca, evaluación de rendimiento bajo carga, validación con usuarios finales (UAT) y auditorías técnicas bajo ISO/IEC 27001, ISO/IEC 27002 e ISO/IEC 25010. La @tab-herramientas-pruebas resume las herramientas empleadas en cada nivel.
+
+#figure(
+  table(
+    columns: (2.6cm, 2.4cm, 1fr),
+    stroke: apa-stroke,
+    fill: white,
+    inset: 4.5pt,
+    align: left,
+    table.header(
+      [#text(weight: "bold", size: 8.5pt)[Herramienta]],
+      [#text(weight: "bold", size: 8.5pt)[Tipo de Prueba]],
+      [#text(weight: "bold", size: 8.5pt)[Propósito en la Verificación]],
+    ),
+    [*Vitest*], [Caja blanca / Unitarias], [Validación de 21 casos críticos de lógica de carrito, adelanto 30%, reservas, QR e IA.],
+    [*Navegador / E2E*], [Caja negra / Funcional], [Recorrido extremo a extremo de las 13 vistas (HTTP 200) y pruebas negativas de consola.],
+    [*Next.js Build*], [Compilación estática], [Verificación de integridad de las 41 rutas y endpoints sin errores de compilación.],
+    [*Simulación HTTP*], [Carga y estrés], [Evaluación de latencia media (320 ms) y tasa de error con 50, 100 y 200 usuarios.],
+    [*Auditoría WCAG / UAT*], [Usabilidad y aceptación], [Contraste 4,5:1 (WCAG 2.2 AA) y validación presencial con 10 usuarios finales (90%).],
+  ),
+  caption: [Herramientas Utilizadas para la Ejecución de Pruebas del Sistema Web],
+  kind: table,
+) <tab-herramientas-pruebas>
+#fuente[Elaboración propia (2026).]
 
 === Pruebas de Caja Negra (Verificación Funcional y E2E)
 

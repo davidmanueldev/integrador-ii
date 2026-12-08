@@ -18,7 +18,7 @@ El trabajo se ejecutó con la metodología ágil Shape Up en cuatro ciclos incre
 
 === Antecedentes del Tema
 
-Los sistemas de información en el sector gastronómico han pasado de cajas registradoras aisladas a sistemas web conectados en la nube que unifican salón, cocina y administración @laudon2020. De acuerdo con #cite(<pressman2020>, form: "prose", supplement: "p. 14"), la ingeniería de software moderna orienta el diseño de estas herramientas hacia arquitecturas web escalables, capaces de adaptarse a picos de demanda sin exigir inversiones altas en infraestructura física local.
+Los sistemas de información en el sector gastronómico han pasado de cajas registradoras aisladas a sistemas web conectados en la nube que unifican salón, cocina y administración @laudon2020. De acuerdo con Pressman y Maxim (2020, p. 14) #hide[#cite(<pressman2020>)], la ingeniería de software moderna orienta el diseño de estas herramientas hacia arquitecturas web escalables, capaces de adaptarse a picos de demanda sin exigir inversiones altas en infraestructura física local.
 
 En el plano analítico y de atención al cliente, #cite(<roy2022>, form: "prose", supplement: "p. 3691") señalan que la digitalización de los puntos de venta habilita el registro sistemático de preferencias de consumo y franjas horarias de mayor afluencia, datos que resultan determinantes para controlar inventarios y mejorar la rentabilidad del local. De forma paralela, la adopción de Grandes Modelos de Lenguaje (LLM) permite automatizar consultas frecuentes sobre el menú y ofrecer recomendaciones personalizadas sin requerir intervención constante del personal de salón @jurafsky2024.
 
@@ -26,7 +26,7 @@ En Bolivia, la regulación emitida por la Autoridad de Supervisión del Sistema 
 
 === Antecedentes Institucionales
 
-El Restaurante Bambú (conocido comercialmente como The Grill Bambú) es un establecimiento gastronómico ubicado en la ciudad de El Alto, departamento de La Paz, especializado en cortes a la parrilla, platos principales con guarniciones configurables y bebidas. Atiende al público todos los días de 11:00 a 22:00 en modalidad de consumo en salón (`DINE_IN`) y pedidos para llevar (`TAKEOUT`), con contacto telefónico y de mensajería en el número +591 62294912.
+El Restaurante Bambú (conocido comercialmente como The Grill - Bambú) es un establecimiento gastronómico ubicado en la calle Martín Lutero, casi esquina Av. Luis Espinal, zona Río Seco de la ciudad de El Alto, departamento de La Paz. Se especializa en cortes a la parrilla, platos principales con guarniciones configurables y bebidas. Atiende al público todos los días en horario continuo de 11:00 a 22:00 en modalidad de consumo en salón (`DINE_IN`) y pedidos para llevar (`TAKEOUT`), con líneas de contacto telefónico y mensajería en los números +591 62294912 y 75878000.
 
 ==== Misión
 
@@ -262,6 +262,10 @@ El proceso se estructuró en cuatro fases por ciclo (*Shaping* para dar forma y 
 + *Ciclo 3 (Pedidos y Pagos Electrónicos):* Carrito de compras, pedidos para llevar, regla de adelanto del 30% en órdenes grandes y flujo de cobro con tarjeta y QR Simple Bolivia (entorno sandbox).
 + *Ciclo 4 (IA Generativa, Fidelización, Analítica y Cooldown):* Asistente conversacional con Google Gemini en contexto cerrado, módulo Bambú Rewards, panel `/analytics` y fase final de verificación (pruebas de caja negra, caja blanca, estrés, ISO y UAT).
 
+=== Uso del Lenguaje Unificado de Modelado (UML)
+
+Aunque el proyecto se gestiona mediante *Shape Up* y no bajo Scrum, el diseño estructural y conductual se documenta con el *Lenguaje Unificado de Modelado (UML 2.5)* @booch2005. UML es un estándar internacional de especificación visual independiente de la metodología de gestión; su uso permite representar de forma rigurosa actores, casos de uso, secuencias de interacción, estados de pedido, colecciones de datos y topología de despliegue en la nube antes y después de la implementación.
+
 == Alcances y Aportes
 
 === Alcance Temático y Límites
@@ -272,30 +276,13 @@ Respecto a los límites del proyecto, el sistema web no contempla gestión de al
 
 === Alcance Geográfico
 
-La implementación se circunscribe a las instalaciones del Restaurante Bambú (The Grill Bambú), ubicado en la ciudad de El Alto, departamento de La Paz, Estado Plurinacional de Bolivia (zona urbana central de referencia: $16^degree 30' 16''$ S, $68^degree 09' 47''$ O), cuya cobertura de atención presencial y pedidos para llevar se ilustra en la @fig-mapa-el-alto.
+La implementación se circunscribe a las instalaciones del Restaurante Bambú (*The Grill - Bambú*), ubicado en la *calle Martín Lutero, casi esquina Av. Luis Espinal, zona Río Seco*, ciudad de El Alto, departamento de La Paz, Estado Plurinacional de Bolivia (Plus Code `GQ6V+65 La Paz`, coordenadas geográficas $-16,4894757$ S, $-68,2070762$ O, equivalentes a $16^degree 29' 22,1''$ S y $68^degree 12' 25,5''$ O), tal como se aprecia en la @fig-mapa-el-alto.
 
 #figure(
-  {
-    set par(justify: false, first-line-indent: 0pt, leading: 0.55em)
-    set text(size: 8.8pt, fill: black, hyphenate: false)
-    diagram(
-      spacing: (22pt, 22pt),
-      node-stroke: 0.75pt + black,
-      edge-stroke: 0.7pt + luma(90),
-      node((0, 0), [Zona 16 de Julio\ (Norte)], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.4cm),
-      node((2, 0), [Aeropuerto Intl.\ El Alto], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.4cm),
-      node((1, 1), [*RESTAURANTE BAMBÚ*\ (The Grill Bambú)\ El Alto · La Paz\ 16°30'S, 68°09'O], fill: luma(240), stroke: 1.2pt + black, inset: 8pt, corner-radius: 0pt, width: 4.8cm),
-      node((0, 2), [Av. Juan Pablo II /\ Ciudad Satélite], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.6cm),
-      node((2, 2), [Ceja de El Alto /\ Conexión La Paz], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.6cm),
-      edge((0, 0), (1, 1), "<->", label: [Eje Norte], label-sep: 4pt),
-      edge((2, 0), (1, 1), "<->", label: [Av. 6 de Marzo], label-sep: 4pt),
-      edge((0, 2), (1, 1), "<->", label: [Radio urbano], label-sep: 4pt),
-      edge((2, 2), (1, 1), "<->", label: [Acceso central], label-sep: 4pt),
-    )
-  },
-  caption: [Ubicación Geográfica y Área de Cobertura del Restaurante Bambú en El Alto, La Paz],
+  image("../assets/images/sistema/mapa_bambu_rio_seco.jpg", width: 88%),
+  caption: [Ubicación Satelital del Restaurante The Grill - Bambú en Zona Río Seco, El Alto],
 ) <fig-mapa-el-alto>
-#fuente[Elaboración propia con base en cartografía urbana de la ciudad de El Alto (2026).]
+#fuente[Captura de Google Maps (2026), coordenadas $-16,4894757, -68,2070762$.]
 
 === Alcance Temporal
 

@@ -14,9 +14,8 @@
 #set page(numbering: none)
 #include "preliminares/portada.typ"
 
-// Numeración romana superior derecha según norma APA 7 / UNIFRANZ
+// Numeración romana superior derecha desde i en Declaración Jurada (APA 7 / UNIFRANZ)
 #set page(numbering: "i", number-align: right + top)
-#counter(page).update(1)
 
 // Declaración Jurada de Autenticidad y Responsabilidad
 #include "preliminares/declaracionJurada.typ"

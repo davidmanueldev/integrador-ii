@@ -4,7 +4,11 @@
 #portada-capitulo("CAPÍTULO III.", "MARCO PRÁCTICO")
 #set page(numbering: "1", number-align: right + top)
 
-// 3.1 Ingeniería de Requerimientos y Ejecución Shape Up
+== Introducción
+
+Este capítulo documenta la ingeniería aplicada del sistema web del Restaurante Bambú a partir del diagnóstico de la situación actual (Anexos A, B y E) y la propuesta tecnológica de contexto (Anexo H). Comprende la especificación de actores, módulos y requerimientos funcionales y no funcionales, la ejecución por ciclos bajo la metodología Shape Up, los diagramas de flujo y UML 2.5, la arquitectura y esquemas reales en MongoDB Atlas, las capturas de las interfaces implementadas y la verificación mediante pruebas de software y auditorías ISO/IEC 27001, 27002 y 25010.
+
+// 3.2 Ingeniería de Requerimientos y Ejecución Shape Up
 #include "ingenieria_requerimientos.typ"
 
 // 3.2 Diagramas de Flujo y Actividades

@@ -4,7 +4,7 @@
 
 === Modelos de Lenguaje de Gran Escala (LLM)
 
-La inteligencia artificial moderna ha evolucionado desde sistemas expertos basados en reglas fijas hacia modelos neuronales basados en la arquitectura Transformer, capaces de comprender y generar texto coherente en lenguaje natural @russell2021. Según #cite(<jurafsky2024>, form: "prose", supplement: "p. 198"), los Grandes Modelos de Lenguaje (LLM) aprenden representaciones estadísticas profundas que les permiten interpretar consultas coloquiales, resolver ambigüedades léxicas y mantener coherencia a lo largo de varios turnos conversacionales.
+La inteligencia artificial moderna ha evolucionado desde sistemas expertos basados en reglas fijas hacia modelos neuronales basados en la arquitectura Transformer, capaces de comprender y generar texto coherente en lenguaje natural @russell2021. Según Jurafsky y Martin (2024, p. 198) #hide[#cite(<jurafsky2024>)], los Grandes Modelos de Lenguaje (LLM) aprenden representaciones estadísticas profundas que les permiten interpretar consultas coloquiales, resolver ambigüedades léxicas y mantener coherencia a lo largo de varios turnos conversacionales.
 
 En el sistema web del Restaurante Bambú se integra la familia *Google Gemini* a través del SDK oficial `@google/genai`, utilizando el modelo `gemini-3.5-flash-lite` optimizado para baja latencia y costo contenido en interacciones comerciales de atención al cliente @google2025.
 

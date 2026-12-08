@@ -1,5 +1,9 @@
 #import "../config/formato.typ": *
 
+== Introducción
+
+En este capítulo final se sintetizan las conclusiones alcanzadas en respuesta directa al objetivo general y a cada uno de los siete objetivos específicos del Proyecto Integrador Intermedio II, respaldadas por tablas comparativas de la operación antes y después del sistema web, junto con las recomendaciones técnicas y comerciales para su continuidad en producción.
+
 == Conclusiones
 
 === Conclusión General

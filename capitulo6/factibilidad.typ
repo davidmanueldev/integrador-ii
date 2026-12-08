@@ -1,5 +1,9 @@
 #import "../config/formato.typ": *
 
+== Introducción
+
+Este capítulo evalúa la viabilidad técnica, operativa, económica, social y ambiental del sistema web del Restaurante Bambú. Incluye el inventario de recursos tecnológicos, la estimación formal del tamaño funcional mediante Puntos de Función, el presupuesto 2026 con indicadores financieros ($B/C$, VAN, TIR y periodo de recuperación) y el análisis comparativo del impacto social sobre clientes y personal.
+
 == Factibilidad Técnica
 
 El proyecto es técnicamente viable porque se apoya en herramientas consolidadas de código abierto y servicios cloud gestionados que eliminan la necesidad de adquirir o administrar servidores físicos locales (*on-premise*). Para el desarrollo y la operación diaria en el Restaurante Bambú, los requerimientos de hardware, software y talento humano se detallan en la @tab-recursos-tecnicos.
@@ -147,6 +151,27 @@ A partir de los flujos descontados de la @tab-flujo-van se obtienen los indicado
 
 == Factibilidad Social y Ambiental
 
-En el ámbito social, el sistema web amplía el acceso de los comensales de la ciudad de El Alto a reservas en tiempo real, consulta de carta en lenguaje natural y pagos interoperables con QR Simple desde cualquier teléfono con navegador. Para los trabajadores del restaurante (meseros, cocineros y cajero), reduce la carga de trabajo repetitivo, suprime los roces causados por comandas ilegibles y ordena los turnos de mayor demanda.
+La factibilidad social del proyecto beneficia de forma directa a los *clientes del Restaurante Bambú* en la zona Río Seco de El Alto (acceso 24/7 a reservas, carta, asistente IA y cobro QR sin instalar aplicaciones) y al *personal operativo* (meseros, cocineros, cajero y administrador, que trabajan con órdenes digitales trazables). De forma indirecta, promueve la modernización tecnológica del sector gastronómico local y una operación sostenible libre de papel. La @tab-factibilidad-social resume el impacto social medible.
 
-En el plano ambiental, la sustitución integral de libretas de reserva, talonarios de pedidos y rollos de papel térmico mediante el tablero digital de cocina (KDS) y comprobantes electrónicos evita la generación continua de residuos de papel no reciclable, consolidando una práctica operativa sostenible dentro del sector gastronómico alteño.
+#figure(
+  table(
+    columns: (2.4cm, 2.0fr, 2.0fr, 2.0fr),
+    stroke: apa-stroke,
+    fill: white,
+    inset: 4.5pt,
+    align: left,
+    table.header(
+      [#text(weight: "bold", size: 8.3pt)[Factor Social]],
+      [#text(weight: "bold", size: 8.3pt)[Situación Antes]],
+      [#text(weight: "bold", size: 8.3pt)[Situación Después]],
+      [#text(weight: "bold", size: 8.3pt)[Mecanismo de Mejora]],
+    ),
+    [*Confianza y agilidad en cobros*], [81,6% prefería pagos digitales, pero el local revisaba capturas en celular formando filas.], [Cobro electrónico unificado con QR Simple, tarjeta y arqueo automático diario.], [Verificación directa en servidor (`/api/payments/qr/verify`) y recálculo exacto.],
+    [*Experiencia de reserva y espera*], [80,0% reportó retrasos ocasionales o frecuentes por cruces en libreta física.], [Reserva autónoma en línea sobre las 8 mesas sin solapamientos.], [Validación en vivo de fecha, horario y capacidad en `/reservations`.],
+    [*Clima laboral del personal*], [Estrés por comandas ilegibles, extravío de hojas y llamadas repetitivas.], [Sincronización directa `/pos` → `/kitchen` y atención automática 24/7 por IA.], [Tablero KDS sin papel y asistente Google Gemini de contexto cerrado.],
+    [*Sostenibilidad ambiental*], [Consumo diario de talonarios de comandas, libretas y rollos térmicos.], [Operación digital libre de papel con comprobantes electrónicos.], [Sustitución de soportes físicos por vistas web y registros en MongoDB Atlas.],
+  ),
+  caption: [Análisis de Impacto Social y Ambiental Antes y Después de la Implementación],
+  kind: table,
+) <tab-factibilidad-social>
+#fuente[Elaboración propia con base en encuesta diagnóstica ($n = 65$) y pruebas UAT (2026).]

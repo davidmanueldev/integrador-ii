@@ -2,9 +2,55 @@
 
 == Ingeniería de Requerimientos y Planificación Shape Up
 
-=== Diagnóstico Operativo y Actores del Sistema Web
+=== Diagnóstico Operativo, Actores y Módulos del Sistema Web
 
-Con base en el relevamiento de la situación actual (Anexos A, B y E), se identificaron cuatro actores que interactúan con el sistema web del Restaurante Bambú: el *Cliente* (consulta el menú, reserva mesa, arma pedidos en línea, paga mediante QR Simple o tarjeta, conversa con el asistente IA y canjea puntos en Bambú Rewards), el *Mesero / Cajero* (opera el punto de venta en salón, registra órdenes presenciales y realiza el cobro y cierre diario), el *Personal de Cocina* (supervisa y actualiza los estados de preparación en el tablero digital KDS) y el *Administrador* (gestiona categorías, platos, mesas, usuarios, reservas y el tablero de analítica histórica).
+Con base en el relevamiento de la situación actual (Anexos A, B y E), se definieron cuatro actores principales (véase @tab-actores) y seis módulos funcionales integrados (véase @tab-modulos) que articulan la operación completa del Restaurante Bambú.
+
+#figure(
+  table(
+    columns: (2.6cm, 2.2fr, 2.0fr),
+    stroke: apa-stroke,
+    fill: white,
+    inset: 4.5pt,
+    align: left,
+    table.header(
+      [#text(weight: "bold", size: 8.5pt)[Actor]],
+      [#text(weight: "bold", size: 8.5pt)[Responsabilidades Principales]],
+      [#text(weight: "bold", size: 8.5pt)[Rutas de Acceso]],
+    ),
+    [*Cliente*], [Consulta carta, reserva mesa, arma pedidos, paga QR/tarjeta, consulta IA y canjea puntos.], [`/`, `/menu`, `/pedidos`, `/reservations`, `/cart`, `/recompensas`],
+    [*Mesero / Cajero*], [Registra pedidos de salón (`DINE_IN`), gestiona mesas ocupadas y cierra caja diaria.], [`/pos`, `/orders`],
+    [*Personal de Cocina*], [Recibe comandas en vivo y actualiza estados (`PENDING` → `PREPARING` → `READY`).], [`/kitchen`],
+    [*Administrador*], [Administra menú, categorías, mesas, usuarios, reservaciones y panel de analítica.], [`/analytics`, `/admin/reservations`, `/menu-items`, `/users`],
+  ),
+  caption: [Actores Principales del Sistema Web Restaurante Bambú],
+  kind: table,
+) <tab-actores>
+#fuente[Elaboración propia (2026).]
+
+#figure(
+  table(
+    columns: (1.0cm, 2.8cm, 1fr),
+    stroke: apa-stroke,
+    fill: white,
+    inset: 4.5pt,
+    align: (center, left, left),
+    table.header(
+      [#text(weight: "bold", size: 8.5pt)[N.º]],
+      [#text(weight: "bold", size: 8.5pt)[Módulo Funcional]],
+      [#text(weight: "bold", size: 8.5pt)[Alcance Operativo Implementado]],
+    ),
+    [M1], [Reservaciones y Mesas], [Control en tiempo real de 8 mesas (Salón Principal, Terraza, VIP) sin solapamientos.],
+    [M2], [Catálogo y Pedidos Web], [Menú filtrable, armado de platos personalizados, carrito y regla de adelanto del 30%.],
+    [M3], [Punto de Venta (POS)], [Registro táctil de órdenes de salón, cobro mixto y arqueo diario automatizado.],
+    [M4], [Tablero de Cocina (KDS)], [Pantalla digital sin papel con actualización en vivo del estado de preparación.],
+    [M5], [Pagos QR Simple y Tarjeta], [Generación de referencias `QR-BOB-*`, verificación servidor y acreditación automática.],
+    [M6], [Asistente IA, Rewards y Analítica], [Chatbot Google Gemini en contexto cerrado, puntos Bambú Rewards y KPIs históricos.],
+  ),
+  caption: [Módulos Funcionales del Sistema Web Restaurante Bambú],
+  kind: table,
+) <tab-modulos>
+#fuente[Elaboración propia (2026).]
 
 === Especificación de Requerimientos Funcionales
 
