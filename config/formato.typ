@@ -1,15 +1,15 @@
 // Formato y utilidades visuales sobrias (Norma APA 7 / UNIFRANZ)
 
-// Portada de capítulo limpia (sin partición de palabras ni justificación forzada)
+// Portada de capítulo estilo oficial UNIFRANZ (grande, centrada, sin partición de palabras)
 #let portada-capitulo(encabezado, titulo) = {
   set page(numbering: none)
   place(top, hide[= #encabezado #titulo])
   align(center + horizon)[
-    #set par(justify: false, first-line-indent: 0pt, leading: 0.9em)
-    #set text(size: 19pt, weight: "bold", fill: black, hyphenate: false)
-    #encabezado \
-    #v(0.6em)
-    #titulo
+    #set par(justify: false, first-line-indent: 0pt, leading: 1.05em)
+    #set text(fill: black, hyphenate: false)
+    #text(size: 34pt, weight: "bold")[#encabezado]
+    #v(1.2em)
+    #text(size: 24pt, weight: "bold")[#titulo]
   ]
   pagebreak()
 }

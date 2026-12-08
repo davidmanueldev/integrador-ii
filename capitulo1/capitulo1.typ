@@ -41,24 +41,7 @@ El Restaurante Bambú (conocido comercialmente como The Grill - Bambú) es un es
 La estructura organizativa del establecimiento responde a un esquema funcional plano de cuatro áreas operativas coordinadas directamente por la administración general, tal como se muestra en la @fig-organigrama.
 
 #figure(
-  {
-    set par(justify: false, first-line-indent: 0pt, leading: 0.55em)
-    set text(size: 9pt, fill: black, hyphenate: false)
-    diagram(
-      spacing: (10pt, 24pt),
-      node-stroke: 0.8pt + black,
-      edge-stroke: 0.75pt + black,
-      node((1.5, 0), [*Administración General*\ (Propietario / Gerente)], fill: luma(240), inset: 7pt, corner-radius: 0pt, width: 5.4cm),
-      node((0, 1.2), [*Caja y Punto de Venta*\ (1 Cajero)], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.4cm),
-      node((1, 1.2), [*Atención en Salón*\ (2 Meseros)], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.2cm),
-      node((2, 1.2), [*Cocina y Parrilla*\ (2 Cocineros)], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.2cm),
-      node((3, 1.2), [*Soporte Digital*\ (Sistema Web / IA)], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.4cm),
-      edge((1.5, 0), (0, 1.2), "-|>"),
-      edge((1.5, 0), (1, 1.2), "-|>"),
-      edge((1.5, 0), (2, 1.2), "-|>"),
-      edge((1.5, 0), (3, 1.2), "-|>"),
-    )
-  },
+  image("../assets/diagramas_uml/01_organigrama.svg", width: 96%),
   caption: [Organigrama Estructural del Restaurante Bambú],
 ) <fig-organigrama>
 #fuente[Elaboración propia con base en entrevista institucional al Restaurante Bambú (2026).]
