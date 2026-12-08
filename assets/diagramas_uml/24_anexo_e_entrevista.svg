@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="456" viewBox="0 0 900 456">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#111827"/></marker></defs>
+  <rect x="0" y="0" width="900" height="456" fill="#FFFFFF"/>
+  <rect x="220" y="16" width="460" height="52" rx="6" fill="#E8F0EB" stroke="#1B4332" stroke-width="1.5"/>
+  <text x="450.0" y="36.8" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#1B4332">ENTREVISTA SEMIESTRUCTURADA — RESTAURANTE BAMBÚ</text>
+  <text x="450.0" y="52.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569">Modalidad presencial en instalaciones del local (El Alto, La Paz)</text>
+  <rect x="40" y="102" width="385" height="58" rx="6" fill="#F8FAFC" stroke="#334155" stroke-width="1.2"/>
+  <text x="232.5" y="125.8" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#111827">DIRIGIDO A</text>
+  <text x="232.5" y="141.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569">Administrador general y encargado de caja del Restaurante Bambú</text>
+  <rect x="475" y="102" width="385" height="58" rx="6" fill="#F8FAFC" stroke="#334155" stroke-width="1.2"/>
+  <text x="667.5" y="125.8" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#111827">OBJETIVO DEL INSTRUMENTO</text>
+  <text x="667.5" y="141.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569">Diagnosticar cuellos de botella en mesas, pedidos, cobros y definir requisitos</text>
+  <path d="M 450,68 L 450,84 L 232,84 L 232,102" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 450,68 L 450,84 L 667,84 L 667,102" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="20" y="194" width="860" height="154" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="450" y="214" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">HALLAZGOS CLAVE DEL RELEVAMIENTO DE CAMPO</text>
+  <rect x="36" y="226" width="264" height="50" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="168.0" y="245.8" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#111827">1. Reservas en cuaderno</text>
+  <text x="168.0" y="260.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569">Llamadas y WhatsApp con cruce de fechas</text>
+  <rect x="318" y="226" width="264" height="50" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="450.0" y="245.8" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#111827">2. Comandas en papel</text>
+  <text x="450.0" y="260.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569">Letra ilegible y extravíos hacia parrilla</text>
+  <rect x="600" y="226" width="264" height="50" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="732.0" y="245.8" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#111827">3. Cobro y QR personal</text>
+  <text x="732.0" y="260.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569">Verificación visual en celular que genera filas</text>
+  <rect x="36" y="286" width="264" height="50" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="168.0" y="305.8" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#111827">4. Sin historial digital</text>
+  <text x="168.0" y="320.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569">Cuadre manual diario en libreta física</text>
+  <rect x="318" y="286" width="264" height="50" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="450.0" y="305.8" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#111827">5. Consultas repetitivas</text>
+  <text x="450.0" y="320.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569">Ingredientes, cerdo, picante y horarios</text>
+  <rect x="600" y="286" width="264" height="50" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="732.0" y="305.8" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#111827">6. Apertura tecnológica</text>
+  <text x="732.0" y="320.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569">Interés en QR Simple/Red Enlace y analítica</text>
+  <path d="M 232,160 L 232,178 L 450,178 L 450,194" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 667,160 L 667,178 L 450,178 L 450,194" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 450,348 L 450,378" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="70" y="378" width="760" height="62" rx="6" fill="#E8F0EB" stroke="#1B4332" stroke-width="1.5"/>
+  <text x="450.0" y="396.4" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1B4332">CONCLUSIÓN DE LA ENTREVISTA</text>
+  <text x="450.0" y="411.1" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569">Se confirma dependencia del papel y verificaciones manuales; se prioriza digitalizar reservas, sincronizar POS con</text>
+  <text x="450.0" y="425.8" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569">cocina (KDS), formalizar cobros QR Simple e incorporar un asistente conversacional con IA de contexto cerrado.</text>
+</svg>

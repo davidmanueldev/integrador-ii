@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="388" viewBox="0 0 900 388">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#111827"/></marker></defs>
+  <rect x="0" y="0" width="900" height="388" fill="#FFFFFF"/>
+  <rect x="210" y="16" width="480" height="50" rx="6" fill="#E8F0EB" stroke="#1B4332" stroke-width="1.5"/>
+  <text x="450.0" y="35.8" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#1B4332">ENCUESTA A COMENSALES — RESTAURANTE BAMBÚ</text>
+  <text x="450.0" y="51.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569">Muestreo no probabilístico por conveniencia en horarios de almuerzo y cena</text>
+  <rect x="40" y="98" width="255" height="58" rx="6" fill="#F8FAFC" stroke="#334155" stroke-width="1.2"/>
+  <text x="167.5" y="114.7" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#111827">POBLACIÓN OBJETIVO</text>
+  <text x="167.5" y="128.9" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">Clientes habituales y comensales</text>
+  <text x="167.5" y="143.1" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">en El Alto, La Paz</text>
+  <rect x="322" y="98" width="255" height="58" rx="6" fill="#F8FAFC" stroke="#334155" stroke-width="1.2"/>
+  <text x="449.5" y="114.7" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#111827">MUESTRA APLICADA</text>
+  <text x="449.5" y="128.9" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">65 comensales encuestados</text>
+  <text x="449.5" y="143.1" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">(n = 65)</text>
+  <rect x="605" y="98" width="255" height="58" rx="6" fill="#F8FAFC" stroke="#334155" stroke-width="1.2"/>
+  <text x="732.5" y="114.7" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#111827">OBJETIVO</text>
+  <text x="732.5" y="128.9" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">Cuantificar demanda de reservas,</text>
+  <text x="732.5" y="143.1" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569">pagos QR e interacción con IA</text>
+  <path d="M 450,66 L 450,82 L 167,82 L 167,98" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 450,66 L 450,98" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 450,66 L 450,82 L 732,82 L 732,98" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="20" y="188" width="860" height="102" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="450" y="208" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#111827">RESULTADOS PRINCIPALES OBTENIDOS (n = 65)</text>
+  <rect x="36" y="220" width="196" height="56" rx="6" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+  <text x="134.0" y="233.7" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B4332">63,1%</text>
+  <text x="134.0" y="251.9" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569">Prefiere reservar mediante</text>
+  <text x="134.0" y="270.1" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569">sistema web autónomo</text>
+  <rect x="246" y="220" width="196" height="56" rx="6" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+  <text x="344.0" y="233.7" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B4332">81,6%</text>
+  <text x="344.0" y="251.9" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569">Prefiere pago electrónico</text>
+  <text x="344.0" y="270.1" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569">(55,4% QR · 26,2% Tarjeta)</text>
+  <rect x="456" y="220" width="196" height="56" rx="6" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+  <text x="554.0" y="233.7" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B4332">67,7%</text>
+  <text x="554.0" y="251.9" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569">Valora un asistente IA</text>
+  <text x="554.0" y="270.1" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569">para consultar el menú</text>
+  <rect x="666" y="220" width="196" height="56" rx="6" fill="#FFFFFF" stroke="#1B4332" stroke-width="1.2"/>
+  <text x="764.0" y="233.7" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B4332">80,0%</text>
+  <text x="764.0" y="251.9" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569">Totalmente de acuerdo en</text>
+  <text x="764.0" y="270.1" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569">que mejora el servicio</text>
+  <path d="M 167,156 L 167,172 L 450,172 L 450,188" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 450,156 L 450,188" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 732,156 L 732,172 L 450,172 L 450,188" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 450,290 L 450,320" fill="none" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="80" y="320" width="740" height="52" rx="6" fill="#E8F0EB" stroke="#1B4332" stroke-width="1.5"/>
+  <text x="450.0" y="340.8" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1B4332">CONCLUSIÓN DE LA ENCUESTA</text>
+  <text x="450.0" y="355.5" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569">Existe alta predisposición de los clientes hacia la digitalización, respaldando la pertinencia comercial y operativa del sistema web.</text>
+</svg>

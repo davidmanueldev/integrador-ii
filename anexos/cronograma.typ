@@ -30,7 +30,7 @@ El cronograma de ejecución del *Sistema Web para la Gestión de Reservaciones, 
     table.cell(colspan: 7, fill: luma(242), align: left + horizon)[#text(weight: "bold", size: 7.5pt)[FASE 1: Planificación, Requisitos y Diseño Arquitectónico (Semanas 1 – 3)]],
     [1], [#text(size: 7.3pt)[Levantamiento de requisitos y análisis de situación actual (E-P-S, DFD)]], [#text(size: 7.3pt)[D. M. Mamani]], [#text(size: 7.3pt)[01/09/2026]], [#text(size: 7.3pt)[07/09/2026]], [#text(size: 7.3pt)[7 días]], [#text(size: 7.3pt)[Completado]],
     [2], [#text(size: 7.3pt)[Estudio tecnológico y diseño de arquitectura de software]], [#text(size: 7.3pt)[D. M. Mamani]], [#text(size: 7.3pt)[08/09/2026]], [#text(size: 7.3pt)[11/09/2026]], [#text(size: 7.3pt)[4 días]], [#text(size: 7.3pt)[Completado]],
-    [3], [#text(size: 7.3pt)[Modelado lógico en 3FN y diseño de 8 colecciones Mongoose]], [#text(size: 7.3pt)[D. M. Mamani]], [#text(size: 7.3pt)[12/09/2026]], [#text(size: 7.3pt)[16/09/2026]], [#text(size: 7.3pt)[5 días]], [#text(size: 7.3pt)[Completado]],
+    [3], [#text(size: 7.3pt)[Modelado documental NoSQL y diseño de 8 colecciones Mongoose]], [#text(size: 7.3pt)[D. M. Mamani]], [#text(size: 7.3pt)[12/09/2026]], [#text(size: 7.3pt)[16/09/2026]], [#text(size: 7.3pt)[5 días]], [#text(size: 7.3pt)[Completado]],
     [4], [#text(size: 7.3pt)[Diseño de prototipos de interfaz responsiva UI/UX]], [#text(size: 7.3pt)[D. M. Mamani]], [#text(size: 7.3pt)[17/09/2026]], [#text(size: 7.3pt)[21/09/2026]], [#text(size: 7.3pt)[5 días]], [#text(size: 7.3pt)[Completado]],
 
     table.cell(colspan: 7, fill: luma(242), align: left + horizon)[#text(weight: "bold", size: 7.5pt)[FASE 2: Implementación Transaccional, Reservas, POS y KDS (Semanas 4 – 8)]],
@@ -54,7 +54,7 @@ El cronograma de ejecución del *Sistema Web para la Gestión de Reservaciones, 
     [16], [#text(size: 7.3pt)[Despliegue en la nube (Vercel Cloud + MongoDB Atlas)]], [#text(size: 7.3pt)[D. M. Mamani]], [#text(size: 7.3pt)[30/11/2026]], [#text(size: 7.3pt)[01/12/2026]], [#text(size: 7.3pt)[2 días]], [#text(size: 7.3pt)[Completado]],
     [17], [#text(size: 7.3pt)[Pruebas de aceptación con usuarios finales (UAT — 90%)]], [#text(size: 7.3pt)[D. M. Mamani]], [#text(size: 7.3pt)[02/12/2026]], [#text(size: 7.3pt)[03/12/2026]], [#text(size: 7.3pt)[2 días]], [#text(size: 7.3pt)[Completado]],
     [18], [#text(size: 7.3pt)[Capacitación al personal operativo del Restaurante Bambú]], [#text(size: 7.3pt)[D. M. Mamani]], [#text(size: 7.3pt)[04/12/2026]], [#text(size: 7.3pt)[04/12/2026]], [#text(size: 7.3pt)[1 día]], [#text(size: 7.3pt)[Completado]],
-    [19], [#text(size: 7.3pt)[Elaboración del informe final del Proyecto Integrador Intermedio II]], [#text(size: 7.3pt)[D. M. Mamani]], [#text(size: 7.3pt)[05/12/2026]], [#text(size: 7.3pt)[07/12/2026]], [#text(size: 7.3pt)[3 días]], [#text(size: 7.3pt)[Completado]],
+    [19], [#text(size: 7.3pt)[Elaboración del informe final del Proyecto Integrador Intermedio III]], [#text(size: 7.3pt)[D. M. Mamani]], [#text(size: 7.3pt)[05/12/2026]], [#text(size: 7.3pt)[07/12/2026]], [#text(size: 7.3pt)[3 días]], [#text(size: 7.3pt)[Completado]],
     [20], [#text(size: 7.3pt)[Presentación formal y defensa del proyecto integrador]], [#text(size: 7.3pt)[D. M. Mamani]], [#text(size: 7.3pt)[08/12/2026]], [#text(size: 7.3pt)[08/12/2026]], [#text(size: 7.3pt)[1 día]], [#text(size: 7.3pt)[Completado]],
   ),
   caption: [Cronograma Maestro de Actividades del Proyecto (Formato UNIFRANZ)],
@@ -74,9 +74,10 @@ La siguiente matriz temporal muestra la secuencia de los 14 paquetes de trabajo 
 )[
   #box(
     width: 96%,
-    height: 10pt,
-    fill: luma(75),
-    align(center + horizon)[#text(fill: white, size: 6pt, weight: "bold")[#label]]
+    height: 10.5pt,
+    radius: 2pt,
+    fill: rgb("#1B4332"),
+    align(center + horizon)[#text(fill: white, size: 5.8pt, weight: "bold")[#label]]
   )
 ]
 
@@ -103,7 +104,7 @@ La siguiente matriz temporal muestra la secuencia de los 14 paquetes de trabajo 
     ),
 
     [#text(size: 6.8pt)[1. Análisis de Requisitos y E-P-S]], gbar(2, label: "S1-S2"), ..range(12).map(_ => []),
-    [#text(size: 6.8pt)[2. Modelado BD 3FN y Mongoose]], [], gbar(2, label: "S2-S3"), ..range(11).map(_ => []),
+    [#text(size: 6.8pt)[2. Modelado NoSQL y 8 Colecciones]], [], gbar(2, label: "S2-S3"), ..range(11).map(_ => []),
     [#text(size: 6.8pt)[3. Arquitectura y Prototipado UI/UX]], [], gbar(2, label: "S2-S3"), ..range(11).map(_ => []),
     [#text(size: 6.8pt)[4. Autenticación NextAuth (JWT)]], ..range(3).map(_ => []), gbar(2, label: "S4-S5"), ..range(9).map(_ => []),
     [#text(size: 6.8pt)[5. Reservaciones sobre 8 Mesas]], ..range(4).map(_ => []), gbar(2, label: "S5-S6"), ..range(8).map(_ => []),
@@ -117,10 +118,11 @@ La siguiente matriz temporal muestra la secuencia de los 14 paquetes de trabajo 
     [#text(size: 6.8pt)[13. Capacitación al Personal Bambú]], ..range(13).map(_ => []), gbar(1, label: "S14"),
     [#text(size: 6.8pt)[14. Documentación Final y Cierre]], ..range(13).map(_ => []), gbar(1, label: "S14"),
   ),
-  caption: [Diagrama de Gantt del Proyecto],
+  caption: [Diagrama de Gantt del Proyecto (Semanas Calendario S1–S14)],
   kind: table,
 )
 #fuente[Elaboración propia (2026).]
+#nota-pie[Las siglas S1 a S14 representan las *semanas calendario* de ejecución (Semana 1 a Semana 14, del 1 de septiembre al 8 de diciembre de 2026), organizadas en cuatro ciclos de apetito fijo y una fase de estabilización (*Cooldown*) según la metodología *Shape Up*.]
 
 #pagebreak()
 
@@ -189,4 +191,4 @@ El control del calendario se sustentó en tres mecanismos propios de Shape Up:
 
 + *Control por Ciclos y Scopes Verticales:* Seguimiento visual de cada ciclo de apetito fijo en GitHub y mediante *Hill Charts*, asegurando que cada ámbito pasara de la definición técnica a la entrega ejecutable antes de abrir el siguiente bloque.
 + *Gestión de Riesgos y Fase Cooldown:* Se asignó un margen de enfriamiento (*Cooldown*) al cierre del Ciclo 4 para ejecutar las pruebas de caja negra, caja blanca, estrés y auditoría ISO sin presionar nuevas funcionalidades de último minuto.
-+ *Supervisión Académica y Validación Operativa:* Revisiones técnicas periódicas con el tutor (*Ing. Juan Gabriel Lazcano Balanza*) y demostraciones en vivo con el personal del Restaurante Bambú para validar cada entrega.
++ *Supervisión Académica y Validación Operativa:* Revisiones técnicas periódicas con la tutora (*M.Sc. Marisol Arguedas Balladares*) y demostraciones en vivo con el personal del Restaurante Bambú para validar cada entrega.

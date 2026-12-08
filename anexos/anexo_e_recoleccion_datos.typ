@@ -17,7 +17,7 @@ Este anexo presenta los instrumentos metodológicos aplicados para el levantamie
 
 #v(0.8em)
 #figure(
-  image("../diagramas_png/Diagrama 9_ Entrevista y encuesta (Anexo E) Entrevista (E.1).png", width: 90%),
+  image("../assets/diagramas_uml/24_anexo_e_entrevista.svg", width: 100%),
   caption: [Guía Estructurada de Entrevista al Personal de Gestión],
 )
 #fuente[Elaboración propia (2026).]
@@ -59,7 +59,7 @@ La entrevista confirma que la operatividad del Restaurante Bambú presenta una a
 
 #v(0.8em)
 #figure(
-  image("../diagramas_png/Encuesta (E.2).png", height: 15cm),
+  image("../assets/diagramas_uml/25_anexo_e_encuesta.svg", width: 96%),
   caption: [Cuestionario de Encuesta Aplicado a Comensales],
 )
 #fuente[Elaboración propia (2026).]

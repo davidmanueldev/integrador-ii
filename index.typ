@@ -1,4 +1,4 @@
-// Proyecto Integrador Intermedio II — UNIFRANZ El Alto
+// Proyecto Integrador Intermedio III — UNIFRANZ El Alto
 // Formato alineado a Norma APA 7.ª edición y Guía Oficial UNIFRANZ
 
 #import "config/apa-setup.typ": *

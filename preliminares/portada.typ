@@ -21,7 +21,7 @@
       #v(0.7cm)
 
       #text(weight: "bold", size: 12pt)[
-        PROYECTO INTEGRADOR INTERMEDIO II
+        PROYECTO INTEGRADOR INTERMEDIO III
       ]
 
       #v(0.6cm)
@@ -42,7 +42,7 @@
         columns: (auto, auto),
         gutter: 10pt,
         align(right)[*AUTOR :*], align(left)[David Manuel Mamani Huanca],
-        align(right)[*TUTOR :*], align(left)[Ing. Juan Gabriel Lazcano Balanza],
+        align(right)[*TUTORA :*], align(left)[M.Sc. Marisol Arguedas Balladares],
       )
 
       #v(1.2cm)

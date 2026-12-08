@@ -2,13 +2,13 @@
 
 == Introducción
 
-En este capítulo final se sintetizan las conclusiones alcanzadas en respuesta directa al objetivo general y a cada uno de los siete objetivos específicos del Proyecto Integrador Intermedio II, respaldadas por tablas comparativas de la operación antes y después del sistema web, junto con las recomendaciones técnicas y comerciales para su continuidad en producción.
+En este capítulo final se sintetizan las conclusiones alcanzadas en respuesta directa al objetivo general y a cada uno de los siete objetivos específicos del Proyecto Integrador Intermedio III, respaldadas por tablas comparativas de la operación antes y después del sistema web, junto con las recomendaciones técnicas y comerciales para su continuidad en producción.
 
 == Conclusiones
 
 === Conclusión General
 
-El presente Proyecto Integrador Intermedio II cumplió satisfactoriamente el objetivo general planteado y dio respuesta a la pregunta de investigación mediante la implementación y verificación del *Sistema Web para la Gestión de Reservaciones, Pedidos y Ventas con Asistente Conversacional basado en Inteligencia Artificial Generativa* para el Restaurante Bambú. La solución centralizó las operaciones de salón, parrilla, caja y atención al comensal sobre una arquitectura moderna en la nube (Next.js 14, MongoDB Atlas, NextAuth y Google Gemini), suprimiendo el uso de papel, reduciendo los errores de comanda y aportando información analítica real para la administración.
+El presente Proyecto Integrador Intermedio III cumplió satisfactoriamente el objetivo general planteado y dio respuesta a la pregunta de investigación mediante la implementación y verificación del *Sistema Web para la Gestión de Reservaciones, Pedidos y Ventas con Asistente Conversacional basado en Inteligencia Artificial Generativa* para el Restaurante Bambú. La solución centralizó las operaciones de salón, parrilla, caja y atención al comensal sobre una arquitectura moderna en la nube (Next.js 14, MongoDB Atlas, NextAuth y Google Gemini), suprimiendo el uso de papel, reduciendo los errores de comanda y aportando información analítica real para la administración.
 
 La @tab-antes-despues-general contrasta la realidad operativa del establecimiento antes y después de incorporar el sistema web.
 

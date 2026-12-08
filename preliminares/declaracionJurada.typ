@@ -10,7 +10,7 @@
 
 #v(1.5em)
 
-Yo, David Manuel Mamani Huanca, estudiante de Proyecto Integrador Intermedio II de la Carrera de Ingeniería de Sistemas de la Universidad Privada Franz Tamayo (UNIFRANZ), identificado con C.I. 13465497 y Registro Universitario: #linea(28),
+Yo, David Manuel Mamani Huanca, estudiante de Proyecto Integrador Intermedio III de la Carrera de Ingeniería de Sistemas de la Universidad Privada Franz Tamayo (UNIFRANZ), identificado con C.I. 13465497 y Registro Universitario: #linea(28),
 
 #v(0.8em)
 
@@ -21,7 +21,7 @@ Declaro bajo juramento que:
 #enum(
   numbering: "1.",
   spacing: 0.75em,
-  [Soy autor del Proyecto Integrador Intermedio II titulado:\
+  [Soy autor del Proyecto Integrador Intermedio III titulado:\
   #v(0.35em)
   #align(center)[
     #text(weight: "bold")[
@@ -36,7 +36,7 @@ Declaro bajo juramento que:
 
   [El documento que presento no ha sido publicado ni entregado anteriormente en ningún medio físico o electrónico.],
 
-  [Declaro que este Proyecto Integrador Intermedio II cumple con todas las disposiciones académicas y formales de la Carrera de Ingeniería de Sistemas de la Universidad Privada Franz Tamayo.],
+  [Declaro que este Proyecto Integrador Intermedio III cumple con todas las disposiciones académicas y formales de la Carrera de Ingeniería de Sistemas de la Universidad Privada Franz Tamayo.],
 
   [El incumplimiento de lo declarado genera responsabilidad directa del declarante; en consecuencia, asumo frente a terceros y ante la Carrera de Ingeniería de Sistemas de la Universidad Privada Franz Tamayo toda responsabilidad derivada del presente documento.]
 )

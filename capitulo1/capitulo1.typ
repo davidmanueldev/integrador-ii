@@ -8,7 +8,7 @@
 
 == Resumen Ejecutivo
 
-El presente Proyecto Integrador Intermedio II desarrolla e implementa un sistema web de gestión operativa y comercial para el Restaurante Bambú (The Grill Bambú), ubicado en la ciudad de El Alto, departamento de La Paz. El establecimiento presenta demoras en la atención, cruces de horarios en reservas, errores en la transmisión de pedidos hacia cocina y descuadres en caja porque depende de cuadernos físicos, comandas en papel y validaciones manuales de transferencias bancarias.
+El presente Proyecto Integrador Intermedio III desarrolla e implementa un sistema web de gestión operativa y comercial para el Restaurante Bambú (The Grill Bambú), ubicado en la ciudad de El Alto, departamento de La Paz. El establecimiento presenta demoras en la atención, cruces de horarios en reservas, errores en la transmisión de pedidos hacia cocina y descuadres en caja porque depende de cuadernos físicos, comandas en papel y validaciones manuales de transferencias bancarias.
 
 Para resolver estas deficiencias, el sistema web centraliza las operaciones diarias sobre una arquitectura moderna basada en Next.js 14, React 18, Tailwind CSS, MongoDB Atlas con Mongoose y autenticación NextAuth. La solución agrupa seis módulos operativos: gestión de reservaciones en tiempo real sobre las ocho mesas del local, pedidos en línea con regla de adelanto del 30% para órdenes grandes, punto de venta (POS) sincronizado con un tablero digital de cocina (KDS), cobros electrónicos con tarjeta y QR Simple Bolivia en entorno sandbox, un asistente conversacional impulsado por Google Gemini (`gemini-3.5-flash-lite`) bajo restricción estricta de contexto cerrado junto al programa Bambú Rewards, y un panel de analítica histórica de demanda.
 
