@@ -4,6 +4,8 @@
   ]
 ]
 
-#v(2em)
+#v(1.5em)
 
-*Restaurant Management, Artificial Intelligence, Chatbots, Recommendation Systems, Point of Sale (POS), Payment Gateways, Red Enlace, Bolivia.*
+#par(first-line-indent: 0pt)[
+  *Web System, Restaurant Management, Real-Time Reservations, Point of Sale (POS), Kitchen Display System (KDS), Generative Artificial Intelligence, Google Gemini, QR Simple Bolivia, Shape Up, Demand Analytics.*
+]

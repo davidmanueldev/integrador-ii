@@ -1,12 +1,11 @@
+#import "../config/formato.typ": *
+
 == Recomendaciones
 
-#v(1em)
-Con el propósito de garantizar la mejora continua y escalar las capacidades del sistema desarrollado, se plantean las siguientes recomendaciones técnicas y comerciales:
+Para consolidar la transición a producción comercial y proyectar la evolución del sistema web del Restaurante Bambú, se formulan cinco recomendaciones concretas:
 
-1. *Expansión a Plataformas Móviles Nativas:* Aunque el sistema actual es responsivo y funcional en navegadores de dispositivos móviles, se recomienda a futuro el desarrollo de una aplicación nativa (ej. utilizando React Native o Flutter) que consuma la misma API de Supabase. Esto permitiría enviar notificaciones Push (Push Notifications) directas a los clientes sobre promociones y el estado de sus reservaciones, mejorando la fidelización.
-
-2. *Programa de Lealtad y Gamificación:* Se sugiere implementar un módulo de "Puntos de Cliente Frecuente" vinculado al sistema de recomendaciones por Inteligencia Artificial. Esto permitiría otorgar recompensas automáticas o cupones de descuento personalizados cuando la IA detecte patrones de compra recurrentes, fomentando un mayor flujo de ventas y retorno de clientes.
-
-3. *Integración con Sistemas de Delivery Externos:* Para expandir el alcance funcional (superando uno de los límites actuales del proyecto), se recomienda desarrollar webhooks e integraciones por API con plataformas de delivery consolidadas en Bolivia (como PedidosYa o Yango). Esto centralizaría en un solo panel administrativo todos los pedidos (tanto presenciales como en línea), unificando el control de caja y los reportes financieros.
-
-4. *Entrenamiento Continuo de los Modelos Predictivos:* Dado que la precisión del módulo de predicción de demanda mejora a medida que se recopilan más datos, se recomienda realizar auditorías trimestrales a la base de datos histórica. Asimismo, se aconseja incluir variables externas en futuros algoritmos de predicción, tales como condiciones climáticas de El Alto o festividades locales, para aumentar el porcentaje de confianza en las estimaciones de afluencia de clientes.
++ *Habilitación bancaria comercial de Red Enlace y QR Simple ASFI:* Tramitar ante la entidad financiera del restaurante las credenciales de producción de Red Enlace / CyberSource y QR Simple interoperable para reemplazar el entorno sandbox actual por conciliación bancaria en vivo y facturación electrónica conforme al Servicio de Impuestos Nacionales (SIN).
++ *Escalado progresivo de la capa de datos:* Mantener MongoDB Atlas durante la fase operativa actual por su agilidad y bajo costo; cuando el volumen histórico de pedidos supere decenas de miles de documentos o el catálogo crezca con múltiples sucursales, evaluar la migración progresiva hacia PostgreSQL con extensión `pgvector` para búsqueda semántica vectorial a gran escala.
++ *Activación de notificaciones transaccionales automáticas:* Incorporar el envío automático de confirmaciones de reserva y comprobantes de pago por correo electrónico y mensajería WhatsApp Business una vez registrado el dominio comercial propio del establecimiento, atendiendo la observación menor recogida durante las pruebas UAT.
++ *Evolución del módulo de analítica hacia predicción de demanda:* Con un mínimo de seis meses de historial real acumulado en `/analytics`, integrar variables externas propias de la ciudad de El Alto (feriados locales, días de feria y variaciones climáticas) para entrenar modelos de pronóstico que afinen la compra semanal de carnes e insumos perecederos.
++ *Capacitación periódica y mantenimiento preventivo de seguridad:* Establecer sesiones semestrales de inducción para nuevo personal de salón y cocina sobre el uso de `/pos` y `/kitchen`, junto con la rotación periódica de claves API (`GEMINI_API_KEY`, `SECRET`) y la revisión trimestral de copias de seguridad en MongoDB Atlas conforme a los controles de ISO/IEC 27002.

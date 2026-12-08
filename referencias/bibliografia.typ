@@ -1,5 +1,5 @@
-= Bibliografía
+= BIBLIOGRAFÍA
 
-#v(1em)
+#v(0.8em)
 
-#bibliography("referencias.bib", title: none, style: "apa", full: true)
+#bibliography("referencias.bib", title: none, style: "apa", full: false)

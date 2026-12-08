@@ -1,5 +1,6 @@
 // Anexo D: Árbol de Objetivos del Proyecto
 #import "../config/diagramas.typ": *
+#import "../config/formato.typ": *
 
 == Anexo D: Árbol de Objetivos del Proyecto
 
@@ -13,6 +14,7 @@ El Árbol de Objetivos refleja la situación positiva esperada al resolver las d
   image("../diagramas_png/Diagrama 4_ Árbol de objetivos (Anexo D).png", width: 95%),
   caption: [Árbol de Objetivos – Proyecto Restaurante Bambú (Estructura Estándar de Marco Lógico)],
 )
+#fuente[Elaboración propia (2026).]
 
 
 #v(0.8em)
@@ -21,14 +23,16 @@ El Árbol de Objetivos refleja la situación positiva esperada al resolver las d
 #figure(
   table(
     columns: (1.2fr, 2fr, 2fr),
-    stroke: 0.5pt,
-    fill: (_, row) => if row == 0 { rgb("#f5f5f5") } else { white },
+    stroke: apa-stroke,
+    fill: white,
     [*Nivel*], [*Componente*], [*Logro Esperado en el Restaurante Bambú*],
     [Fines Últimos], [Competitividad y rentabilidad], [Crecimiento comercial ordenado, eliminación de pérdidas y servicio ágil.],
-    [Fines Directos], [Calidad y control integral], [Asignación eficiente de mesas, cuentas claras y trazabilidad total de órdenes.],
-    [*Objetivo Central*], [*Implementar el sistema web*], [*Despliegue de la solución tecnológica con reservas, pedidos, POS, Red Enlace e IA.*],
-    [Medios Directos], [Módulos de software especializados], [Reservaciones web, POS digital en salón, cobro homologado y asistente con IA.],
-    [Medios Fundamentales], [Infraestructura tecnológica], [Arquitectura en Next.js, Supabase PostgreSQL, pgvector y API de Red Enlace.],
+    [Fines Directos], [Calidad y control operativo], [Asignación eficiente de las 8 mesas, cuentas claras y trazabilidad total de órdenes.],
+    [*Objetivo Central*], [*Implementar el sistema web*], [*Despliegue del sistema web con reservas, pedidos, POS, KDS, QR Simple e IA.*],
+    [Medios Directos], [Módulos de software especializados], [Reservaciones web, POS y KDS en salón, cobro digital y asistente IA de contexto cerrado.],
+    [Medios Fundamentales], [Infraestructura tecnológica], [Arquitectura en Next.js 14, MongoDB Atlas, NextAuth, Google Gemini y QR Simple.],
   ),
   caption: [Matriz Resumen de Medios – Objetivo Central – Fines],
+  kind: table,
 )
+#fuente[Elaboración propia (2026).]

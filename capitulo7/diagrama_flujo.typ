@@ -1,297 +1,136 @@
-// Diagramas de flujo del sistema usando fletcher
 #import "../config/diagramas.typ": *
+#import "../config/formato.typ": *
 
-== Diagrama de Flujo
+== Diagramas de Flujo y Actividades del Sistema
 
-El Sistema Integral de Gestión para Restaurante Bambú sigue el siguiente flujo general:
+Esta sección presenta los diagramas de navegación y flujo que detallan cómo circulan las solicitudes entre las vistas del sistema web, el servidor Next.js 14, la base de datos MongoDB Atlas y los servicios externos.
 
-=== Mapa Navegacional del Sistema
+=== Mapa Navegacional del Sistema Web
 
-#figure(
-  scaled-diagram(
-    flow-diagram(
-      node-stroke: 1pt,
-      edge-stroke: 1pt,
-      spacing: (12mm, 10mm),
-
-      // Inicio
-      node((2, 0), [*Inicio del Sistema*], shape: rect, fill: rgb("#e3f2fd"), corner-radius: 5pt),
-
-      // Página de Inicio
-      node((2, 1), [*Página de Inicio*], shape: rect, fill: rgb("#bbdefb"), corner-radius: 5pt),
-
-      // Ramas principales desde HomePage
-      node((0, 2), [*Visualizar Menú*], shape: rect, fill: rgb("#c8e6c9"), corner-radius: 5pt),
-      node((2, 2), [*Hacer Reservación*], shape: rect, fill: rgb("#fff3e0"), corner-radius: 5pt),
-      node((4, 2), [*Chatbot IA*], shape: rect, fill: rgb("#e1bee7"), corner-radius: 5pt),
-
-      // Sub-ramas de Menú
-      node((-1, 3), [Detalles Producto], shape: rect, fill: rgb("#dcedc8"), corner-radius: 5pt),
-      node((0, 3), [Búsqueda], shape: rect, fill: rgb("#dcedc8"), corner-radius: 5pt),
-      node((1, 3), [Filtrar Categoría], shape: rect, fill: rgb("#dcedc8"), corner-radius: 5pt),
-
-      // Sub-sub-ramas de Detalles
-      node((-1.5, 4), [Descripción], shape: rect, fill: rgb("#f1f8e9"), corner-radius: 5pt),
-      node((-0.5, 4), [Precio], shape: rect, fill: rgb("#f1f8e9"), corner-radius: 5pt),
-      node((1, 4), [Imagen], shape: rect, fill: rgb("#f1f8e9"), corner-radius: 5pt),
-
-      // Sub-ramas de Reservación
-      node((1.5, 3), [Calendario], shape: rect, fill: rgb("#fff8e1"), corner-radius: 5pt),
-      node((2, 3), [Seleccionar Mesa], shape: rect, fill: rgb("#fff8e1"), corner-radius: 5pt),
-      node((2.5, 3), [Confirmar], shape: rect, fill: rgb("#fff8e1"), corner-radius: 5pt),
-
-      // Sub-ramas de Chatbot
-      node((3.5, 3), [Consultas Menú], shape: rect, fill: rgb("#f3e5f5"), corner-radius: 5pt),
-      node((3.5, 4), [Recomendaciones], shape: rect, fill: rgb("#f3e5f5"), corner-radius: 5pt),
-      node((3.5, 5), [Info Restaurante], shape: rect, fill: rgb("#f3e5f5"), corner-radius: 5pt),
-      node((4.5, 5), [*Login*], shape: rect, fill: rgb("#fff9c4"), corner-radius: 5pt),
-
-      // Sub-ramas de Login
-      node((4.5, 6), [Form Login], shape: rect, fill: rgb("#fffde7"), corner-radius: 5pt),
-      node((4.5, 7), [Autenticación], shape: rect, fill: rgb("#fffde7"), corner-radius: 5pt),
-      node((4.5, 8), [*Panel Usuario*], shape: rect, fill: rgb("#a5d6a7"), corner-radius: 5pt),
-
-      // Conexiones principales
-      edge((2, 0), (2, 1), "->"),
-      edge((2, 1), (0, 2), "->"),
-      edge((2, 1), (2, 2), "->"),
-      edge((2, 1), (4, 2), "->"),
-
-      // Conexiones Menú
-      edge((0, 2), (-1, 3), "->"),
-      edge((0, 2), (0, 3), "->"),
-      edge((0, 2), (1, 3), "->"),
-      edge((-1, 3), (-1.5, 4), "->"),
-      edge((-1, 3), (-0.5, 4), "->"),
-      edge((1, 3), (1, 4), "->"),
-
-      // Conexiones Reservación
-      edge((2, 2), (1.5, 3), "->"),
-      edge((2, 2), (2, 3), "->"),
-      edge((2, 2), (2.5, 3), "->"),
-
-      // Conexiones Chatbot
-      edge((4, 2), (3.5, 3), "->"),
-      edge((3.5, 3), (3.5, 4), "->"),
-      edge((3.5, 4), (3.5, 5), "->"),
-      edge((3.5, 5), (4.5, 5), "->"),
-
-      // Conexiones Login
-      edge((4.5, 5), (4.5, 6), "->"),
-      edge((4.5, 6), (4.5, 7), "->"),
-      edge((4.5, 7), (4.5, 8), "->"),
-    ),
-    diagram-scale: 55%,
-  ),
-  caption: [Mapa Navegacional del Sistema - Restaurante Bambú],
-)
-
-#pagebreak()
-
-=== Flujo de Proceso de Reservación
+La @fig-mapa-nav representa la jerarquía de rutas reales implementadas en el App Router de Next.js 14, separando el acceso público del cliente de las rutas operativas protegidas por sesión y rol administrativo.
 
 #figure(
-  scaled-diagram(
-    flow-diagram(
-      node-stroke: 1pt,
-      edge-stroke: 1pt,
-      spacing: (18mm, 8mm),
+  {
+    set par(justify: false, first-line-indent: 0pt, leading: 0.5em)
+    set text(size: 8.2pt, fill: black, hyphenate: false)
+    diagram(
+      spacing: (14pt, 24pt),
+      node-stroke: 0.75pt + black,
+      edge-stroke: 0.7pt + black,
+      node((1.5, 0), [*Inicio (`/`)*\ Restaurante Bambú], fill: luma(240), inset: 6pt, width: 3.8cm),
 
-      // Inicio
-      node((1, 0), [●], shape: circle, fill: black, stroke: none),
+      node((0, 1), [*Menú y Pedidos*\ `/menu` · `/pedidos`], fill: white, inset: 5pt, width: 3.3cm),
+      node((1, 1), [*Reservaciones*\ `/reservations`], fill: white, inset: 5pt, width: 3.1cm),
+      node((2, 1), [*Carrito y Pago*\ `/cart` · `/orders`], fill: white, inset: 5pt, width: 3.2cm),
+      node((3, 1), [*Cuenta y Acceso*\ `/login` · `/profile`\ `/recompensas`], fill: white, inset: 5pt, width: 3.4cm),
 
-      // Flujo principal
-      node((1, 1), [*Accede a Web*], shape: rect, fill: rgb("#e3f2fd"), corner-radius: 5pt),
-      node((1, 2), [*Selecciona Fecha*], shape: rect, fill: rgb("#e3f2fd"), corner-radius: 5pt),
-      node((1, 3), [*Ve Disponibilidad*], shape: rect, fill: rgb("#e8f5e9"), corner-radius: 5pt),
-      node((1, 4), [*Elige Mesa/Hora*], shape: rect, fill: rgb("#e8f5e9"), corner-radius: 5pt),
-      node((1, 5), [¿Auth?], shape: diamond, fill: rgb("#fff9c4")),
+      node((0.5, 2.1), [*Asistente IA*\ Widget Gemini\ (`/api/chat`)], fill: luma(246), inset: 5pt, width: 3.4cm),
+      node((1.8, 2.1), [*POS y Cocina*\ `/pos` · `/kitchen`], fill: luma(246), inset: 5pt, width: 3.4cm),
+      node((3.0, 2.1), [*Administración*\ `/analytics` · `/users`\ `/menu-items`\ `/admin/reservations`], fill: luma(246), inset: 5pt, width: 3.8cm),
 
-      // Rama de autenticación
-      node((0, 5), [*Login*], shape: rect, fill: rgb("#ffecb3"), corner-radius: 5pt),
+      edge((1.5, 0), (0, 1), "-|>"),
+      edge((1.5, 0), (1, 1), "-|>"),
+      edge((1.5, 0), (2, 1), "-|>"),
+      edge((1.5, 0), (3, 1), "-|>"),
+      edge((0, 1), (0.5, 2.1), "<->"),
+      edge((3, 1), (1.8, 2.1), "-|>", label: [Personal], label-sep: 3pt),
+      edge((3, 1), (3.0, 2.1), "-|>", label: [Admin], label-sep: 3pt),
+    )
+  },
+  caption: [Mapa Navegacional del Sistema Web — Restaurante Bambú],
+) <fig-mapa-nav>
+#fuente[Elaboración propia (2026).]
 
-      // Continúa flujo
-      node((1, 6), [*Ingresa Datos*], shape: rect, fill: rgb("#c8e6c9"), corner-radius: 5pt),
-      node((1, 7), [*Confirmar*], shape: rect, fill: rgb("#c8e6c9"), corner-radius: 5pt),
-      node((1, 8), [¿OK?], shape: diamond, fill: rgb("#fff9c4")),
+=== Flujo del Proceso de Reservación en Tiempo Real
 
-      // Ramas de confirmación
-      node((0, 8), [*Error*], shape: rect, fill: rgb("#ffcdd2"), corner-radius: 5pt),
-      node((1, 9), [*Guarda BD*], shape: rect, fill: rgb("#a5d6a7"), corner-radius: 5pt),
-      node((1, 10), [*Email Confirm*], shape: rect, fill: rgb("#b2dfdb"), corner-radius: 5pt),
-
-      // Fin
-      node((1, 11), [◉], shape: circle, fill: black, stroke: 2pt),
-
-      // Conexiones principales
-      edge((1, 0), (1, 1), "->"),
-      edge((1, 1), (1, 2), "->"),
-      edge((1, 2), (1, 3), "->"),
-      edge((1, 3), (1, 4), "->"),
-      edge((1, 4), (1, 5), "->"),
-      edge((1, 5), (0, 5), "->", label: [No]),
-      edge((0, 5), (1, 6), "->"),
-      edge((1, 5), (1, 6), "->", label: [Sí]),
-      edge((1, 6), (1, 7), "->"),
-      edge((1, 7), (1, 8), "->"),
-      edge((1, 8), (0, 8), "->", label: [No]),
-      edge((0, 8), (1, 4), "->"),
-      edge((1, 8), (1, 9), "->", label: [Sí]),
-      edge((1, 9), (1, 10), "->"),
-      edge((1, 10), (1, 11), "->"),
-    ),
-    diagram-scale: 65%,
-  ),
-  caption: [Diagrama de Flujo - Proceso de Reservación del Cliente],
-)
-
-#pagebreak()
-
-=== Flujo del Punto de Venta (POS) - Pedido Presencial
+El proceso de reservación valida disponibilidad sobre las ocho mesas registradas en la colección `Table`, descartando mesas ocupadas en la fecha y horario elegidos antes de generar el código único `reservationCode` (véase @fig-flujo-reserva).
 
 #figure(
-  scaled-diagram(
-    flow-diagram(
-      node-stroke: 1pt,
-      edge-stroke: 1pt,
-      spacing: (18mm, 10mm),
+  {
+    set par(justify: false, first-line-indent: 0pt, leading: 0.5em)
+    set text(size: 8.4pt, fill: black, hyphenate: false)
+    diagram(
+      spacing: (22pt, 16pt),
+      node-stroke: 0.75pt + black,
+      edge-stroke: 0.7pt + black,
+      node((0, 0), [*Inicio:* Cliente accede a `/reservations`], fill: luma(242), inset: 6pt, corner-radius: 10pt),
+      node((0, 1), [Selecciona fecha, horario (`timeSlot`) y comensales (`partySize`)], fill: white, inset: 6pt),
+      node((0, 2), [Consulta `GET /api/tables` y `GET /api/reservations` en MongoDB Atlas], fill: white, inset: 6pt),
+      node((0, 3), [¿Mesa libre con\ capacidad?], shape: diamond, fill: luma(248), inset: 6pt),
+      node((1.8, 3), [Muestra horarios\ alternativos y bloquea\ solapamiento], fill: white, inset: 6pt, width: 3.6cm),
+      node((0, 4), [Registra en `Reservation` (`POST /api/reservations`) con código único], fill: white, inset: 6pt),
+      node((0, 5), [*Fin:* Confirma reserva y actualiza `/admin/reservations`], fill: luma(242), inset: 6pt, corner-radius: 10pt),
 
-      // Inicio
-      node((1, 0), [●], shape: circle, fill: black, stroke: none),
+      edge((0, 0), (0, 1), "-|>"),
+      edge((0, 1), (0, 2), "-|>"),
+      edge((0, 2), (0, 3), "-|>"),
+      edge((0, 3), (1.8, 3), "-|>", label: [No], label-sep: 3pt),
+      edge((1.8, 3), (1.8, 1), (0, 1), "-|>"),
+      edge((0, 3), (0, 4), "-|>", label: [Sí], label-sep: 3pt),
+      edge((0, 4), (0, 5), "-|>"),
+    )
+  },
+  caption: [Diagrama de Flujo del Proceso de Reservación sin Solapamientos],
+) <fig-flujo-reserva>
+#fuente[Elaboración propia (2026).]
 
-      // Autenticación mesero
-      node((1, 1), [*Login Mesero*], shape: rect, fill: rgb("#fff3e0"), corner-radius: 5pt),
-      node((1, 2), [¿Autorizado?], shape: diamond, fill: rgb("#fff9c4")),
-      node((0, 2), [*Denegado*], shape: rect, fill: rgb("#ffcdd2"), corner-radius: 5pt),
+=== Flujo Operativo del Punto de Venta (POS) y Tablero de Cocina (KDS)
 
-      // Panel POS
-      node((1, 3), [*Panel POS*], shape: rect, fill: rgb("#e3f2fd"), corner-radius: 5pt),
-      node((1, 4), [*Selecciona Mesa*], shape: rect, fill: rgb("#c8e6c9"), corner-radius: 5pt),
-      node((1, 5), [*Agrega Productos*], shape: rect, fill: rgb("#c8e6c9"), corner-radius: 5pt),
-      node((1, 6), [*Envía a Cocina*], shape: rect, fill: rgb("#ffe0b2"), corner-radius: 5pt),
-      node((1, 7), [*Cocina Prepara*], shape: rect, fill: rgb("#fff9c4"), corner-radius: 5pt),
-      node((1, 8), [*Marca Listo*], shape: rect, fill: rgb("#b2dfdb"), corner-radius: 5pt),
-      node((1, 9), [*Entrega Mesa*], shape: rect, fill: rgb("#a5d6a7"), corner-radius: 5pt),
-
-      // Convergencia
-      node((1, 10), [◉], shape: circle, fill: black, stroke: 2pt),
-
-      // Conexiones
-      edge((1, 0), (1, 1), "->"),
-      edge((1, 1), (1, 2), "->"),
-      edge((1, 2), (0, 2), "->", label: [No]),
-      edge((1, 2), (1, 3), "->", label: [Sí]),
-      edge((1, 3), (1, 4), "->"),
-      edge((1, 4), (1, 5), "->"),
-      edge((1, 5), (1, 6), "->"),
-      edge((1, 6), (1, 7), "->"),
-      edge((1, 7), (1, 8), "->"),
-      edge((1, 8), (1, 9), "->"),
-      edge((1, 9), (1, 10), "->"),
-    ),
-    diagram-scale: 70%,
-  ),
-  caption: [Diagrama de Flujo - Punto de Venta (POS)],
-)
-
-#pagebreak()
-
-=== Flujo de Integración de Pagos
+La @fig-flujo-pos muestra cómo el sistema web elimina los talonarios de papel al sincronizar el registro del mesero en `/pos` directamente con las pantallas de parrilla en `/kitchen` y el cierre en caja.
 
 #figure(
-  scaled-diagram(
-    flow-diagram(
-      node-stroke: 1pt,
-      edge-stroke: 1pt,
-      spacing: (12mm, 8mm),
+  {
+    set par(justify: false, first-line-indent: 0pt, leading: 0.5em)
+    set text(size: 8.4pt, fill: black, hyphenate: false)
+    diagram(
+      spacing: (14pt, 15pt),
+      node-stroke: 0.75pt + black,
+      edge-stroke: 0.7pt + black,
+      node((0, 0), [Mesero selecciona mesa en `/pos` (`orderType: DINE_IN`)], fill: luma(242), inset: 6pt, corner-radius: 10pt),
+      node((0, 1), [Agrega carnes, guarniciones y bebidas; envía `POST /api/orders`], fill: white, inset: 6pt),
+      node((0, 2), [Comanda aparece al instante en `/kitchen` con estado `PENDING`], fill: white, inset: 6pt),
+      node((0, 3), [Cocina pasa estado a `PREPARING` y al terminar a `READY`], fill: white, inset: 6pt),
+      node((0, 4), [Mesero sirve (`DELIVERED`) y caja liquida (Efectivo / Tarjeta / QR)], fill: white, inset: 6pt),
+      node((0, 5), [Marca `paid: true`, acredita puntos Rewards y actualiza `/analytics`], fill: luma(242), inset: 6pt, corner-radius: 10pt),
 
-      // Participantes (columnas)
-      node((0, 0), [*Mesero*], shape: rect, fill: rgb("#e3f2fd"), corner-radius: 3pt),
-      node((1, 0), [*POS*], shape: rect, fill: rgb("#bbdefb"), corner-radius: 3pt),
-      node((2, 0), [*API*], shape: rect, fill: rgb("#fff3e0"), corner-radius: 3pt),
-      node((3, 0), [*Pago*], shape: rect, fill: rgb("#f3e5f5"), corner-radius: 3pt),
-      node((4, 0), [*Supabase*], shape: rect, fill: rgb("#e8f5e9"), corner-radius: 3pt),
+      edge((0, 0), (0, 1), "-|>"),
+      edge((0, 1), (0, 2), "-|>"),
+      edge((0, 2), (0, 3), "-|>"),
+      edge((0, 3), (0, 4), "-|>"),
+      edge((0, 4), (0, 5), "-|>"),
+    )
+  },
+  caption: [Diagrama de Actividades del Flujo Punto de Venta (POS) hacia Cocina (KDS)],
+) <fig-flujo-pos>
+#fuente[Elaboración propia (2026).]
 
-      // Líneas de vida
-      node((0, 1), [Solicita cuenta], shape: rect, fill: white),
-      node((1, 2), [Calcula total], shape: rect, fill: white),
-      node((0, 3), [Elige método], shape: rect, fill: rgb("#fff9c4")),
-      node((2, 4), [Procesa], shape: rect, fill: white),
-      
-      // Métodos de pago
-      node((3, 4), [Tarjeta/QR/Efectivo], shape: rect, fill: rgb("#e1bee7")),
-      
-      node((2, 5), [Valida], shape: rect, fill: white),
-      node((4, 6), [Actualiza], shape: rect, fill: rgb("#c8e6c9")),
-      node((4, 7), [pagado: true], shape: rect, fill: rgb("#a5d6a7")),
-      node((1, 8), [Imprime], shape: rect, fill: white),
-      node((0, 9), [Recibo], shape: rect, fill: rgb("#b2dfdb")),
+=== Flujo de Pagos Electrónicos (QR Simple y Regla de Adelanto 30%)
 
-      // Conexiones
-      edge((0, 1), (1, 2), "->"),
-      edge((1, 2), (0, 3), "->"),
-      edge((0, 3), (1, 3), "->"),
-      edge((1, 3), (2, 4), "->"),
-      edge((2, 4), (3, 4), "->"),
-      edge((3, 4), (2, 5), "-->"),
-      edge((2, 5), (4, 6), "->"),
-      edge((4, 6), (4, 7), "->"),
-      edge((4, 7), (2, 7), "-->"),
-      edge((2, 7), (1, 8), "-->"),
-      edge((1, 8), (0, 9), "->"),
-    ),
-    diagram-scale: 65%,
-  ),
-  caption: [Diagrama de Secuencia - Proceso de Pago],
-)
-
-#pagebreak()
-
-=== Flujo de Datos del Sistema
+Para los pedidos en línea (`/cart`), el servidor valida la cantidad de platos y exige pago electrónico completo o un adelanto del 30% cuando la orden contiene tres o más platos, generando el código QR Simple en entorno sandbox (véase @fig-flujo-pago).
 
 #figure(
-  scaled-diagram(
-    flow-diagram(
-      node-stroke: 1pt,
-      edge-stroke: 1pt,
-      spacing: (22mm, 12mm),
+  {
+    set par(justify: false, first-line-indent: 0pt, leading: 0.5em)
+    set text(size: 8.4pt, fill: black, hyphenate: false)
+    diagram(
+      spacing: (22pt, 16pt),
+      node-stroke: 0.75pt + black,
+      edge-stroke: 0.7pt + black,
+      node((0, 0), [*Inicio:* Cliente confirma carrito en `/cart`], fill: luma(242), inset: 6pt, corner-radius: 10pt),
+      node((0, 1), [Servidor recalcula subtotal (`calculateOrderTotal`)], fill: white, inset: 6pt),
+      node((0, 2), [¿3 o más\ platos?], shape: diamond, fill: luma(248), inset: 6pt),
+      node((1.8, 2), [Exige pago total o\ adelanto del 30%\ (`advanceAmount`)], fill: white, inset: 6pt, width: 3.6cm),
+      node((0, 3), [`POST /api/payments/qr` genera referencia `QR-BOB-*` (30 min)], fill: white, inset: 6pt),
+      node((0, 4), [*Fin:* `POST /api/payments/qr/verify` confirma pago y acredita puntos], fill: luma(242), inset: 6pt, corner-radius: 10pt),
 
-      // Clientes
-      node((0, 0), [🌐 *Web Cliente*], shape: rect, fill: rgb("#e3f2fd"), corner-radius: 8pt),
-      node((0, 1), [📱 *POS Mesero*], shape: rect, fill: rgb("#e3f2fd"), corner-radius: 8pt),
-
-      // Frontend
-      node((1, 0.5), [*Next.js 14*], shape: rect, fill: rgb("#bbdefb"), corner-radius: 8pt),
-
-      // API Gateway
-      node((2, 0.5), [*API Routes*], shape: rect, fill: rgb("#fff3e0"), corner-radius: 8pt),
-
-      // Servicios
-      node((3, 0), [*Reservaciones*], shape: rect, fill: rgb("#c8e6c9"), corner-radius: 8pt),
-      node((3, 1), [*Pedidos/POS*], shape: rect, fill: rgb("#c8e6c9"), corner-radius: 8pt),
-      node((3, 2), [*Chatbot IA*], shape: rect, fill: rgb("#c8e6c9"), corner-radius: 8pt),
-
-      // Base de datos
-      node((4, 1), [🗄️ *Supabase*], shape: rect, fill: rgb("#e1bee7"), corner-radius: 8pt),
-
-      // Externos
-      node((4, 0), [💳 *Red Enlace*], shape: rect, fill: rgb("#f8bbd9"), corner-radius: 8pt),
-      node((4, 2), [✉️ *Resend*], shape: rect, fill: rgb("#b2ebf2"), corner-radius: 8pt),
-
-      // Conexiones
-      edge((0, 0), (1, 0.5), "->"),
-      edge((0, 1), (1, 0.5), "->"),
-      edge((1, 0.5), (2, 0.5), "<->"),
-      edge((2, 0.5), (3, 0), "<->"),
-      edge((2, 0.5), (3, 1), "<->"),
-      edge((2, 0.5), (3, 2), "<->"),
-      edge((3, 0), (4, 1), "<->"),
-      edge((3, 1), (4, 1), "<->"),
-      edge((3, 1), (4, 0), "<->"),
-      edge((3, 0), (4, 2), "<->"),
-      edge((3, 2), (4, 1), "<->"),
-    ),
-    diagram-scale: 65%,
-  ),
-  caption: [Diagrama de Flujo de Datos del Sistema],
-)
+      edge((0, 0), (0, 1), "-|>"),
+      edge((0, 1), (0, 2), "-|>"),
+      edge((0, 2), (1.8, 2), "-|>", label: [Sí], label-sep: 3pt),
+      edge((1.8, 2), (1.8, 3), (0, 3), "-|>"),
+      edge((0, 2), (0, 3), "-|>", label: [No (100%)], label-sep: 3pt),
+      edge((0, 3), (0, 4), "-|>"),
+    )
+  },
+  caption: [Diagrama de Flujo de Cobro con QR Simple y Regla de Adelanto del 30%],
+) <fig-flujo-pago>
+#fuente[Elaboración propia (2026).]

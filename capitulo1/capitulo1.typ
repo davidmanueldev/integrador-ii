@@ -1,256 +1,310 @@
 // Capítulo I: Generalidades
-// Estructura oficial del Proyecto de Grado - Coordinación de Titulación UNIFRANZ
+// Alineado a Guía UNIFRANZ, norma APA 7 y sistema web real (Restaurante Bambú)
+#import "../config/formato.typ": *
+#import "../config/diagramas.typ": *
 
-#set page(numbering: none)
-#place(top, hide[= CAPÍTULO I: GENERALIDADES])
-#align(center + horizon)[
-  #text(size: 24pt, weight: "bold")[
-    CAPÍTULO I: \
-    GENERALIDADES
-  ]
-]
-
-#pagebreak()
+#portada-capitulo("CAPÍTULO I.", "GENERALIDADES")
 #set page(numbering: "1", number-align: right + top)
 
 == Resumen Ejecutivo
 
-#v(0.8em)
-El presente proyecto de grado consiste en implementar un sistema web integral de gestión operativa y comercial para el Restaurante Bambú, ubicado en la ciudad de El Alto, departamento de La Paz. El establecimiento enfrenta dificultades operativas derivadas de la dependencia de métodos tradicionales basados en papel y registros manuales para la toma de comandas, el control de reservaciones de mesas y la verificación de cobros. Esta condición genera demoras en el servicio, riesgos continuos de duplicidad en la asignación de espacios, cuellos de botella en la caja durante horarios pico y una ausencia de datos estructurados para respaldar la toma de decisiones administrativas.
+El presente Proyecto Integrador Intermedio II desarrolla e implementa un sistema web de gestión operativa y comercial para el Restaurante Bambú (The Grill Bambú), ubicado en la ciudad de El Alto, departamento de La Paz. El establecimiento presenta demoras en la atención, cruces de horarios en reservas, errores en la transmisión de pedidos hacia cocina y descuadres en caja porque depende de cuadernos físicos, comandas en papel y validaciones manuales de transferencias bancarias.
 
-Para resolver esta problemática de forma integral, la solución tecnológica propuesta centraliza los flujos de información del restaurante mediante una arquitectura web moderna compuesta por módulos de reservaciones en tiempo real, punto de venta (POS) sincronizado con el área de cocina, integración transaccional con la pasarela bancaria nacional Red Enlace para pagos con QR Simple y tarjetas, un asistente conversacional inteligente basado en modelos de lenguaje (LLM) con búsqueda semántica sobre la carta gastronómica, y un módulo de analítica de demanda histórica. 
+Para resolver estas deficiencias, el sistema web centraliza las operaciones diarias sobre una arquitectura moderna basada en Next.js 14, React 18, Tailwind CSS, MongoDB Atlas con Mongoose y autenticación NextAuth. La solución agrupa seis módulos operativos: gestión de reservaciones en tiempo real sobre las ocho mesas del local, pedidos en línea con regla de adelanto del 30% para órdenes grandes, punto de venta (POS) sincronizado con un tablero digital de cocina (KDS), cobros electrónicos con tarjeta y QR Simple Bolivia en entorno sandbox, un asistente conversacional impulsado por Google Gemini (`gemini-3.5-flash-lite`) bajo restricción estricta de contexto cerrado junto al programa Bambú Rewards, y un panel de analítica histórica de demanda.
 
-La implementación de este sistema permite optimizar los tiempos de atención, eliminar el uso de papel en los procesos de comanda y cobro, expandir los canales de pago digitales formales y dotar a la administración de métricas objetivas sobre preferencias de consumo y patrones horarios, estableciendo un modelo de transformación digital replicable para las pequeñas y medianas empresas (PYMES) del sector gastronómico boliviano.
+El trabajo se ejecutó con la metodología ágil Shape Up en cuatro ciclos incrementales. Su verificación abarcó pruebas de caja negra, caja blanca con Vitest, carga concurrente, aceptación de usuarios y evaluación bajo los estándares ISO/IEC 27001, 27002 y 25010. En el plano económico, el proyecto arroja una relación beneficio-costo de 1,80 durante el primer año y un valor actual neto positivo, lo que confirma su viabilidad para restaurantes medianos de El Alto.
 
 == Antecedentes
 
-#v(0.8em)
 === Antecedentes del Tema
 
-Los sistemas de información para la gestión de restaurantes han experimentado una profunda transformación tecnológica durante la última década. La adopción acelerada del comercio electrónico y la digitalización de los servicios alimentarios han impulsado la migración desde cajas registradoras mecánicas hacia sistemas de punto de venta (POS) basados en la nube y plataformas omnicanal. No obstante, en el contexto boliviano, y particularmente en la ciudad de El Alto, una proporción mayoritaria de las empresas gastronómicas medianas y pequeñas continúa operando bajo esquemas manuales o con aplicaciones fragmentadas que no dialogan entre sí.
+Los sistemas de información en el sector gastronómico han pasado de cajas registradoras aisladas a sistemas web conectados en la nube que unifican salón, cocina y administración @laudon2020. De acuerdo con #cite(<pressman2020>, form: "prose", supplement: "p. 14"), la ingeniería de software moderna orienta el diseño de estas herramientas hacia arquitecturas web escalables, capaces de adaptarse a picos de demanda sin exigir inversiones altas en infraestructura física local.
 
-En el ámbito de la inteligencia artificial, la irrupción de los Grandes Modelos de Lenguaje (LLMs) y las técnicas de recuperación aumentada por generación (RAG) ha transformado la atención al cliente, transitando de chatbots rígidos con árboles de decisiones cerrados a asistentes conversacionales capaces de interpretar lenguaje natural con contexto semántico. De igual manera, el ecosistema transaccional boliviano se ha dinamizado significativamente gracias a la regulación emitida por la Autoridad de Supervisión del Sistema Financiero (ASFI) para la interoperabilidad del sistema de pagos móviles mediante códigos QR, lo cual ofrece un entorno propicio para automatizar los cobros en establecimientos comerciales.
+En el plano analítico y de atención al cliente, #cite(<roy2022>, form: "prose", supplement: "p. 3691") señalan que la digitalización de los puntos de venta habilita el registro sistemático de preferencias de consumo y franjas horarias de mayor afluencia, datos que resultan determinantes para controlar inventarios y mejorar la rentabilidad del local. De forma paralela, la adopción de Grandes Modelos de Lenguaje (LLM) permite automatizar consultas frecuentes sobre el menú y ofrecer recomendaciones personalizadas sin requerir intervención constante del personal de salón @jurafsky2024.
+
+En Bolivia, la regulación emitida por la Autoridad de Supervisión del Sistema Financiero (ASFI) para la interoperabilidad de pagos móviles mediante códigos QR consolidó un estándar nacional de cobro digital @asfi2021. Sin embargo, gran parte de los restaurantes pequeños y medianos de la ciudad de El Alto sigue operando con anotaciones en papel y herramientas dispersas que no comparten datos entre sí.
 
 === Antecedentes Institucionales
 
-El Restaurante Bambú es un emprendimiento gastronómico establecido en la ciudad de El Alto, La Paz, especializado en la preparación de platillos tradicionales y contemporáneos. En la actualidad, su operativa se sustenta en la atención presencial y la recepción de solicitudes de reserva a través de llamadas telefónicas y mensajería instantánea no sistematizada.
+El Restaurante Bambú (conocido comercialmente como The Grill Bambú) es un establecimiento gastronómico ubicado en la ciudad de El Alto, departamento de La Paz, especializado en cortes a la parrilla, platos principales con guarniciones configurables y bebidas. Atiende al público todos los días de 11:00 a 22:00 en modalidad de consumo en salón (`DINE_IN`) y pedidos para llevar (`TAKEOUT`), con contacto telefónico y de mensajería en el número +591 62294912.
 
-*Misión:*
-"Ofrecer a nuestros comensales una experiencia gastronómica de excelencia en la ciudad de El Alto, combinando el sabor tradicional con un servicio al cliente ágil, innovador y respaldado por herramientas tecnológicas modernas que garanticen la máxima satisfacción y eficiencia en cada visita."
+==== Misión
 
-*Visión:*
-"Consolidarnos como el restaurante referente en El Alto por nuestra innovación tecnológica y calidad culinaria, expandiendo nuestro modelo de gestión inteligente para establecer un nuevo estándar de eficiencia y atención personalizada en la industria gastronómica boliviana."
+"Ofrecer a nuestros comensales una experiencia gastronómica de calidad en la ciudad de El Alto, combinando preparaciones a la parrilla con un servicio ágil, ordenado y respaldado por herramientas digitales que aseguren puntualidad en cada mesa y pedido."
+
+==== Visión
+
+"Consolidarnos como un restaurante referente en El Alto por la calidad de nuestra cocina y la eficiencia de nuestra gestión operativa, aplicando tecnología web y analítica de datos para brindar una atención personalizada y transparente."
+
+==== Organigrama
+
+La estructura organizativa del establecimiento responde a un esquema funcional plano de cuatro áreas operativas coordinadas directamente por la administración general, tal como se muestra en la @fig-organigrama.
+
+#figure(
+  {
+    set par(justify: false, first-line-indent: 0pt, leading: 0.55em)
+    set text(size: 9pt, fill: black, hyphenate: false)
+    diagram(
+      spacing: (10pt, 24pt),
+      node-stroke: 0.8pt + black,
+      edge-stroke: 0.75pt + black,
+      node((1.5, 0), [*Administración General*\ (Propietario / Gerente)], fill: luma(240), inset: 7pt, corner-radius: 0pt, width: 5.4cm),
+      node((0, 1.2), [*Caja y Punto de Venta*\ (1 Cajero)], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.4cm),
+      node((1, 1.2), [*Atención en Salón*\ (2 Meseros)], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.2cm),
+      node((2, 1.2), [*Cocina y Parrilla*\ (2 Cocineros)], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.2cm),
+      node((3, 1.2), [*Soporte Digital*\ (Sistema Web / IA)], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.4cm),
+      edge((1.5, 0), (0, 1.2), "-|>"),
+      edge((1.5, 0), (1, 1.2), "-|>"),
+      edge((1.5, 0), (2, 1.2), "-|>"),
+      edge((1.5, 0), (3, 1.2), "-|>"),
+    )
+  },
+  caption: [Organigrama Estructural del Restaurante Bambú],
+) <fig-organigrama>
+#fuente[Elaboración propia con base en entrevista institucional al Restaurante Bambú (2026).]
 
 === Antecedentes de Trabajos Afines
 
-Para fundamentar la propuesta, se examinaron investigaciones previas en los ámbitos internacional, nacional y local:
+Para sustentar el diseño técnico e identificar brechas no resueltas en soluciones previas, se revisaron investigaciones internacionales, nacionales y locales vinculadas a la digitalización gastronómica.
 
-*Nivel Internacional:*
-- #cite(<bastidas2020>, form: "prose"), en su tesis doctoral _"Destinos Turísticos Inteligentes: Un Análisis de su Origen, Evolución y Potencial de Futuro"_ por la Universidad de Granada (España), analiza cómo la incorporación integrada de sistemas de información, analítica de datos e inteligencia artificial fortalece la experiencia del usuario en el sector de servicios y restauración, concluyendo que la unificación de canales digitales incrementa la fidelización y optimiza la productividad del negocio.
-- #cite(<peco2021>, form: "prose"), en su investigación doctoral _"Efecto de las Estrategias Online en las Empresas Hoteleras y Gastronómicas durante la Pandemia COVID-19"_ (Universidad de Granada), demuestra empíricamente que la digitalización de reservaciones y la adopción de canales de interacción en tiempo real reducen la fricción del cliente y mejoran la rentabilidad operativa.
+*Ámbito Internacional:*
 
-*Nivel Nacional:*
-- #cite(<sainz2023>, form: "prose"), en su proyecto de grado _"Diseño de un Sistema Productivo Digital para la Cadena de Restaurantes 'Broaster California'"_ (UMSA, La Paz), diseñó una plataforma web para el control de pedidos, inventarios y ventas en sucursales. Aunque demostró la viabilidad de modernizar negocios locales, su enfoque no integró pasarelas de pago automatizadas ni asistentes inteligentes basados en IA generativa.
-- #cite(<flores2016>, form: "prose"), en su trabajo _"Sistema de Georreferenciación de Restaurantes en la Ciudad de La Paz mediante el uso de Smartphones"_ (UMSA), desarrolló una solución móvil orientada a la localización de establecimientos gastronómicos, validando la receptividad positiva de la población local hacia el consumo digital, aunque sin abarcar los procesos transaccionales ni la gestión interna del salón.
+#cite(<bastidas2020>, form: "prose") analiza en su tesis doctoral en la Universidad de Granada cómo la convergencia de sistemas de información, analítica de datos e inteligencia artificial mejora la gestión de servicios turísticos y gastronómicos. Sus resultados confirman que la centralización de canales digitales eleva la retención de clientes, aunque su estudio se mantiene en un nivel estratégico y no desarrolla un sistema POS transaccional.
 
-*Nivel Local (El Alto):*
-A nivel local en la ciudad de El Alto, los diagnósticos comerciales revelan que más del 85% de los restaurantes operan sin un sistema informático centralizado, gestionando sus reservas en cuadernos físicos y dependiendo del efectivo o de comprobantes de pago por transferencia bancaria que requieren validación visual manual. Esta brecha pone en evidencia la pertinencia de implementar una solución tecnológica formal diseñada para su realidad socioeconómica.
+#cite(<peco2021>, form: "prose") estudia el impacto de las estrategias digitales en empresas hoteleras y gastronómicas durante la contingencia sanitaria. Demuestra que la automatización de reservas y la comunicación digital reducen las cancelaciones por demora; sin embargo, no incorpora modelos generativos para la atención de consultas sobre el menú.
+
+#cite(<guerra2022>, form: "prose", supplement: "p. 8") presentan una revisión sistemática sobre inteligencia computacional aplicada a la hospitalidad y concluyen que los restaurantes independientes enfrentan barreras de costo para adoptar herramientas analíticas avanzadas, por lo que proponen arquitecturas ligeras basadas en la nube.
+
+#cite(<li2023>, form: "prose", supplement: "p. 6") evalúan la percepción de comensales frente a servicios sin contacto apoyados por inteligencia artificial, evidenciando una relación directa entre la claridad de la interfaz digital, el valor percibido y la disposición de retorno al local.
+
+*Ámbito Nacional:*
+
+#cite(<sainz2023>, form: "prose") diseñó en la Universidad Mayor de San Andrés (UMSA) un sistema web de control de pedidos, inventarios y ventas para la cadena "Broaster California". Su trabajo valida la pertinencia de digitalizar sucursales locales, pero carece de integración con pagos mediante QR Simple y de un asistente conversacional con IA generativa.
+
+#cite(<flores2016>, form: "prose") desarrolló en la UMSA una solución orientada a la georreferenciación de restaurantes en la ciudad de La Paz, demostrando aceptación temprana de servicios digitales entre comensales paceños, aunque limitada a la búsqueda de locales sin gestionar la operación interna de mesas ni caja.
+
+#cite(<quispe2022>, form: "prose") implementó en la Universidad Pública de El Alto (UPEA) un sistema web para el registro de pedidos y ventas en restaurantes alteños. Aunque resolvió el control básico de caja, no contempló reservas por franja horaria en tiempo real, tablero de cocina sincronizado ni módulos de analítica o fidelización.
+
+#cite(<chavez2023>, form: "prose") investigó en la Universidad Católica Boliviana la adopción del pago con código QR en microempresas gastronómicas de La Paz, concluyendo que la verificación automatizada de comprobantes reduce hasta en un 60% el tiempo de espera en caja frente a la revisión manual en teléfonos personales.
+
+*Ámbito Local (El Alto):*
+
+La observación directa y el relevamiento preliminar en el entorno comercial de El Alto muestran que la mayoría de los restaurantes independientes continúa registrando reservas en cuadernos y gestionando comandas mediante talonarios físicos. Esta brecha evidencia la necesidad de un sistema web unificado, adaptado a la conectividad local, a los métodos de pago bolivianos y a la capacidad económica de una PYME gastronómica.
 
 == Descripción del Objeto de Estudio
 
-#v(0.8em)
-El objeto de estudio se centra en los procesos de gestión operativa, atención al comensal y administración de ventas del Restaurante Bambú, ubicado en la ciudad de El Alto, Bolivia. Se analiza específicamente la interacción entre el cliente y el personal del restaurante durante el ciclo completo del servicio: la autogestión de reservaciones, la toma de comandas en el salón y su derivación a cocina, el proceso de liquidación y cobro en caja, y la atención de dudas sobre el menú gastronómico.
+El objeto de estudio comprende los procesos operativos, comerciales y de atención al cliente del Restaurante Bambú, en la ciudad de El Alto. La investigación examina el ciclo completo del servicio: la solicitud de reservación de mesas, el armado de pedidos en salón o para llevar, la preparación en cocina y parrilla, el cobro y cierre de caja diaria, la resolución de consultas sobre la carta y el seguimiento de clientes frecuentes.
 
-En términos de capacidad e infraestructura operativa, el establecimiento cuenta con un salón de atención compuesto por 12 mesas con una capacidad simultánea estimada de 48 a 55 comensales, atendido por un equipo conformado por un administrador/cajero, dos meseros en salón y dos operarios en cocina. Su afluencia promedio oscila entre 60 y 85 clientes diarios en días de semana, alcanzando picos superiores a 120 comensales durante fines de semana y fechas festivas, momentos en los cuales la congestión por registros manuales, demoras en comandas y conciliación de cobros se intensifica de forma crítica.
-
-Asimismo, la investigación abarca los mecanismos de registro transaccional y control de caja diaria, identificando la viabilidad de integrar pasarelas formales de pago interoperables (Red Enlace / QR Simple) y componentes de inteligencia artificial generativa orientados a la automatización de consultas y al análisis descriptivo del comportamiento histórico de la demanda.
+En cuanto a infraestructura física, el establecimiento dispone de ocho mesas activas organizadas en tres ambientes diferenciados: Salón Principal (Mesas 1 y 2 para dos personas; Mesas 3 y 4 para cuatro personas), Terraza (Mesa 5 para cuatro personas y Mesa 6 para seis personas) y Zona VIP (Mesa 7 para seis personas y Mesa 8 para ocho personas), alcanzando una capacidad simultánea de 36 comensales. La operación diaria cubre el horario continuo de 11:00 a 22:00 con un equipo de seis personas entre administración, caja, salón y cocina. Durante fines de semana y fechas festivas, la rotación supera las 100 atenciones diarias, momento en que los registros manuales provocan congestión y pérdida de trazabilidad.
 
 == Planteamiento del Problema
 
-#v(0.8em)
 === Identificación de la Situación Problémica
 
-La dinámica diaria del Restaurante Bambú exhibe una serie de ineficiencias procedimentales derivadas del manejo manual de la información:
+A partir de la entrevista semiestructurada al administrador y la encuesta aplicada a 65 comensales del Restaurante Bambú (Anexo E), se constataron cinco deficiencias críticas en la operación cotidiana.
 
-+ *Gestión informal de reservaciones:* Las reservas de mesas se coordinan por llamadas telefónicas o mensajes dispersos en WhatsApp y se registran en una libreta en papel. En días de alta afluencia (fines de semana y fechas festivas), este procedimiento ocasiona cruces de fechas, solapamiento de mesas y asignaciones erróneas, provocando molestia y pérdida de comensales.
-+ *Desconexión entre salón y cocina:* Los meseros redactan las órdenes de los clientes en talonarios manuales. La letra ilegible, el extravío físico de notas y los desplazamientos continuos entre el comedor y el área de cocina generan demoras prolongadas, confusión en el orden de llegada de los pedidos y entrega equivocada de platillos.
-+ *Fricción en el procesamiento de pagos:* La mayor parte de los cobros se realiza en efectivo o mediante transferencias directas con código QR personal del cajero. Esta modalidad exige que el comensal exhiba la captura de pantalla de su teléfono y que el personal verifique el extracto en su aplicación bancaria antes de entregar el pedido, provocando filas en caja e incrementando el riesgo de descuadres al final del turno.
-+ *Inexistencia de información analítica:* El restaurante no dispone de un registro digital centralizado de las transacciones efectuadas. Como consecuencia, la administración carece de estadísticas confiables sobre platos con mayor rotación, horarios con mayor concentración de público o estacionalidad de las ventas, viéndose obligada a tomar decisiones sobre compras de insumos mediante estimaciones empíricas.
-+ *Sobrecarga en la atención de consultas:* El personal de atención invierte tiempo considerable respondiendo reiteradamente preguntas básicas de clientes sobre precios, ingredientes, horarios de apertura y opciones de la carta, restando atención al servicio en mesa.
+En primer lugar, las reservaciones de mesas se coordinan mediante llamadas telefónicas o mensajes de WhatsApp y se transcriben en una libreta de papel. Al no existir control de ocupación por fecha y horario sobre las ocho mesas, en horas pico ocurren solapamientos y asignaciones duplicadas. En la encuesta diagnóstica, el 63,1% de los clientes manifestó preferir la reserva directa por un sistema web en tiempo real, y el 80,0% afirmó haber experimentado retrasos o inconvenientes con su reserva o comanda de forma ocasional (52,3%) o frecuente (27,7%).
+
+En segundo lugar, salón y cocina operan de forma desconectada. Los meseros redactan las órdenes en talonarios manuales especificando cortes de carne y guarniciones; la caligrafía poco clara, el extravío de hojas y los desplazamientos continuos hacia la parrilla ocasionan entregas erróneas y tiempos de espera prolongados.
+
+En tercer lugar, el cobro presenta fricción en caja. Aunque el 81,6% de los comensales encuestados prefiere pagar por medios electrónicos (55,4% mediante código QR y 26,2% con tarjeta), el local depende principalmente del efectivo o de transferencias hacia un QR personal del cajero, quien debe revisar capturas de pantalla en su teléfono antes de validar el pago. Este procedimiento genera filas y descuadres al cierre del turno.
+
+En cuarto lugar, el personal destina tiempo valioso a responder de manera repetitiva preguntas sobre precios, disponibilidad de carnes, guarniciones y horarios de atención, mientras el 67,7% de los encuestados valoró positivamente disponer de un asistente interactivo inmediato. Finalmente, al no existir registros digitales estructurados, la administración carece de estadísticas históricas sobre platos más solicitados, horarios pico o clientes frecuentes, viéndose forzada a planificar sus compras de manera empírica.
 
 === Formulación del Problema
 
-#v(0.8em)
-En concordancia con la situación problemática identificada, se formula la siguiente pregunta rectora de investigación:
+Con base en el diagnóstico expuesto, se plantea la siguiente pregunta de investigación:
 
-#align(center)[
-  #block(width: 90%, stroke: 1pt + rgb("#1976d2"), fill: rgb("#e8f0fe"), radius: 4pt, inset: 12pt)[
-    #text(weight: "bold", size: 11pt)[
-      ¿Cómo desarrollar un sistema web para la gestión de reservaciones, pedidos y ventas con asistente conversacional basado en inteligencia artificial generativa, que centralice y modernice los procesos operativos del Restaurante Bambú?
-    ]
-  ]
-]
+¿Cómo implementar un sistema web de gestión de reservaciones, pedidos y punto de venta con integración de pasarela de pagos, analítica histórica e inteligencia artificial generativa, que centralice y modernice las operaciones del Restaurante Bambú?
 
 == Objetivos
 
-#v(0.8em)
 === Objetivo General
 
-#align(center)[
-  #block(width: 90%, stroke: 1pt + rgb("#2e7d32"), fill: rgb("#e8f5e9"), radius: 4pt, inset: 12pt)[
-    #text(weight: "bold", size: 11pt)[
-      Desarrollar un sistema web para la gestión de reservaciones, pedidos y ventas del Restaurante Bambú, incorporando un asistente conversacional basado en inteligencia artificial generativa, con la finalidad de centralizar los procesos operativos, optimizar la atención al cliente y proporcionar información analítica que apoye la toma de decisiones administrativas.
-    ]
-  ]
-]
+Implementar un sistema web para la gestión de reservaciones, pedidos y punto de venta del Restaurante Bambú, integrando pagos electrónicos, un asistente conversacional basado en inteligencia artificial generativa y analítica de demanda, para centralizar los procesos operativos y apoyar la toma de decisiones administrativas.
 
 === Objetivos Específicos y Acciones de la Investigación
 
-Para dar cumplimiento al objetivo general planteado, se establecen los siguientes objetivos específicos con sus correspondientes acciones metodológicas y técnicas:
+Para alcanzar el objetivo general se establecieron siete objetivos específicos:
 
-+ *Analizar* los procesos operativos, los flujos de comandas y las necesidades de cobro del Restaurante Bambú para definir los requerimientos funcionales y no funcionales del sistema.
-+ *Diseñar* la arquitectura lógica de la plataforma, el modelo relacional de datos y las interfaces de usuario orientadas a una navegación intuitiva y adaptable.
-+ *Construir* los módulos centrales de administración para la gestión en tiempo real de reservaciones, pedidos y punto de venta (POS).
-+ *Integrar* la pasarela transaccional de pagos Red Enlace para habilitar cobros formales y seguros mediante tarjetas de débito/crédito y códigos QR Simple.
-+ *Implementar* un asistente conversacional inteligente sustentado en modelos de lenguaje (LLM) con búsqueda semántica para la atención automatizada del menú.
-+ *Desarrollar* un componente de analítica de demanda que sintetice métricas históricas de ventas y patrones horarios para el soporte a decisiones administrativas.
-+ *Ejecutar* pruebas funcionales, de seguridad e integración que validen la estabilidad y usabilidad del sistema bajo condiciones operativas reales.
++ *Analizar* los procesos operativos actuales del Restaurante Bambú para definir los requerimientos funcionales y no funcionales del sistema web.
++ *Diseñar* la arquitectura lógica, el modelo de datos documental y las interfaces responsivas del sistema web.
++ *Construir* los módulos de reservaciones en tiempo real, pedidos en línea, punto de venta (POS) y tablero de cocina (KDS).
++ *Integrar* pagos electrónicos con tarjeta y QR Simple Bolivia en entorno sandbox con verificación de referencias y regla de adelanto del 30%.
++ *Implementar* el asistente conversacional basado en inteligencia artificial generativa de contexto cerrado junto con el módulo de fidelización Bambú Rewards.
++ *Desarrollar* el módulo de analítica histórica de demanda, horarios pico y métricas de ventas para la administración.
++ *Verificar* el sistema web mediante pruebas de caja negra, caja blanca, rendimiento bajo carga, evaluación bajo estándares ISO/IEC 27001, 27002 y 25010, y pruebas de aceptación de usuarios (UAT).
 
-#v(0.8em)
+La @tab-matriz-objetivos vincula cada objetivo específico con sus acciones, técnicas e instrumentos y el entregable verificado.
+
 #figure(
   table(
-    columns: (1.5fr, 2.2fr, 1.5fr, 1.8fr),
-    stroke: 0.5pt,
-    fill: (_, row) => if row == 0 { rgb("#e3f2fd") } else { white },
-    align: (left, left, left, left),
-    [*Objetivo Específico*], [*Acciones de Investigación y Desarrollo*], [*Técnicas / Instrumentos*], [*Entregable Concreto*],
+    columns: (1.5fr, 2.2fr, 1.5fr, 1.7fr),
+    stroke: apa-stroke,
+    fill: white,
+    inset: 5pt,
+    align: left,
+    table.header(
+      [#text(fill: black, weight: "bold", size: 9pt)[Objetivo Específico]],
+      [#text(fill: black, weight: "bold", size: 9pt)[Acciones de Investigación y Desarrollo]],
+      [#text(fill: black, weight: "bold", size: 9pt)[Técnicas / Herramientas]],
+      [#text(fill: black, weight: "bold", size: 9pt)[Entregable Concreto]],
+    ),
+    [#text(size: 8.8pt)[1. Analizar los procesos operativos actuales.]],
+    [#text(size: 8.8pt)[Entrevistar al personal de gestión, encuestar a comensales, relevar cuellos de botella y modelar los flujos actuales.]],
+    [#text(size: 8.8pt)[Entrevista, encuesta ($n=65$), observación directa, E-P-S y DFD.]],
+    [#text(size: 8.8pt)[Catálogo de requerimientos (RF/RNF) y diagramas de situación actual.]],
 
-    [1. Analizar los procesos operativos y transaccionales actuales.],
-    [Realizar entrevistas semiestructuradas al personal administrativo y encuestas a comensales; documentar los cuellos de botella y elaborar diagramas de situación actual.],
-    [Guía de entrevista, formulario de encuesta ($N=65$), observación directa.],
-    [Documento de especificación de requerimientos (SRS) y diagramas DFD actuales.],
+    [#text(size: 8.8pt)[2. Diseñar arquitectura, modelo de datos e interfaces.]],
+    [#text(size: 8.8pt)[Definir arquitectura web en capas, modelar las 8 colecciones en MongoDB/Mongoose y elaborar diagramas UML.]],
+    [#text(size: 8.8pt)[UML 2.5, modelado documental Mongoose, prototipado responsivo.]],
+    [#text(size: 8.8pt)[Diagramas UML completos, esquema de datos y mapa navegacional.]],
 
-    [2. Diseñar la arquitectura, modelo de datos e interfaces.],
-    [Estructurar el diagrama de arquitectura física/lógica, modelar el esquema de base de datos relacional (PostgreSQL) y diseñar wireframes de alta fidelidad.],
-    [Notación C4 / UML, normalización relacional (3FN), diseño UI/UX en Figma.],
-    [Modelo entidad-relación normalizado, prototipos de interfaz interactivos.],
+    [#text(size: 8.8pt)[3. Construir reservaciones, pedidos, POS y cocina (KDS).]],
+    [#text(size: 8.8pt)[Programar el control de 8 mesas sin solapamientos, carrito en línea, POS de salón y tablero KDS sincronizado.]],
+    [#text(size: 8.8pt)[Next.js 14, React 18, Tailwind CSS, MongoDB Atlas, NextAuth.]],
+    [#text(size: 8.8pt)[Módulos operativos `/reservations`, `/pedidos`, `/pos` y `/kitchen`.]],
 
-    [3. Construir los módulos de reservas, POS y comandas.],
-    [Programar el frontal web reactivo, la API de servicios serverless y la lógica de validación de aforos y estados de pedidos.],
-    [Next.js 14, React, Supabase, Tailwind CSS, Prisma ORM.],
-    [Módulos funcionales de reservaciones de mesas y punto de venta (POS).],
+    [#text(size: 8.8pt)[4. Integrar pagos electrónicos (tarjeta y QR Simple).]],
+    [#text(size: 8.8pt)[Implementar generación de referencias QR Simple, verificación en servidor, regla de adelanto 30% y arqueo diario.]],
+    [#text(size: 8.8pt)[API REST Next.js, validación servidor, estándar QR ASFI (sandbox).]],
+    [#text(size: 8.8pt)[Endpoints `/api/payments/qr` y `/api/payments/qr/verify` operativos.]],
 
-    [4. Integrar la pasarela de pagos electrónicos.],
-    [Conectar los endpoints seguros de cobro de Red Enlace CyberSource, gestionar tokens transaccionales y manejar webhooks de confirmación QR Simple.],
-    [Protocolos HTTPS/TLS, API REST de Red Enlace, HMAC SHA-256.],
-    [Módulo de facturación y pasarela de cobro digital operativa.],
+    [#text(size: 8.8pt)[5. Implementar asistente IA y Bambú Rewards.]],
+    [#text(size: 8.8pt)[Conectar Google Gemini con inyección dinámica del menú e historial en `systemInstruction` y sistema de puntos por consumo.]],
+    [#text(size: 8.8pt)[`@google/genai` (`gemini-3.5-flash-lite`), prompt de contexto cerrado.]],
+    [#text(size: 8.8pt)[Widget conversacional `/api/chat` y módulo `/recompensas`.]],
 
-    [5. Implementar el asistente conversacional con IA.],
-    [Vectorizar la carta gastronómica mediante embeddings, implementar recuperación contextual (RAG) e integrar la API de OpenAI con prompt engineering cerrado.],
-    [OpenAI API, pgvector, Vercel AI SDK, Prompt Engineering.],
-    [Chatbot interactivo con comprensión en lenguaje natural integrado al sistema.],
+    [#text(size: 8.8pt)[6. Desarrollar analítica histórica de demanda.]],
+    [#text(size: 8.8pt)[Construir agregaciones sobre órdenes para calcular ingresos, horarios pico, ranking de platos y mezcla de pagos.]],
+    [#text(size: 8.8pt)[Consultas de agregación Mongoose, API `/api/analytics`.]],
+    [#text(size: 8.8pt)[Panel administrativo `/analytics` con indicadores clave en vivo.]],
 
-    [6. Desarrollar el componente de analítica de demanda.],
-    [Diseñar consultas analíticas agregadas sobre el histórico de ventas y programar tableros gráficos de indicadores clave (KPIs).],
-    [PostgreSQL aggregation queries, librerías de gráficos Recharts.],
-    [Tablero (Dashboard) administrativo de métricas de ventas y demanda.],
-
-    [7. Ejecutar pruebas funcionales y de integración.],
-    [Diseñar y correr casos de prueba unitarios, de integración, pruebas end-to-end sobre los flujos de cobro y encuestas de usabilidad.],
-    [Pruebas de caja negra, casos de prueba Cypress/Jest, matriz de evaluación.],
-    [Informe de validación de pruebas con criterios de aceptación satisfechos.]
+    [#text(size: 8.8pt)[7. Verificar calidad, seguridad y aceptación.]],
+    [#text(size: 8.8pt)[Ejecutar pruebas de caja negra, caja blanca, estrés, UAT y auditar controles ISO/IEC 27001, 27002 y 25010.]],
+    [#text(size: 8.8pt)[Vitest, validación E2E en 13 rutas, matrices ISO y UAT.]],
+    [#text(size: 8.8pt)[Informe de pruebas (100% rutas HTTP 200, 90% UAT) y matrices ISO.]],
   ),
   caption: [Matriz de Objetivos Específicos, Acciones de Investigación y Entregables],
-)
+  kind: table,
+) <tab-matriz-objetivos>
+#fuente[Elaboración propia (2026).]
 
 == Justificación de la Investigación
 
-#v(0.8em)
 === Justificación Técnica
 
-Técnicamente, el proyecto se fundamenta en la necesidad de superar la obsolescencia y fragilidad de los registros manuales mediante la implementación de una arquitectura web desacoplada, moderna y segura. La adopción de Next.js y Supabase (PostgreSQL) garantiza transacciones ACID, integridad referencial y alta disponibilidad sin incurrir en costes prohibitivos de infraestructura física para el restaurante.
+El sistema web sustituye los registros dispersos en papel por una arquitectura unificada sobre Next.js 14 y MongoDB Atlas que concentra interfaz responsiva, lógica de negocio en endpoints REST y persistencia en la nube sin requerir servidores físicos dentro del local. El uso de NextAuth con sesiones JWT y cifrado `bcryptjs` resguarda el acceso por roles, mientras que la integración de Google Gemini en modo de contexto cerrado responde consultas reales de la carta sin alucinar precios ni desviarse hacia temas ajenos al restaurante.
 
-Asimismo, la inclusión de inteligencia artificial mediante modelos generativos con búsqueda semántica (pgvector y RAG) representa una sustancial ventaja técnica frente a los tradicionales chatbots basados en árboles de decisión predefinidos, pues permite comprender consultas formuladas en lenguaje coloquial con alta tolerancia a variaciones léxicas. Por su parte, la articulación con los servicios de Red Enlace CyberSource implementa estándares estrictos de cifrado y tokenización, garantizando el cumplimiento de las normas de seguridad de datos de la industria financiera.
+=== Justificación Operativa
+
+La sincronización directa entre el módulo de reservaciones (`/reservations`), el punto de venta (`/pos`) y el tablero de cocina (`/kitchen`) elimina la pérdida de comandas y los errores entre carnes y guarniciones durante los picos de afluencia. El personal de caja liquida cada cuenta con cálculo automático de subtotales y arqueo diario, lo que acorta los tiempos de cobro y evita solapamientos sobre las ocho mesas disponibles.
 
 === Justificación Económica
 
-Desde la perspectiva económica, el sistema reduce las pérdidas operativas causadas por la duplicidad de reservas, la confusión de comandas en cocina y la merma de insumos mal aprovechados. Igualmente, la incorporación de canales de cobro automáticos con QR Simple disminuye el tiempo de liquidación por mesa, agilizando la rotación de comensales en horarios de mayor concurrencia. Asimismo, las herramientas de analítica histórica proporcionan criterios objetivos para la compra eficiente de inventario, minimizando el desperdicio de productos perecederos.
+El modelo de despliegue en la nube opera con un costo estimado de Bs. 500 mensuales en producción y evita inversiones iniciales en hardware dedicado o licencias propietarias. Al canalizar pedidos propios desde el sistema web, el restaurante prescinde de intermediarios externos que cobran comisiones entre 15% y 30% por venta, reduce las mermas causadas por errores de comanda y recupera la inversión en menos de un año, alcanzando una relación beneficio-costo de 1,80.
 
-=== Justificación Social
+=== Justificación Social y Ambiental
 
-El proyecto aporta a la sociedad de El Alto un canal accesible, transparente y moderno para interactuar con la gastronomía local. Facilita la autonomía del comensal para reservar espacios y consultar la disponibilidad en cualquier momento (24/7), democratizando el acceso a herramientas digitales que frecuentemente solo están al alcance de franquicias internacionales. Adicionalmente, el personal del restaurante experimenta una reducción sustancial de estrés laboral al automatizar la toma de órdenes y la resolución de consultas rutinarias.
-
-=== Justificación Ambiental
-
-La implementación del sistema web contribuye de manera directa a la sostenibilidad ambiental del establecimiento mediante la adopción de una política de *cero papel (paperless)*. Al reemplazar los talonarios físicos de comandas por pantallas digitales en cocina (KDS) y sustituir los cuadernos físicos de reservas y notas manuales por comprobantes digitales y facturación con código QR, se elimina el consumo continuo de rollos térmicos y papel de imprenta, reduciendo la generación de residuos sólidos contaminantes.
+Para los comensales de la ciudad de El Alto, el sistema web habilita reservas, consulta de precios y pedidos desde cualquier navegador las 24 horas sin obligar a instalar programas adicionales. Para el personal operativo, disminuye la sobrecarga de llamadas repetitivas y la tensión propia de los cierres manuales de caja. En el plano ambiental, la sustitución de talonarios de comandas, libretas y rollos de papel térmico por pantallas KDS y comprobantes digitales consolida una política de cero papel dentro del establecimiento.
 
 == Metodología y Técnicas de Investigación
 
-#v(0.8em)
-=== Enfoque Metodológico
+=== Enfoque, Tipo y Diseño de Investigación
 
-El presente trabajo adopta un *enfoque metodológico mixto (cualitativo-cuantitativo)*, en consonancia con los lineamientos metodológicos de #cite(<hernandez2014>, form: "prose"):
-- *Dimensión cualitativa:* Se analiza la dinámica operativa interna, los hábitos de trabajo del personal y las percepciones de servicio mediante entrevistas semiestructuradas y observación directa in situ.
-- *Dimensión cuantitativa:* Se evalúan datos numéricos provenientes de encuestas estructuradas aplicadas a una muestra representativa de comensales ($N = 65$), así como el registro de tiempos de servicio y transacciones para medir el impacto de la digitalización.
+El estudio sigue un enfoque metodológico mixto (cualitativo y cuantitativo), conforme a las directrices de #cite(<hernandez2014>, form: "prose", supplement: "p. 534"). En la dimensión cualitativa se examinaron los procedimientos internos, los roles del personal y los cuellos de botella del servicio mediante entrevistas semiestructuradas y observación directa en el local. En la dimensión cuantitativa se recolectaron y tabularon datos numéricos de una muestra de clientes y métricas técnicas de desempeño del software.
 
-Por su propósito, se enmarca en la *investigación aplicada y tecnológica*, orientada a solucionar un problema práctico del sector productivo mediante ingeniería de software; por su profundidad, tiene un carácter *descriptivo y proyectivo*, culminando en la formulación y construcción de una solución informática tangible.
+Por su propósito, el trabajo corresponde a una investigación aplicada y tecnológica orientada a construir una solución informática concreta. Por su profundidad, es descriptiva y proyectiva. El diseño es no experimental y de corte transversal @hernandez2014, pues la dinámica operativa del restaurante se observó en su entorno real sin manipular variables de forma artificial.
 
-=== Diseño de la Investigación
+=== Población y Cálculo Estadístico de la Muestra
 
-El diseño es *no experimental y transversal* @hernandez2014, dado que la realidad operativa del restaurante se observa y evalúa en su entorno natural y en un periodo determinado de tiempo, sin manipular artificialmente las variables de estudio.
+Para dimensionar la encuesta de diagnóstico dirigida a los clientes del Restaurante Bambú se estimó una población finita semanal promedio de $N = 180$ comensales habituales en franjas de almuerzo y cena. Se aplicó la fórmula estadística para poblaciones finitas propuesta en la metodología de investigación cuantitativa @hernandez2014:
 
-*Técnicas e Instrumentos de Recolección de Datos:*
-+ *Entrevista Semiestructurada:* Aplicada al administrador y al personal de caja para caracterizar los cuellos de botella en la asignación de mesas y cobros (Anexo E.1).
-+ *Encuesta por Cuestionario:* Suministrada a 65 clientes para medir sus preferencias de pago electrónico, hábitos de reserva y disposición a interactuar con asistentes virtuales (Anexo E.2).
-+ *Observación Directa:* Registro sistemático de tiempos de espera en salón y tiempos de preparación en cocina.
-+ *Análisis Documental:* Estudio de las cartas de menú, facturas emitidas y formatos manuales actuales.
+$ n = (N dot Z^2 dot p dot q) / (e^2 (N - 1) + Z^2 dot p dot q) $
 
-*Metodología de Desarrollo de Software (Scrum):*
-Para la ejecución ingenieril del software se selecciona el marco ágil *Scrum* @schwaber2020, complementado con las prácticas de gestión ágil de proyectos descritas por #cite(<cohn2010>, form: "prose") y #cite(<pressman2020>, form: "prose"), ideal para proyectos dinámicos que demandan entregas incrementales y validación continua. El ciclo de desarrollo se estructura en cinco sprints:
-- *Sprint 1:* Análisis detallado, especificación de requerimientos, diseño arquitectónico y modelado relacional de base de datos en Supabase.
-- *Sprint 2:* Implementación de los módulos de autenticación segura, catálogo interactivo de platos y gestión de reservaciones en tiempo real.
-- *Sprint 3:* Construcción del Punto de Venta (POS) para toma de pedidos en sala y su sincronización instantánea con la cocina.
-- *Sprint 4:* Integración transaccional con la pasarela de pagos Red Enlace para liquidación mediante QR Simple y tarjetas bancarias.
-- *Sprint 5:* Integración del asistente virtual inteligente (OpenAI/RAG), tablero de analítica de demanda histórica y ejecución de pruebas de calidad globales.
+Donde $n$ es el tamaño de la muestra, $N = 180$ representa la población objetivo, $Z$ es el valor crítico asociado al nivel de confianza (véase @tab-nivel-confianza), $p = 0,5$ y $q = 0,5$ expresan la máxima variabilidad esperada ante la ausencia de encuestas previas, y $e = 0,082$ corresponde al margen de error aceptado ($8,2\%$).
+
+#figure(
+  table(
+    columns: (1.6fr, 1.4fr, 2.2fr),
+    stroke: apa-stroke,
+    fill: white,
+    inset: 5pt,
+    align: (center, center, left),
+    table.header(
+      [#text(fill: black, weight: "bold", size: 9pt)[Nivel de Confianza]],
+      [#text(fill: black, weight: "bold", size: 9pt)[Valor Crítico ($Z$)]],
+      [#text(fill: black, weight: "bold", size: 9pt)[Aplicación Habitual]],
+    ),
+    [90%], [1,645], [Estudios exploratorios y diagnósticos comerciales PYME (adoptado).],
+    [95%], [1,960], [Investigaciones sociales y de mercado de alcance amplio.],
+    [99%], [2,576], [Estudios clínicos o de alta precisión estadística.],
+  ),
+  caption: [Valores Críticos de la Distribución Normal ($Z$) según Nivel de Confianza],
+  kind: table,
+) <tab-nivel-confianza>
+#fuente[Adaptado de Hernández Sampieri et al. (2014, p. 178).]
+
+Al sustituir los parámetros con un nivel de confianza del 90% ($Z = 1,645$), se obtiene:
+
+$ n = (180 dot (1,645)^2 dot 0,5 dot 0,5) / ((0,082)^2 dot (180 - 1) + (1,645)^2 dot 0,5 dot 0,5) = (121,771) / (1,204 + 0,677) = (121,771) / (1,880) approx 64,77 arrow.r n = 65 $
+
+En consecuencia, la encuesta estructurada (Anexo E.2) se aplicó a *65 comensales*, complementada con una entrevista presencial semiestructurada al administrador y encargado de caja (Anexo E.1), observación directa de tiempos de espera en salón y revisión documental de cartas y comandas físicas.
+
+=== Metodología de Desarrollo de Software (Shape Up)
+
+Para la construcción del sistema web se adoptó la metodología ágil *Shape Up*, formulada por #cite(<singer2019>, form: "prose", supplement: "p. 7"). Se eligió frente a Scrum porque este proyecto fue ejecutado por un desarrollador autónomo con un horizonte académico acotado de 14 semanas; en ese escenario, ceremonias diseñadas para equipos multidisciplinarios numerosos (como reuniones diarias de pie o pilas infinitas de historias) introducen burocracia innecesaria. Shape Up trabaja con *apetito fijo* (tiempo máximo asignado por ciclo), alcance acotado antes de programar y entregas verticales completas que incluyen modelo de datos, API REST e interfaz.
+
+El proceso se estructuró en cuatro fases por ciclo (*Shaping* para dar forma y acotar riesgos, *Betting* para priorizar los módulos de mayor impacto, *Building* para la construcción vertical completa y *Cooldown* para pruebas, depuración y estabilización), ejecutadas en cuatro ciclos sucesivos:
+
++ *Ciclo 1 (Núcleo y Autenticación):* Estructura base en Next.js 14, conexión a MongoDB Atlas con Mongoose, sesiones JWT con NextAuth y gestión del catálogo de menú y categorías.
++ *Ciclo 2 (Reservaciones, POS y Cocina KDS):* Gestión de las ocho mesas por horario y capacidad sin solapamientos, punto de venta de salón y tablero de cocina en tiempo real.
++ *Ciclo 3 (Pedidos y Pagos Electrónicos):* Carrito de compras, pedidos para llevar, regla de adelanto del 30% en órdenes grandes y flujo de cobro con tarjeta y QR Simple Bolivia (entorno sandbox).
++ *Ciclo 4 (IA Generativa, Fidelización, Analítica y Cooldown):* Asistente conversacional con Google Gemini en contexto cerrado, módulo Bambú Rewards, panel `/analytics` y fase final de verificación (pruebas de caja negra, caja blanca, estrés, ISO y UAT).
 
 == Alcances y Aportes
 
-#v(0.8em)
-=== Alcance Temático
+=== Alcance Temático y Límites
 
-El sistema abarca los siguientes módulos y funcionalidades operativas:
-- *Módulo de Reservaciones:* Visualización de aforo disponible en tiempo real, calendario interactivo de turnos y confirmación automática para el comensal.
-- *Módulo de Punto de Venta (POS) y Comandas:* Registro de pedidos por mesa, control de estados de orden (pendiente, en preparación, servido) y comunicación directa con cocina.
-- *Módulo de Facturación y Pagos:* Procesamiento electrónico seguro mediante la pasarela Red Enlace para tarjetas y QR Simple, con emisión de comprobante digital.
-- *Asistente Inteligente de Atención:* Chatbot conversacional impulsado por LLM y búsqueda semántica para responder consultas exclusivas sobre el menú, ingredientes, alérgenos y horarios.
-- *Módulo de Analítica de Demanda:* Generación de reportes gráficos descriptivos sobre productos con mayor rotación, franjas horarias de mayor afluencia e ingresos periódicos.
+El sistema web abarca seis módulos funcionales integrados: (a) gestión de reservaciones sobre las ocho mesas en Salón Principal, Terraza y Zona VIP; (b) catálogo interactivo y pedidos en línea con configuración de carnes, guarniciones y adelanto del 30% en pedidos de tres o más platos; (c) punto de venta (POS) con registro de órdenes presenciales y cierre de caja; (d) tablero de cocina en vivo (KDS) con estados `PENDING`, `PREPARING`, `READY` y `DELIVERED`; (e) asistente conversacional con Google Gemini bajo contexto cerrado y programa de puntos Bambú Rewards; y (f) panel de analítica histórica de ingresos, horarios pico y productos más solicitados.
 
-*Límites del proyecto (Fuera de alcance):*
-- No incluye gestión de almacenes e inventarios de materias primas a nivel de proveedores o recetas proporcionales (ERP de compras).
-- No contempla módulos contables generales (libros mayores, balances impositivos complejos) ni administración de nóminas salariales del personal.
-- La analítica de demanda se circunscribe a estadística descriptiva de registros históricos del establecimiento; no incluye modelos predictivos de estacionalidad externa o variables climáticas fuera de control.
-- El asistente conversacional se encuentra delimitado por ingeniería de prompts estricta para resolver dudas operativas del restaurante, restringiendo respuestas fuera de contexto.
+Respecto a los límites del proyecto, el sistema web no contempla gestión de almacenes o compras a proveedores (ERP de inventarios), contabilidad tributaria de libros mayores ni administración de planillas salariales. La integración de pagos mediante QR Simple y tarjeta se valida en entorno sandbox de pruebas, dejando la activación con credenciales bancarias comerciales sujeta al trámite institucional del restaurante ante Red Enlace y el SIN.
 
 === Alcance Geográfico
 
-La aplicación de la investigación se circunscribe de manera específica a las instalaciones del *Restaurante Bambú*, situado en la ciudad de El Alto, departamento de La Paz, Estado Plurinacional de Bolivia.
+La implementación se circunscribe a las instalaciones del Restaurante Bambú (The Grill Bambú), ubicado en la ciudad de El Alto, departamento de La Paz, Estado Plurinacional de Bolivia (zona urbana central de referencia: $16^degree 30' 16''$ S, $68^degree 09' 47''$ O), cuya cobertura de atención presencial y pedidos para llevar se ilustra en la @fig-mapa-el-alto.
+
+#figure(
+  {
+    set par(justify: false, first-line-indent: 0pt, leading: 0.55em)
+    set text(size: 8.8pt, fill: black, hyphenate: false)
+    diagram(
+      spacing: (22pt, 22pt),
+      node-stroke: 0.75pt + black,
+      edge-stroke: 0.7pt + luma(90),
+      node((0, 0), [Zona 16 de Julio\ (Norte)], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.4cm),
+      node((2, 0), [Aeropuerto Intl.\ El Alto], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.4cm),
+      node((1, 1), [*RESTAURANTE BAMBÚ*\ (The Grill Bambú)\ El Alto · La Paz\ 16°30'S, 68°09'O], fill: luma(240), stroke: 1.2pt + black, inset: 8pt, corner-radius: 0pt, width: 4.8cm),
+      node((0, 2), [Av. Juan Pablo II /\ Ciudad Satélite], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.6cm),
+      node((2, 2), [Ceja de El Alto /\ Conexión La Paz], fill: white, inset: 6pt, corner-radius: 0pt, width: 3.6cm),
+      edge((0, 0), (1, 1), "<->", label: [Eje Norte], label-sep: 4pt),
+      edge((2, 0), (1, 1), "<->", label: [Av. 6 de Marzo], label-sep: 4pt),
+      edge((0, 2), (1, 1), "<->", label: [Radio urbano], label-sep: 4pt),
+      edge((2, 2), (1, 1), "<->", label: [Acceso central], label-sep: 4pt),
+    )
+  },
+  caption: [Ubicación Geográfica y Área de Cobertura del Restaurante Bambú en El Alto, La Paz],
+) <fig-mapa-el-alto>
+#fuente[Elaboración propia con base en cartografía urbana de la ciudad de El Alto (2026).]
 
 === Alcance Temporal
 
-El proyecto comprende el periodo académico entre *agosto de 2026 y diciembre de 2026*, abarcando las etapas de diagnóstico situacional, recolección de datos empíricos, diseño de software, codificación de sprints, pruebas de campo y validación con los usuarios finales.
+El proyecto se desarrolló durante un horizonte de 14 semanas lectivas, entre el 1 de septiembre de 2026 y el 8 de diciembre de 2026, cubriendo levantamiento de datos, diseño, ejecución de los cuatro ciclos Shape Up, verificación técnica y validación final con usuarios (Anexo I).
 
 === Alcance Legal
 
-El desarrollo y despliegue del sistema web se rige bajo la legislación y normativa vigente en el Estado Plurinacional de Bolivia:
-- *Regulación ASFI (Autoridad de Supervisión del Sistema Financiero):* Cumplimiento del Reglamento de Servicios de Pago Móvil e Interoperabilidad de Códigos QR @asfi2021, garantizando la seguridad en transferencias electrónicas y conciliaciones comerciales.
-- *Ley N.º 164 (Ley General de Telecomunicaciones, Tecnologías de Información y Comunicación):* Respeto a los principios de validez de documentos digitales, comercio electrónico y confidencialidad en el tratamiento de datos personales de los clientes @ley164.
-- *Ley N.º 1080 (Ley de Ciudadanía Digital):* Alineamiento a los principios de autenticación digital, accesibilidad a plataformas tecnológicas y validez jurídica de actos y transacciones digitales en el país @ley1080.
-- *Normativa Tributaria (Servicio de Impuestos Nacionales - SIN):* Ajuste a los estándares técnicos aplicables a la emisión de comprobantes digitales de venta.
+El sistema web se enmarca en la normativa boliviana vigente: el Artículo 130 de la Constitución Política del Estado sobre protección de datos personales @cpe2009; la Ley N.º 164 General de Telecomunicaciones, Tecnologías de Información y Comunicación respecto a documentos digitales y comercio electrónico @ley164; la Ley N.º 1080 de Ciudadanía Digital @ley1080; y el Reglamento para Servicios de Pago Móvil e Interoperabilidad mediante Códigos QR de la ASFI @asfi2021.
 
 === Aportes de la Investigación
 
-La presente investigación genera valor en cuatro ámbitos concretos:
-+ *Aporte Social:* Democratiza el acceso a la tecnología en El Alto, facilitando que los comensales accedan a una experiencia gastronómica eficiente, autogestionada e inclusiva.
-+ *Aporte Académico:* Documenta la integración práctica de técnicas de vanguardia como recuperación aumentada por generación (RAG) con pgvector y modelos LLM en un caso de uso comercial real en Bolivia.
-+ *Aporte Ingenieril:* Establece un patrón arquitectónico moderno, robusto y escalable (Next.js 14, Supabase y pasarelas bancarias locales) que sirve de referencia técnica para futuros desarrollos en la carrera de Ingeniería de Sistemas.
-+ *Aporte al Sector Gastronómico:* Proporciona a las PYMES de servicios alimentarios una guía probada de transformación digital para incrementar su competitividad sin depender de plataformas intermediarias con comisiones elevadas.
+En el plano académico, el trabajo documenta la aplicación conjunta de Shape Up, modelos documentales en la nube, inteligencia artificial generativa de contexto cerrado y estándares internacionales ISO/IEC 27001, 27002 y 25010 en un caso real de la Carrera de Ingeniería de Sistemas de UNIFRANZ. En el ámbito ingenieril, entrega una arquitectura replicable para negocios locales sin infraestructura on-premise. Finalmente, en el ámbito social y sectorial, brinda a las PYMES gastronómicas de El Alto una alternativa viable para modernizar su servicio sin depender de servicios intermediarios con comisiones elevadas.

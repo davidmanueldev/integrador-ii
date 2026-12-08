@@ -1,5 +1,6 @@
 // Anexo A: Diagrama Entrada - Proceso - Salida (E-P-S) de la Situación Actual
 #import "../config/diagramas.typ": *
+#import "../config/formato.typ": *
 
 == Anexo A: Diagrama Entrada – Proceso – Salida (E-P-S) de la Situación Actual
 
@@ -18,3 +19,4 @@ El presente anexo documenta la dinámica operativa tradicional del Restaurante B
   image("../diagramas_png/Diagrama 1_ E-P-S de la situación actual (Anexo A).png", width: 85%),
   caption: [Diagrama Entrada – Proceso – Salida (E-P-S) de la Situación Actual],
 )
+#fuente[Elaboración propia con base en relevamiento de campo (2026).]

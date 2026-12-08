@@ -1,186 +1,42 @@
-== Tecnologías Web y Arquitectura
+#import "../config/formato.typ": *
 
-=== Stack Tecnológico
+== Sistemas de Información Web y Computación en la Nube
 
-El proyecto utiliza un stack tecnológico moderno optimizado para el desarrollo de aplicaciones web con funcionalidades de inteligencia artificial, seleccionado por su robustez, escalabilidad y compatibilidad con el ecosistema de servicios cloud @sommerville2016.
+=== Sistemas de Información en Organizaciones de Servicios
 
-*Next.js 14 y React 18*
+Un sistema de información se define como un conjunto articulado de componentes que recolectan, procesan, almacenan y distribuyen datos para respaldar la operación, la coordinación interna y la toma de decisiones gerenciales @laudon2020. En el rubro gastronómico, estos sistemas deben integrar la atención al cliente con los procesos internos de cocina y caja en tiempo real, evitando silos de datos que provoquen demoras o errores de facturación @sommerville2016.
 
-Next.js es el framework de React utilizado para el desarrollo frontend y backend (API Routes). La versión 14 incorpora mejoras significativas:
+=== Computación en la Nube y Modelos de Servicio
 
-- *App Router:* Sistema de enrutamiento moderno basado en directorios
-- *Server Components:* Componentes que se renderizan en el servidor, mejorando el rendimiento
-- *Server Actions:* Mutaciones de datos simplificadas sin necesidad de endpoints separados
-- *Streaming:* Renderizado progresivo para mejor experiencia de usuario
+El Instituto Nacional de Estándares y Tecnología (NIST) define la computación en la nube como un modelo que brinda acceso bajo demanda a recursos informáticos configurables con mínimo esfuerzo administrativo @mell2011. Para pequeños y medianos establecimientos, adoptar servicios gestionados elimina los gastos de compra y mantenimiento de servidores físicos. La @tab-modelos-nube resume los tres modelos principales y su aplicación en este proyecto.
 
-React 18 permite la construcción de interfaces de usuario modulares mediante componentes reutilizables, facilitando el mantenimiento y la escalabilidad del código @vercel2024.
+#figure(
+  table(
+    columns: (1.2fr, 2.2fr, 1.8fr),
+    stroke: apa-stroke,
+    fill: white,
+    inset: 5pt,
+    align: left,
+    table.header(
+      [#text(fill: black, weight: "bold", size: 9pt)[Modelo]],
+      [#text(fill: black, weight: "bold", size: 9pt)[Responsabilidad del Proveedor]],
+      [#text(fill: black, weight: "bold", size: 9pt)[Uso en el Sistema Web]],
+    ),
+    [*IaaS* (Infraestructura)], [Suministra máquinas virtuales, red y almacenamiento físico; el usuario administra el sistema operativo.], [No requerido; implicaría carga innecesaria de mantenimiento Linux.],
+    [*PaaS* (Entorno gestionado)], [Administra ejecución, escalado automático, certificados TLS y despliegues sin gestionar servidores.], [Despliegue del sistema web en *Vercel* y base de datos en *MongoDB Atlas*.],
+    [*SaaS* (Software como servicio)], [Entrega servicios listos para consumir mediante API o interfaz web con cobro por uso.], [Consumo de *Google Gemini API* y servicios de pasarela *QR Simple*.],
+  ),
+  caption: [Comparativa de Modelos de Computación en la Nube según el Estándar NIST],
+  kind: table,
+) <tab-modelos-nube>
+#fuente[Elaborado con base en Mell y Grance (2011, pp. 2–3).]
 
-*TypeScript*
+=== Arquitectura Web Moderna con Next.js 14, React 18 y Tailwind CSS
 
-TypeScript añade tipado estático a JavaScript @flanagan2020, proporcionando:
+El sistema web adopta una arquitectura full-stack desacoplada sobre *Next.js 14* con App Router @vercel2024. Este marco de trabajo combina renderizado en servidor (SSR) para carga inicial rápida y posicionamiento, junto con componentes interactivos en cliente construidos con *React 18* para vistas dinámicas como el punto de venta (`/pos`), el tablero de cocina (`/kitchen`) y el widget conversacional @flanagan2020.
 
-- Detección de errores en tiempo de desarrollo
-- Mejor autocompletado y documentación en el IDE
-- Refactorización más segura
-- Interfaces claras entre componentes y servicios
+La capa de estilos se construye con *Tailwind CSS*, un enfoque basado en clases utilitarias que asegura coherencia visual y adaptación responsiva entre monitores de caja, tabletas de meseros y teléfonos de clientes. Desde el punto de vista de la experiencia de usuario, #cite(<norman2013>, form: "prose", supplement: "p. 72") subraya que una interfaz clara debe mostrar de forma visible las acciones disponibles y devolver retroalimentación inmediata en cada paso; en el sistema web esto se traduce en estados explícitos de mesa, notificaciones emergentes y transiciones claras en cada comanda.
 
-*Tailwind CSS y shadcn/ui*
+=== Despliegue Continuo (CI/CD) en Vercel
 
-Tailwind CSS es un framework de CSS utility-first que permite crear interfaces personalizadas sin escribir CSS personalizado. Por su parte, shadcn/ui proporciona componentes pre-construidos accesibles y personalizables que aplican principios de diseño centrado en el usuario @norman2013:
-
-- Componentes como botones, formularios, modales, tablas
-- Integración nativa con Tailwind CSS
-- Accesibilidad (a11y) incorporada
-- Fácil personalización mediante variables CSS
-
-=== Supabase como Backend-as-a-Service
-
-Supabase es una alternativa open-source a Firebase que proporciona una suite completa de servicios backend sobre PostgreSQL @supabase2024.
-
-*Base de Datos PostgreSQL*
-
-PostgreSQL es una base de datos relacional robusta y madura:
-
-- Soporte para tipos de datos avanzados (JSON, arrays, vectores)
-- Transacciones ACID completas
-- Extensibilidad mediante extensiones (pgvector para embeddings)
-- Row Level Security (RLS) para control de acceso granular
-
-*Supabase Auth*
-
-Sistema de autenticación integrado que incluye:
-
-- Autenticación con email/contraseña
-- Proveedores OAuth (Google, GitHub, etc.)
-- Gestión de sesiones con JWT
-- Recuperación de contraseña
-- Verificación de email
-
-*Supabase Storage*
-
-Almacenamiento de archivos integrado:
-
-- Buckets públicos y privados
-- Transformación de imágenes on-the-fly
-- CDN para distribución global
-- Políticas de acceso basadas en RLS
-
-*Supabase Realtime*
-
-Funcionalidades en tiempo real:
-
-- Suscripción a cambios en la base de datos
-- Broadcast de mensajes entre clientes
-- Presence para estado de usuarios
-- Ideal para notificaciones de nuevas reservaciones u órdenes
-
-=== Prisma ORM
-
-Prisma es un ORM (Object-Relational Mapping) moderno para Node.js y TypeScript:
-
-```typescript
-// Esquema de Prisma (schema.prisma)
-model Producto {
-  id          String   @id @default(uuid())
-  nombre      String
-  descripcion String
-  precio      Decimal
-  categoria   Categoria @relation(fields: [categoriaId], references: [id])
-  categoriaId String
-  disponible  Boolean  @default(true)
-  createdAt   DateTime @default(now())
-}
-```
-
-*Ventajas de Prisma:*
-
-- *Type-safety:* Genera tipos TypeScript automáticamente desde el esquema
-- *Migraciones:* Sistema de migraciones declarativo
-- *Query Builder:* API intuitiva para consultas complejas
-- *Prisma Studio:* Interfaz visual para explorar datos
-
-=== Arquitectura del Sistema
-
-La aplicación sigue una arquitectura moderna de tres capas desacopladas con servicios especializados @pressman2020:
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    CAPA DE PRESENTACIÓN                      │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
-│  │   Cliente   │  │    Admin    │  │   Chatbot/IA        │  │
-│  │ (Reservas)  │  │   (POS)     │  │   (Asistente)       │  │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘  │
-│                    Next.js + React + shadcn/ui               │
-└─────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    CAPA DE APLICACIÓN                        │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
-│  │ API Routes  │  │  Vercel AI  │  │   Red Enlace        │  │
-│  │  (Next.js)  │  │    SDK      │  │   Integration       │  │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘  │
-└─────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    CAPA DE DATOS                             │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
-│  │  Supabase   │  │  Supabase   │  │    Supabase         │  │
-│  │ PostgreSQL  │  │   Storage   │  │    pgvector         │  │
-│  │  + Prisma   │  │  (Imágenes) │  │   (Embeddings)      │  │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘  │
-└─────────────────────────────────────────────────────────────┘
-```
-
-=== Vercel AI SDK
-
-El Vercel AI SDK simplifica la integración de modelos de lenguaje en aplicaciones Next.js:
-
-```typescript
-import { useChat } from 'ai/react';
-
-function ChatComponent() {
-  const { messages, input, handleInputChange, handleSubmit } = useChat({
-    api: '/api/chat',
-  });
-
-  return (
-    <form onSubmit={handleSubmit}>
-      {messages.map(m => (
-        <div key={m.id}>{m.content}</div>
-      ))}
-      <input value={input} onChange={handleInputChange} />
-    </form>
-  );
-}
-```
-
-*Características principales:*
-
-- *Streaming:* Respuestas en tiempo real mientras el modelo genera texto
-- *Hooks de React:* useChat, useCompletion para integración sencilla
-- *Multi-provider:* Soporte para OpenAI, Anthropic, Google, y otros
-- *Edge Functions:* Compatibilidad con funciones serverless de Vercel
-
-=== Infraestructura de Despliegue
-
-*Vercel*
-
-Vercel es la plataforma de despliegue recomendada para Next.js:
-
-- Despliegue automático desde GitHub
-- Preview deployments para cada pull request
-- Edge Functions para baja latencia
-- Analytics integrado
-- Dominio personalizado con SSL automático
-
-*Supabase Cloud*
-
-Supabase ofrece hosting gestionado para la base de datos:
-
-- Backups automáticos
-- Escalado automático
-- Monitoreo y alertas
-- Panel de administración
-- CLI para desarrollo local
+El entorno de producción se soporta sobre *Vercel*, que integra compilación automática desde repositorios Git, certificados HTTPS gestionados, red de entrega de contenido (CDN) perimetral y ejecución serverless de los Route Handlers de Next.js @vercel2024. Este esquema reduce la latencia para los clientes en Bolivia y evita interrupciones durante las actualizaciones del catálogo o de la lógica de negocio.

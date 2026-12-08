@@ -1,4 +1,5 @@
 // Anexo E: Técnicas e Instrumentos de Recolección de Datos
+#import "../config/formato.typ": *
 
 == Anexo E: Técnicas e Instrumentos de Recolección de Datos
 
@@ -19,6 +20,7 @@ Este anexo presenta los instrumentos metodológicos aplicados para el levantamie
   image("../diagramas_png/Diagrama 9_ Entrevista y encuesta (Anexo E) Entrevista (E.1).png", width: 90%),
   caption: [Guía Estructurada de Entrevista al Personal de Gestión],
 )
+#fuente[Elaboración propia (2026).]
 
 #v(1em)
 *Cuestionario y Síntesis de Respuestas:*
@@ -26,8 +28,8 @@ Este anexo presenta los instrumentos metodológicos aplicados para el levantamie
 #figure(
   table(
     columns: (auto, 1.8fr, 2.5fr),
-    stroke: 0.5pt,
-    fill: (_, row) => if row == 0 { rgb("#e3f2fd") } else { white },
+    stroke: apa-stroke,
+    fill: white,
     [*N.º*], [*Pregunta Guía*], [*Resumen de Respuesta / Hallazgo Clave*],
     [1], [¿Cómo se gestionan actualmente las reservaciones de mesas?], [Por llamadas telefónicas y mensajes de WhatsApp. Se anota en un cuaderno, pero cuando hay mucha afluencia se cruzan fechas o se olvidan registrar datos.],
     [2], [¿Qué inconvenientes se presentan al tomar los pedidos en el salón?], [Los meseros anotan en talonarios de papel. A veces la letra no es legible en cocina o se pierden comandas, generando retrasos y platos equivocados.],
@@ -38,13 +40,12 @@ Este anexo presenta los instrumentos metodológicos aplicados para el levantamie
     [7], [¿Considera necesario un módulo que muestre los platos más vendidos por horario?], [Sería de gran utilidad para saber qué ingredientes comprar con anticipación y evitar desperdicios.],
   ),
   caption: [Guía y Resultados de la Entrevista Semiestructurada],
+  kind: table,
 )
+#fuente[Elaboración propia con base en entrevista institucional al Restaurante Bambú (2026).]
 
 #v(0.5em)
-*Conclusión de la Entrevista:*
-#rect(fill: rgb("#f1f8e9"), stroke: 0.5pt, radius: 4pt, inset: 10pt)[
-  *Conclusión analítica:* La entrevista confirma que la operatividad del Restaurante Bambú presenta una alta vulnerabilidad debido a la dependencia absoluta de soportes en papel y verificaciones manuales. Se evidencia la urgente necesidad de digitalizar las reservaciones para evitar sobreventas, integrar un punto de venta (POS) sincronizado con cocina y caja, formalizar los cobros mediante la pasarela Red Enlace para agilizar el flujo de caja, e incorporar un asistente virtual que descongestione al personal en la resolución de consultas recurrentes.
-]
+La entrevista confirma que la operatividad del Restaurante Bambú presenta una alta vulnerabilidad debido a la dependencia de soportes en papel y verificaciones manuales. Se evidencia la necesidad de digitalizar las reservaciones para evitar sobreventas, integrar un punto de venta (POS) sincronizado con cocina y caja, formalizar los cobros mediante QR Simple para agilizar el flujo de caja e incorporar un asistente virtual que descongestione al personal en consultas recurrentes.
 
 #pagebreak()
 
@@ -58,9 +59,10 @@ Este anexo presenta los instrumentos metodológicos aplicados para el levantamie
 
 #v(0.8em)
 #figure(
-  image("../diagramas_png/Encuesta (E.2).png", height: 16cm),
+  image("../diagramas_png/Encuesta (E.2).png", height: 15cm),
   caption: [Cuestionario de Encuesta Aplicado a Comensales],
 )
+#fuente[Elaboración propia (2026).]
 
 #pagebreak()
 
@@ -69,11 +71,11 @@ Este anexo presenta los instrumentos metodológicos aplicados para el levantamie
 #figure(
   table(
     columns: (auto, 2.5fr, 1.2fr, 0.8fr),
-    stroke: 0.5pt,
-    fill: (_, row) => if row == 0 { rgb("#ede7f6") } else { white },
+    stroke: apa-stroke,
+    fill: white,
     [*N.º*], [*Pregunta y Opciones de Respuesta*], [*Frecuencia ($f$)*], [*Porcentaje*],
     [P1], [*¿Cómo prefiere realizar una reservación en el restaurante?*\
-      a) A través de una página web en tiempo real\
+      a) A través de un sistema web en tiempo real\
       b) Mediante llamada telefónica\
       c) Por mensaje de WhatsApp / Redes sociales\
       d) Presencialmente al llegar], [ \
@@ -126,17 +128,17 @@ Este anexo presenta los instrumentos metodológicos aplicados para el levantamie
       16.9%\
       3.1%],
   ),
-  caption: [Tabulación de Resultados de la Encuesta a Comensales ($N = 65$)],
+  caption: [Tabulación de Resultados de la Encuesta a Comensales ($n = 65$)],
+  kind: table,
 )
+#fuente[Elaboración propia con base en encuesta de campo en El Alto (2026).]
 
 #v(0.8em)
 #figure(
   image("../diagramas_png/Gráficos de resultados (opcionales) N1.png", width: 55%),
   caption: [Distribución Porcentual del Canal Preferido de Reservación (Pregunta 1)],
 )
+#fuente[Elaboración propia (2026).]
 
 #v(0.5em)
-*Conclusión de la Encuesta:*
-#rect(fill: rgb("#ede7f6"), stroke: 0.5pt, radius: 4pt, inset: 10pt)[
-  *Conclusión analítica:* Los datos recabados de los 65 comensales encuestados demuestran una clara predisposición hacia la transformación digital del Restaurante Bambú. Un 63.1% de los usuarios prefiere reservar mesa mediante una plataforma web autónoma, mientras que el 81.6% opta por métodos de pago electrónicos (55.4% mediante QR y 26.2% mediante tarjeta). Asimismo, un contundente 67.7% valora positivamente contar con un asistente conversacional para resolver consultas sobre el menú. Estos resultados justifican la pertinencia social y comercial del desarrollo del sistema propuesto.
-]
+Los datos recabados de los 65 comensales encuestados demuestran una clara predisposición hacia la digitalización del Restaurante Bambú. Un 63,1% prefiere reservar mesa mediante un sistema web autónomo, el 81,6% opta por métodos de pago electrónicos (55,4% mediante QR y 26,2% mediante tarjeta) y el 67,7% valora contar con un asistente conversacional para consultar el menú. Estos resultados sustentan la pertinencia operativa y comercial del sistema web propuesto.

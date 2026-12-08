@@ -1,92 +1,92 @@
-// Archivo principal del proyecto
-// Formato alineado a la Estructura Oficial de Proyecto de Grado - UNIFRANZ
+// Proyecto Integrador Intermedio II — UNIFRANZ El Alto
+// Formato alineado a Norma APA 7.ª edición y Guía Oficial UNIFRANZ
 
 #import "config/apa-setup.typ": *
 #import "config/formato.typ": *
 
-#set page(paper: "us-letter", numbering: none)
+#show: doc => apa-config(doc)
 
-// PORTADA
+// ============================================================================
+// PÁGINAS PRELIMINARES
+// ============================================================================
+
+// Portada (sin número de página)
+#set page(numbering: none)
 #include "preliminares/portada.typ"
 
-#set page(
-  paper: "us-letter",
-  numbering: "i",
-  number-align: center + bottom,
-)
+// Numeración romana superior derecha según norma APA 7 / UNIFRANZ
+#set page(numbering: "i", number-align: right + top)
 #counter(page).update(1)
 
-#show: apa-config
-
+// Declaración Jurada de Autenticidad y Responsabilidad
 #include "preliminares/declaracionJurada.typ"
 #pagebreak()
 
-// Páginas preliminares
+// Dedicatoria
 #include "preliminares/dedicatoria.typ"
 #pagebreak()
+
+// Agradecimientos
 #include "preliminares/agradecimientos.typ"
 #pagebreak()
+
+// Resumen y Palabras Clave
 #include "preliminares/resumen.typ"
 #pagebreak()
 #include "preliminares/palabras_clave.typ"
 #pagebreak()
+
+// Abstract y Keywords
 #include "preliminares/abstract.typ"
 #pagebreak()
 #include "preliminares/keywords.typ"
 #pagebreak()
 
-// ÍNDICE GENERAL
-#outline(
-  title: [Índice General],
-  indent: auto,
-)
+// Índice General
+#outline(title: [ÍNDICE GENERAL], indent: 1.5em, depth: 3)
 #pagebreak()
 
-// ÍNDICE DE FIGURAS
-#outline(
-  title: [Índice de Figuras],
-  target: figure.where(kind: image),
-)
+// Índice de Figuras
+#outline(title: [ÍNDICE DE FIGURAS], target: figure.where(kind: image))
 #pagebreak()
 
-// ÍNDICE DE TABLAS
-#outline(
-  title: [Índice de Tablas],
-  target: figure.where(kind: table),
-)
+// Índice de Tablas
+#outline(title: [ÍNDICE DE TABLAS], target: figure.where(kind: table))
 #pagebreak()
 
-#set page(
-  paper: "us-letter",
-  numbering: "1",
-  number-align: right + top,
-)
+// ============================================================================
+// CUERPO DEL DOCUMENTO (Numeración arábiga superior derecha desde 1)
+// ============================================================================
+#set page(numbering: "1", number-align: right + top)
 #counter(page).update(1)
-#counter(heading).update(0)
 
-// I. CAPÍTULO I: GENERALIDADES
+// CAPÍTULO I: GENERALIDADES
 #include "capitulo1/capitulo1.typ"
 #pagebreak()
 
-// II. CAPÍTULO II: MARCO TEÓRICO
+// CAPÍTULO II: MARCO TEÓRICO
 #include "capitulo4/capitulo4.typ"
 #pagebreak()
 
-// III. CAPÍTULO III: MARCO PRÁCTICO
+// CAPÍTULO III: MARCO PRÁCTICO
 #include "capitulo7/capitulo7.typ"
 #pagebreak()
 
-// IV. CAPÍTULO IV: FACTIBILIDAD TÉCNICA, ECONÓMICA Y SOCIAL
+// CAPÍTULO IV: FACTIBILIDAD TÉCNICA, ECONÓMICA Y SOCIAL
 #include "capitulo6/capitulo6.typ"
 #pagebreak()
 
-// V. CAPÍTULO V: CONCLUSIONES Y RECOMENDACIONES
+// CAPÍTULO V: CONCLUSIONES Y RECOMENDACIONES
 #include "capitulo8/capitulo8.typ"
 #pagebreak()
 
-// BIBLIOGRAFÍA (FORMATO APA 7.ª EDICIÓN)
+// ============================================================================
+// REFERENCIAS BIBLIOGRÁFICAS (APA 7.ª EDICIÓN)
+// ============================================================================
 #include "referencias/bibliografia.typ"
 #pagebreak()
 
-// ANEXOS (A AL I)
+// ============================================================================
+// ANEXOS
+// ============================================================================
 #include "anexos/anexos.typ"

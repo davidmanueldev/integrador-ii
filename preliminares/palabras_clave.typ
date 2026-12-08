@@ -4,6 +4,8 @@
   ]
 ]
 
-#v(2em)
+#v(1.5em)
 
-*Gestión de Restaurantes, Inteligencia Artificial, Chatbots, Sistemas de Recomendación, Punto de Venta (POS), Pasarelas de Pago, Red Enlace, Bolivia.*
+#par(first-line-indent: 0pt)[
+  *Sistema Web, Gestión de Restaurantes, Reservaciones en Tiempo Real, Punto de Venta (POS), Tablero de Cocina (KDS), Inteligencia Artificial Generativa, Google Gemini, QR Simple Bolivia, Shape Up, Analítica de Demanda.*
+]

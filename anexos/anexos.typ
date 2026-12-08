@@ -1,10 +1,10 @@
 // Archivo principal de Anexos
-// Integra la totalidad de los anexos metodológicos y técnicos del proyecto
+// Integra los anexos metodológicos, técnicos y comparativos del proyecto
 
 = ANEXOS
 
 #set heading(numbering: none)
-#v(1em)
+#v(0.8em)
 
 // Anexo A: Diagrama Entrada – Proceso – Salida (E-P-S) de la Situación Actual
 #include "anexo_a_eps_actual.typ"
@@ -30,7 +30,7 @@
 #include "anexo_f_tecnologia_emergente.typ"
 #pagebreak()
 
-// Anexo G: Base de Datos, Normalización y Modelo Entidad-Relación
+// Anexo G: Especificación Lógica y Normalización de la Base de Datos
 #include "anexo_g_base_datos.typ"
 #pagebreak()
 
@@ -40,4 +40,7 @@
 
 // Anexo I: Cronograma de Actividades del Proyecto
 #include "cronograma.typ"
+#pagebreak()
 
+// Anexo J: Tablas Comparativas de Selección Tecnológica
+#include "anexo_j_comparativa_tecnologica.typ"

@@ -1,113 +1,139 @@
-// Configuración APA 7ma Edición para Typst (Modificado para cumplir Guía UNIFRANZ)
+// Configuración estricta APA 7.ª Edición para Typst
+// Alineada al formato oficial UNIFRANZ El Alto (Arial/Liberation Sans, doble espacio, sin partición)
 
-// Función principal de configuración
 #let apa-config(doc) = {
-  // Configuración de página según GUIA_PROYECTO_INTEGRADOR_UNIFRANZ.md
+  // 1. Página tamaño carta, márgenes APA 7 / UNIFRANZ (3 cm izq. para empaste, 2.54 cm resto)
   set page(
-    paper: "us-letter", // Tamaño carta
+    paper: "us-letter",
     margin: (
-      top: 2cm, 
-      bottom: 2cm, 
-      left: 2cm, 
-      right: 2cm, 
+      top: 2.54cm,
+      bottom: 2.54cm,
+      left: 3cm,
+      right: 2.54cm,
     ),
   )
 
-  // Configuración de texto según GUIA
+  // 2. Tipografía APA 7: Arial (Liberation Sans), 11 pt, negro, SIN partición de palabras (Sec. 2.23)
   set text(
     font: "Liberation Sans",
-    size: 12pt,
-    lang: "es", // Idioma español
+    size: 11pt,
+    fill: black,
+    lang: "es",
+    region: "BO",
+    hyphenate: false,
   )
 
-  // Interlineado 1.0 (sencillo) y alineación justificada según GUIA
+  // 3. Doble espacio real APA 7 (leading 1.45em ≈ doble espacio Word) y sangría 1.27 cm en TODOS los párrafos
   set par(
-    leading: 0.6em, // Espacio entre líneas aproximado a sencillo
-    justify: true, // Alineación Justificada
-    first-line-indent: 1.27cm, // Sangría de primera línea (para mantener algo de APA)
+    leading: 1.45em,
+    spacing: 1.75em,
+    justify: true,
+    first-line-indent: (amount: 1.27cm, all: true),
   )
 
-  // Configuración de encabezados según APA 7 / Guía Oficial Proyecto de Grado UNIFRANZ
+  // Listas con espaciado limpio coherente con APA 7
+  set list(indent: 1.27cm, spacing: 1.1em)
+  set enum(indent: 1.27cm, spacing: 1.1em)
+
+  // 4. Reglas APA 7 para Tablas y Figuras: título ARRIBA a la izquierda, interlineado sencillo en celdas
+  set figure(supplement: "Figura", gap: 0.7em)
+  show figure: set figure.caption(position: top)
+  show figure.where(kind: table): set figure(supplement: "Tabla")
+  show figure.where(kind: table): set block(breakable: true)
+
+  show table: set par(justify: false, first-line-indent: 0pt, leading: 0.75em, spacing: 0.75em)
+  show table: set text(size: 9pt, fill: black, hyphenate: false)
+
+  show figure.caption: it => {
+    set par(first-line-indent: 0pt, justify: false, leading: 0.85em, spacing: 0.85em)
+    set text(size: 10.5pt, fill: black, hyphenate: false)
+    block(sticky: true, width: 100%, above: 1.2em, below: 0.6em)[
+      #align(left)[
+        *#it.supplement #context it.counter.display(it.numbering)*\
+        #emph(it.body)
+      ]
+    ]
+  }
+
+  // 5. Numeración decimal jerárquica UNIFRANZ (1.1, 1.2, 1.2.1, 1.2.1.1...)
   set heading(numbering: (..nums) => {
     let n = nums.pos()
     if n.len() == 1 {
       return none
-    } else if n.at(0) == 1 {
-      // Capítulo I: Generalidades (Estructura oficial 1 al 8 con subdivisiones 4.1, 5.1, etc.)
-      if n.len() == 2 {
-        return numbering("1.", n.at(1))
-      } else if n.len() == 3 {
-        return numbering("1.1", n.at(1), n.at(2))
-      } else {
-        return numbering("1.1.1", n.at(1), n.at(2), n.at(3))
-      }
+    } else if n.len() == 2 {
+      return numbering("1.1", n.at(0), n.at(1))
+    } else if n.len() == 3 {
+      return numbering("1.1.1", n.at(0), n.at(1), n.at(2))
     } else {
-      // Capítulo II en adelante: numeración decimal jerárquica estándar
-      return numbering("1.1", ..n)
+      return numbering("1.1.1.1", ..n)
     }
   })
 
-  // Estilo para nivel 1: Centrado, Negrita (según APA para nivel 1)
+  // Encabezados APA 7 exactos con aire generoso arriba y abajo
+  show heading: set par(first-line-indent: 0pt, justify: false, leading: 1.1em)
+  show heading: set text(fill: black, hyphenate: false)
+
+  // Nivel 1: Centrado, Negrita, 12 pt
   show heading.where(level: 1): it => {
     set align(center)
     set text(weight: "bold", size: 12pt)
-    it.body
-    v(1em)
+    block(sticky: true, above: 2.4em, below: 2.0em)[#it.body]
   }
 
-  // Estilo para nivel 2: Izquierda, Negrita
+  // Nivel 2 (ej. 1.2 Antecedentes): Izquierda, Negrita, 11.5 pt
   show heading.where(level: 2): it => {
-    set text(weight: "bold", size: 12pt)
-    block[
+    set text(weight: "bold", size: 11.5pt)
+    block(sticky: true, above: 2.4em, below: 1.8em)[
       #if it.numbering != none {
         counter(heading).display()
-        h(0.5em)
+        h(0.8em)
       }
       #it.body
     ]
-    v(0.5em)
   }
 
-  // Estilo para nivel 3: Izquierda, Negrita, Cursiva
+  // Nivel 3 (ej. 1.2.1 Antecedentes Institucionales): Izquierda, Negrita y Cursiva, 11 pt
   show heading.where(level: 3): it => {
-    set text(weight: "bold", style: "italic", size: 12pt)
-    block[
+    set text(weight: "bold", style: "italic", size: 11pt)
+    block(sticky: true, above: 2.2em, below: 1.6em)[
       #if it.numbering != none {
         counter(heading).display()
-        h(0.5em)
+        h(0.8em)
       }
       #it.body
     ]
-    v(0.5em)
   }
 
-  // Estilo para nivel 4: Izquierda, Negrita
+  // Nivel 4 (ej. 1.2.2.1 Misión): Sangría 1.27 cm, Negrita, 11 pt (APA 7 Nivel 4)
   show heading.where(level: 4): it => {
-    set text(weight: "bold", size: 12pt)
-    block[
+    set text(weight: "bold", size: 11pt)
+    block(sticky: true, above: 2.0em, below: 1.5em)[
+      #h(1.27cm)
       #if it.numbering != none {
         counter(heading).display()
-        h(0.5em)
+        h(0.6em)
       }
       #it.body
     ]
-    v(0.4em)
+  }
+
+  // Índices con interlineado compacto limpio (no doble espacio en TOC)
+  show outline: it => {
+    set par(leading: 0.75em, spacing: 0.75em, first-line-indent: 0pt)
+    set text(size: 10.5pt)
+    it
+  }
+
+  // Bibliografía APA 7 con sangría francesa (hanging indent 1.27 cm) y doble espacio
+  show bibliography: it => {
+    set par(leading: 1.35em, spacing: 1.35em, justify: false)
+    it
   }
 
   doc
 }
 
-// Función para citas en formato APA
-#let cite-apa(author, year) = {
-  [(#author, #year)]
-}
-
-// Función para citas con página
-#let cite-apa-page(author, year, page) = {
-  [(#author, #year, p. #page)]
-}
-
-// Función para referencias bibliográficas
-#let reference-apa(authors, year, title, source) = {
-  [#authors (#year). #emph[#title]. #source.]
-}
+// Helpers para citas APA manuales si se requieren
+#let cite-apa(author, year) = [(#author, #year)]
+#let cite-apa-page(author, year, page) = [(#author, #year, p. #page)]
+#let reference-apa(authors, year, title, source) = [#authors (#year). #emph[#title]. #source.]
